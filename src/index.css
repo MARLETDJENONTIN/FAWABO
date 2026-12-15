@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-label: "Krona One", Arial, sans-serif;
+  --font-wide: "Syncopate", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --dark: #141216;
+  --deep: #29190c;
+  --stage: #ffffff;
+  --cream: #ffffff;
+  --ember: #8A621E;
+  --clay: #6d4638;
+  --ink: #141216;
+  --sand: #ffffff;
+  --slat-ink: #141216;
+  --label-brown: #8A621E;
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --label: "Krona One", Arial, sans-serif;
+  --wide: "Syncopate", Arial, sans-serif;
+
+  --u: calc(100vw / 390);
+}
+
+@media (orientation: landscape) and (max-width: 991px) {
+  :root {
+    --u: calc(100vh / 390);
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --u: min(calc(100vw / 1440), calc(100vh / 900));
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #141216;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #8A621E;
+  }
+}
+
+.lbl {
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wordmark-glow {
+  filter: drop-shadow(0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(10, 6, 3, 0.55));
+}
+
+.hero-scrim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 12, 7, 0.72) 0%,
+    rgba(18, 12, 7, 0.42) 28%,
+    rgba(18, 12, 7, 0.16) 65%,
+    rgba(18, 12, 7, 0.28) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prologue-dots::before,
+.prologue-dots::after {
+  content: "•\2009•\2009•";
+  display: inline-block;
+  margin: 0 calc(14 * var(--u));
+  opacity: 0.7;
+}
+
+.savarra-card-arrow {
+  position: absolute;
+  right: calc(14 * var(--u));
+  bottom: calc(14 * var(--u));
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  border-radius: 9999px;
+  border: calc(1.5 * var(--u)) solid rgba(255, 255, 255, 0.92);
+  background: rgba(18, 12, 7, 0.28);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.25s ease;
+}
+
+.savarra-card:hover .savarra-card-arrow {
+  transform: scale(1.08);
+  background: rgba(201, 146, 106, 0.85);
+}
+
+.savarra-card-chevron {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-top: calc(1.6 * var(--u)) solid #ffffff;
+  border-right: calc(1.6 * var(--u)) solid #ffffff;
+  transform: rotate(45deg) translateX(calc(-1 * var(--u)));
+}
+
+@keyframes eq {
+  0% {
+    transform: scaleY(0.25);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite alternate;
+}
+
+.eq-bar-1 { animation-delay: -0.3s; }
+.eq-bar-2 { animation-delay: -0.6s; }
+.eq-bar-3 { animation-delay: -0.15s; }
+.eq-bar-4 { animation-delay: -0.45s; }
+.eq-bar-5 { animation-delay: -0.2s; }
+
+.eq-paused .eq-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar {
+    animation: none !important;
+    transform: scaleY(0.6) !important;
+  }
+}

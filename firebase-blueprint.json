@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Rendez-vous de consultation spirituelle ou commande de remèdes traditionnels avec paiement sécurisé.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du client",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Nom complet du consultant",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "clientEmail": {
+          "type": "string",
+          "description": "Adresse email du consultant",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "clientPhone": {
+          "type": "string",
+          "description": "Numéro de téléphone ou WhatsApp",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "birthDate": {
+          "type": "string",
+          "description": "Date de naissance optionnelle pour lecture astrale",
+          "maxLength": 20
+        },
+        "consultationType": {
+          "type": "string",
+          "description": "Domaine principal de consultation",
+          "enum": ["voyance", "amour", "guerison", "protection", "prosperite"]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Mode de consultation",
+          "enum": ["en_ligne", "presentiel"]
+        },
+        "appointmentDate": {
+          "type": "string",
+          "description": "Date souhaitée au format YYYY-MM-DD",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Créneau horaire sélectionné",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "situationNotes": {
+          "type": "string",
+          "description": "Exposé confidentiel de la situation ou des besoins",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "selectedRemedies": {
+          "type": "array",
+          "description": "Liste bornée des savons, parfums ou remèdes inclus"
+        },
+        "totalAmountFcfa": {
+          "type": "number",
+          "description": "Montant total réglé en FCFA"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Moyen de paiement utilisé",
+          "enum": ["carte_bancaire", "mobile_money", "paypal"]
+        },
+        "paymentProvider": {
+          "type": "string",
+          "description": "Opérateur ou réseau de paiement",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "paymentReference": {
+          "type": "string",
+          "description": "Référence unique de transaction",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^FAW-[A-Z0-9\\-]+$"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "Statut du règlement",
+          "enum": ["paye", "en_attente"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Statut du rendez-vous",
+          "enum": ["confirmee", "terminee", "annulee"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de mise à jour"
+        }
+      },
+      "required": [
+        "userId",
+        "clientName",
+        "clientEmail",
+        "clientPhone",
+        "birthDate",
+        "consultationType",
+        "mode",
+        "appointmentDate",
+        "timeSlot",
+        "situationNotes",
+        "selectedRemedies",
+        "totalAmountFcfa",
+        "paymentMethod",
+        "paymentProvider",
+        "paymentReference",
+        "paymentStatus",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Témoignage public sans PII d'un client accompagné par Maître FAWABO.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth de l'auteur",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Nom ou prénom affiché",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "description": "Ville ou pays",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domaine concerné",
+          "enum": ["amour", "guerison", "prosperite", "protection"]
+        },
+        "beforeSituation": {
+          "type": "string",
+          "description": "Situation avant l'intervention",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Résultat constaté après le rituel ou le remède",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "rating": {
+          "type": "number",
+          "description": "Note de satisfaction de 1 à 5"
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Statut d'affichage public"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création"
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "city",
+        "domain",
+        "beforeSituation",
+        "outcome",
+        "rating",
+        "approved",
+        "createdAt"
+      ]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Article ou rituel spirituel publié par Maître FAWABO.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Identifiant de l'administrateur auteur",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Titre de l'article ou du rituel",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "description": "Thématique spirituelle",
+          "enum": ["rituels", "savons_parfums", "pharmacopee", "amour", "protection"]
+        },
+        "readTimeMinutes": {
+          "type": "number",
+          "description": "Temps de lecture estimé en minutes"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Résumé d'accroche",
+          "minLength": 15,
+          "maxLength": 360
+        },
+        "content": {
+          "type": "string",
+          "description": "Corps complet de l'article et étapes du rituel",
+          "minLength": 40,
+          "maxLength": 8000
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Article visible publiquement"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de publication"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de modification"
+        }
+      },
+      "required": [
+        "authorUid",
+        "title",
+        "category",
+        "readTimeMinutes",
+        "excerpt",
+        "content",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Dossiers privés de consultations, rendez-vous et paiements des clients"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Témoignages clients publics sans données personnelles sensibles"
+    },
+    "/blog_posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Articles spirituels et rituels du blog de Maître FAWABO"
+    }
+  }
+}
