@@ -28,7 +28,6 @@ export interface RemedyItem {
   ingredients: string;
   durationCure: string;
   precautions: string;
-  priceFcfa: number;
   format: string;
   imageUrl: string;
 }
@@ -46,13 +45,15 @@ export type ConsultationType =
 
 export type ConsultationMode = 'en_ligne' | 'presentiel';
 
-export type PaymentMethod = 'carte_bancaire' | 'mobile_money' | 'paypal';
-
-export type ConsultationStatus = 'confirmee' | 'terminee' | 'annulee';
+export type ConsultationStatus =
+  | 'en_attente'
+  | 'confirmee'
+  | 'terminee'
+  | 'annulee';
 
 export interface ConsultationRecord {
   id: string;
-  userId: string;
+  referenceCode: string;
   clientName: string;
   clientEmail: string;
   clientPhone: string;
@@ -63,11 +64,6 @@ export interface ConsultationRecord {
   timeSlot: string;
   situationNotes: string;
   selectedRemedies: string[];
-  totalAmountFcfa: number;
-  paymentMethod: PaymentMethod;
-  paymentProvider: string;
-  paymentReference: string;
-  paymentStatus: 'paye' | 'en_attente';
   status: ConsultationStatus;
   createdAt?: unknown;
   updatedAt?: unknown;
@@ -77,7 +73,6 @@ export type TestimonialDomain = 'amour' | 'guerison' | 'prosperite' | 'protectio
 
 export interface TestimonialRecord {
   id: string;
-  authorUid: string;
   authorName: string;
   city: string;
   domain: TestimonialDomain;

@@ -11,8 +11,6 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import {
-  formatEurApprox,
-  formatFcfa,
   IMG_REMEDES,
   PHARMACOPEE_GROUP_LABELS,
   REMEDIES_CATALOG,
@@ -124,14 +122,14 @@ export function PharmacopeePage({
             <div
               role="tablist"
               aria-label="Filtrer par spécialité"
-              className="flex flex-wrap items-center gap-1 p-1 bg-white rounded-xl border border-slate-200"
+              className="flex lg:flex-wrap overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-white rounded-xl border border-slate-200 w-full lg:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={groupFilter === 'all'}
                 onClick={() => setGroupFilter('all')}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   groupFilter === 'all'
                     ? 'bg-[#091145] text-white'
                     : 'text-slate-600 hover:text-[#091145]'
@@ -152,7 +150,7 @@ export function PharmacopeePage({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setGroupFilter(grp)}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'bg-[#091145] text-white'
                           : 'text-slate-600 hover:text-[#091145]'
@@ -172,7 +170,7 @@ export function PharmacopeePage({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Chercher un symptôme, plante..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:border-[#D4A843] focus:outline-none"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:border-[#D4A843] focus:outline-none"
               />
             </div>
           </div>
@@ -204,20 +202,20 @@ export function PharmacopeePage({
                 return (
                   <article
                     key={item.id}
-                    className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] p-6 sm:p-7 flex flex-col justify-between gap-5 transition-all duration-200"
+                    className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] p-5 sm:p-7 flex flex-col justify-between gap-5 transition-all duration-200"
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
                         <span className="font-semibold text-[#9B6F14]">
                           {groupLabel}
                         </span>
-                        <span className="font-mono">
+                        <span className="font-mono shrink-0">
                           #{String(idx + 1).padStart(2, '0')} · {item.format}
                         </span>
                       </div>
 
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-[#091145] leading-snug">
+                        <h3 className="text-lg sm:text-2xl font-bold text-[#091145] leading-snug">
                           {item.name}
                         </h3>
                         <p className="text-xs font-medium text-slate-500 mt-1">
@@ -229,7 +227,7 @@ export function PharmacopeePage({
                         {item.description}
                       </p>
 
-                      <div className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-4 space-y-2 text-xs">
+                      <div className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-3.5 sm:p-4 space-y-2 text-xs">
                         <div className="flex items-start gap-2">
                           <Leaf className="w-3.5 h-3.5 text-[#9B6F14] shrink-0 mt-0.5" />
                           <p className="text-slate-700">
@@ -269,21 +267,21 @@ export function PharmacopeePage({
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <p className="font-mono text-base font-bold text-[#091145] tabular-nums">
-                          {formatFcfa(item.priceFcfa)}
+                        <p className="text-sm font-bold text-[#091145]">
+                          Tarif discuté en privé
                         </p>
-                        <p className="font-mono text-xs text-slate-500 tabular-nums">
-                          {formatEurApprox(item.priceFcfa)}
+                        <p className="text-xs text-slate-500">
+                          Convenu avec le Maître
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
                         <button
                           type="button"
                           onClick={() => setDetailItem(item)}
-                          className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 border border-slate-200 hover:border-[#091145] hover:text-[#091145] transition-colors cursor-pointer"
+                          className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 border border-slate-200 hover:border-[#091145] hover:text-[#091145] transition-colors text-center cursor-pointer min-h-[42px]"
                         >
                           Fiche complète
                         </button>
@@ -291,7 +289,7 @@ export function PharmacopeePage({
                         <button
                           type="button"
                           onClick={() => onAddToCart(item)}
-                          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${
                             inCart
                               ? 'bg-[#FBF5E6] text-[#8C6210] border border-[#D4A843]'
                               : 'bg-[#D4A843] text-[#091145] hover:bg-[#C2932B]'
@@ -333,18 +331,18 @@ export function PharmacopeePage({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDetailItem(null)}
-            className="fixed inset-0 z-50 bg-[#091145]/55 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#091145]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="pharma-modal-title"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: 10 }}
+              initial={{ opacity: 0, scale: 0.97, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 10 }}
+              exit={{ opacity: 0, scale: 0.97, y: 16 }}
               transition={{ duration: 0.2, ease: EASE_OUT }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white text-[#091145] rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl"
+              className="bg-white text-[#091145] rounded-t-2xl sm:rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl"
             >
               <div className="px-6 py-5 border-b border-slate-200 flex items-start justify-between gap-4">
                 <div>
@@ -413,13 +411,13 @@ export function PharmacopeePage({
                 </div>
               </div>
 
-              <div className="px-6 py-4 border-t border-slate-200 bg-[#F7F9FB] flex flex-wrap items-center justify-between gap-4">
+              <div className="px-5 sm:px-6 py-4 border-t border-slate-200 bg-[#F7F9FB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
-                  <p className="font-mono text-lg font-bold text-[#091145] tabular-nums">
-                    {formatFcfa(detailItem.priceFcfa)}
+                  <p className="text-sm font-bold text-[#091145]">
+                    Tarif discuté en privé
                   </p>
-                  <p className="font-mono text-xs text-slate-500 tabular-nums">
-                    {formatEurApprox(detailItem.priceFcfa)}
+                  <p className="text-xs text-slate-500">
+                    À convenir avec Maître FAWABO
                   </p>
                 </div>
                 <button
@@ -428,7 +426,7 @@ export function PharmacopeePage({
                     onAddToCart(detailItem);
                     setDetailItem(null);
                   }}
-                  className="px-6 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] text-center cursor-pointer min-h-[44px]"
                 >
                   Ajouter à ma sélection
                 </button>

@@ -1,6 +1,5 @@
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { formatEurApprox, formatFcfa } from '../data/catalog';
 import type { CartItem } from '../types';
 
 interface CartDrawerProps {
@@ -22,10 +21,7 @@ export function CartDrawer({
   onRemoveItem,
   onProceedToBooking,
 }: CartDrawerProps) {
-  const totalFcfa = items.reduce(
-    (sum, item) => sum + item.priceFcfa * item.quantity,
-    0,
-  );
+  const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <AnimatePresence>
@@ -49,11 +45,11 @@ export function CartDrawer({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md bg-white text-[#091145] border-l border-slate-200 h-full flex flex-col justify-between shadow-2xl"
           >
-            <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h2
                   id="cart-drawer-title"
-                  className="text-xl font-bold text-[#091145]"
+                  className="text-lg sm:text-xl font-bold text-[#091145]"
                 >
                   Votre Sélection
                 </h2>
@@ -71,7 +67,7 @@ export function CartDrawer({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
               {items.length === 0 ? (
                 <div className="py-14 text-center space-y-3">
                   <p className="text-lg font-bold text-[#091145]">
@@ -119,7 +115,7 @@ export function CartDrawer({
                             type="button"
                             onClick={() => onUpdateQty(item.id, -1)}
                             aria-label="Diminuer la quantité"
-                            className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                            className="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[#091145] hover:border-[#D4A843] cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -130,14 +126,14 @@ export function CartDrawer({
                             type="button"
                             onClick={() => onUpdateQty(item.id, 1)}
                             aria-label="Augmenter la quantité"
-                            className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                            className="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[#091145] hover:border-[#D4A843] cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
                         </div>
 
-                        <p className="font-mono text-sm font-semibold text-[#091145] tabular-nums">
-                          {formatFcfa(item.priceFcfa * item.quantity)}
+                        <p className="text-xs font-semibold text-[#9B6F14]">
+                          Tarif discuté en privé
                         </p>
                       </div>
                     </motion.div>
@@ -146,17 +142,17 @@ export function CartDrawer({
               )}
             </div>
 
-            <div className="p-6 border-t border-slate-200 bg-[#F7F9FB] space-y-4">
-              <div className="flex items-baseline justify-between">
+            <div className="p-4 sm:p-6 border-t border-slate-200 bg-[#F7F9FB] space-y-4">
+              <div className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-medium text-slate-600">
-                  Sous-total préparations
+                  Sélection ({totalQty} préparation{totalQty > 1 ? 's' : ''})
                 </span>
                 <div className="text-right">
-                  <p className="font-mono text-lg font-semibold text-[#091145] tabular-nums">
-                    {formatFcfa(totalFcfa)}
+                  <p className="text-sm font-bold text-[#091145]">
+                    Tarif convenu en privé
                   </p>
-                  <p className="font-mono text-xs text-slate-500 tabular-nums">
-                    {formatEurApprox(totalFcfa)}
+                  <p className="text-xs text-slate-500">
+                    Discuté avec Maître FAWABO
                   </p>
                 </div>
               </div>
@@ -167,11 +163,11 @@ export function CartDrawer({
                   onClose();
                   onProceedToBooking();
                 }}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer min-h-[48px]"
               >
                 {items.length > 0
-                  ? 'Joindre à ma consultation & Payer'
-                  : 'Réserver une consultation'}
+                  ? 'Joindre à ma demande de rendez-vous'
+                  : 'Prendre rendez-vous'}
               </button>
             </div>
           </motion.div>

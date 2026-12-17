@@ -69,10 +69,10 @@ export const PAGE_CONFIG: Record<
     id: 'consultation',
     navLabel: 'Consultation',
     shortLabel: 'Rendez-vous',
-    kicker: 'Séances Privées & Paiement Sécurisé',
+    kicker: 'Formulaire de Demande Privée',
     title: 'Prendre Rendez-vous avec Maître FAWABO',
     subtitle:
-      'Réservez votre créneau en ligne ou au sanctuaire, joignez vos préparations et réglez en toute sécurité par Mobile Money, Carte Bancaire ou PayPal.',
+      'Réservez votre créneau en ligne ou au sanctuaire via notre formulaire confidentiel. Les modalités et le tarif sont convenus directement en privé avec Maître FAWABO.',
   },
   temoignages: {
     id: 'temoignages',
@@ -112,7 +112,6 @@ export const PHARMACOPEE_GROUP_LABELS: Record<PharmacopeeGroup, string> = {
 export const CONSULTATION_OPTIONS: {
   id: ConsultationType;
   label: string;
-  priceFcfa: number;
   duration: string;
   summary: string;
   stepsIncluded: string[];
@@ -121,7 +120,6 @@ export const CONSULTATION_OPTIONS: {
   {
     id: 'voyance',
     label: 'Voyance & Lecture Spirituelle',
-    priceFcfa: 25000,
     duration: '45 min',
     summary:
       'Consultation complète par les cauris et lecture astrale pour éclairer votre chemin et déceler les blocages invisibles.',
@@ -135,7 +133,6 @@ export const CONSULTATION_OPTIONS: {
   {
     id: 'amour',
     label: 'Retour d’affection & Union Éternelle',
-    priceFcfa: 35000,
     duration: '60 min',
     summary:
       'Analyse du lien affectif, réconciliation des cœurs et prescription d’un rituel d’harmonisation durable.',
@@ -149,7 +146,6 @@ export const CONSULTATION_OPTIONS: {
   {
     id: 'guerison',
     label: 'Guérison & Pharmacopée Ancestrale',
-    priceFcfa: 25000,
     duration: '45 min',
     summary:
       'Bilan traditionnel ciblé et préparation personnalisée à base de racines, écorces et plantes médicinales.',
@@ -163,7 +159,6 @@ export const CONSULTATION_OPTIONS: {
   {
     id: 'protection',
     label: 'Désenvoûtement & Protection Totale',
-    priceFcfa: 30000,
     duration: '50 min',
     summary:
       'Purification contre la sorcellerie, les esprits de nuit, les blocages persistants et sécurisation des lieux.',
@@ -177,7 +172,6 @@ export const CONSULTATION_OPTIONS: {
   {
     id: 'prosperite',
     label: 'Ouverture d’Affaires & Chance',
-    priceFcfa: 25000,
     duration: '45 min',
     summary:
       'Déblocage financier, attraction de clientèle et consécration de savons ou parfums d’ouverture.',
@@ -207,7 +201,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure de 7 matins consécutifs (renouvelable chaque début de mois)',
     precautions:
       'Usage strictement personnel. Ne pas utiliser d’éponge synthétique déjà usagée ni prêter le pain à une autre personne.',
-    priceFcfa: 50000,
     format: 'Pain consacré 250g',
     imageUrl: IMG_SAVONS,
   },
@@ -226,7 +219,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '14 nuits consécutives puis 2 fois par semaine en entretien',
     precautions:
       'Éviter le contact direct avec les yeux. Conserver le savon dans un récipient sec hors de la salle de bain commune.',
-    priceFcfa: 70000,
     format: 'Pain consacré 250g',
     imageUrl: IMG_SAVONS,
   },
@@ -245,7 +237,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Rythme hebdomadaire (lundi, jeudi, dimanche) pendant 1 mois',
     precautions:
       'Ne pas appliquer de parfum industriel alcoolisé immédiatement après le rinçage rituel.',
-    priceFcfa: 45000,
     format: 'Pain consacré 250g',
     imageUrl: IMG_SAVONS,
   },
@@ -264,7 +255,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '7 à 21 soirs selon l’intensité des cauchemars',
     precautions:
       'Éviter de manger très lourd après 21h durant la cure et garder la chambre aérée avant le coucher.',
-    priceFcfa: 20000,
     format: 'Pain consacré 250g',
     imageUrl: IMG_SAVONS,
   },
@@ -283,7 +273,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure suivie de 21 à 30 jours (2 massages tièdes par jour)',
     precautions:
       'Ne pas appliquer sur une peau irritée ou lésée. Rincer soigneusement à l’eau tiède après 5 minutes de pose.',
-    priceFcfa: 35000,
     format: 'Pot artisanal 300g',
     imageUrl: IMG_SAVONS,
   },
@@ -302,7 +291,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Bain ciblé la veille et le matin de chaque rendez-vous décisif',
     precautions:
       'Tenir ses propres engagements durant la période d’usage pour préserver l’accord spirituel.',
-    priceFcfa: 25000,
     format: 'Pain consacré 250g',
     imageUrl: IMG_SAVONS,
   },
@@ -323,7 +311,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Usage quotidien matinal (flacon actif 45 à 60 jours)',
     precautions:
       'Usage externe uniquement. Ne pas exposer le flacon en plein soleil pour préserver la charge aromatique.',
-    priceFcfa: 35000,
     format: 'Flacon consacré 50 ml',
     imageUrl: IMG_PARFUMS,
   },
@@ -342,7 +329,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Application chaque matin à l’ouverture du commerce',
     precautions:
       'Maintenir l’entrée de la boutique propre et dégagée avant la vaporisation matinale.',
-    priceFcfa: 55000,
     format: 'Flacon consacré 50 ml',
     imageUrl: IMG_PARFUMS,
   },
@@ -361,7 +347,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Application continue sur 28 jours lunaires',
     precautions:
       'Ne pas prêter le flacon. Accompagner l’usage d’une intention sincère d’union stable.',
-    priceFcfa: 80000,
     format: 'Flacon consacré 50 ml',
     imageUrl: IMG_PARFUMS,
   },
@@ -380,7 +365,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Chaque soir ou avant tout déplacement en milieu chargé',
     precautions:
       'Tenir hors de portée des jeunes enfants et éviter le contour immédiat des yeux.',
-    priceFcfa: 35000,
     format: 'Flacon consacré 50 ml',
     imageUrl: IMG_PARFUMS,
   },
@@ -399,7 +383,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'À la demande avant audiences, négociations et responsabilités',
     precautions:
       'À utiliser dans un esprit de justice et d’autorité sereine, sans chercher à nuire injustement.',
-    priceFcfa: 120000,
     format: 'Flacon consacré 50 ml',
     imageUrl: IMG_PARFUMS,
   },
@@ -421,7 +404,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '21 jours de prise régulière',
     precautions:
       'Réduire l’alcool et les boissons excitantes pendant toute la durée de la cure.',
-    priceFcfa: 45000,
     format: 'Préparation 500 ml + poudre',
     imageUrl: IMG_REMEDES,
   },
@@ -441,7 +423,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Kit complet de 30 jours',
     precautions:
       'Respecter des gestes progressifs et doux ; ne jamais forcer sur les tissus.',
-    priceFcfa: 50000,
     format: 'Kit complet 30 jours',
     imageUrl: IMG_REMEDES,
   },
@@ -461,7 +442,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '14 à 21 jours selon l’ancienneté de la crise',
     precautions:
       'Éviter les épices fortes et le piment durant la cure ; privilégier une bonne hydratation.',
-    priceFcfa: 65000,
     format: 'Tisane + Baume 150g',
     imageUrl: IMG_REMEDES,
   },
@@ -481,7 +461,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '14 jours (renouvelable après une pause de 7 jours)',
     precautions:
       'Conserver l’élixir au frais à l’abri de la lumière. Secouer avant chaque prise.',
-    priceFcfa: 60000,
     format: 'Flacon d’élixir 500 ml',
     imageUrl: IMG_REMEDES,
   },
@@ -501,7 +480,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Traitement ponctuel ou cure apaisante de 14 jours',
     precautions:
       'Ne pas appliquer trop près des paupières lors de la friction des tempes.',
-    priceFcfa: 37000,
     format: 'Poudre + Huile 100 ml',
     imageUrl: IMG_REMEDES,
   },
@@ -521,7 +499,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure complète de 30 à 45 jours (3 flacons)',
     precautions:
       'Contre-indiqué pendant la grossesse confirmée. Suivi échographique recommandé pour observer l’évolution.',
-    priceFcfa: 150000,
     format: 'Cure complète 3 flacons',
     imageUrl: IMG_REMEDES,
   },
@@ -541,7 +518,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Protocole progressif de 45 à 90 jours selon bilan',
     precautions:
       'Ne jamais interrompre brutalement un suivi médical existant sans avis ; posologie ajustée au cas par cas.',
-    priceFcfa: 200000,
     format: 'Protocole sur mesure',
     imageUrl: IMG_REMEDES,
   },
@@ -561,7 +537,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure active de 30 jours avec massages matin et soir',
     precautions:
       'Se laver les mains après application du baume chauffant. Éviter les courants d’air froid après le bain de vapeur.',
-    priceFcfa: 350000,
     format: 'Kit friction + décoction',
     imageUrl: IMG_REMEDES,
   },
@@ -581,7 +556,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Installation unique avec renouvellement conseillé tous les 12 mois',
     precautions:
       'Réaliser la pose au lever du jour ou à minuit dans le calme, portes fermées.',
-    priceFcfa: 120000,
     format: 'Coffret de protection',
     imageUrl: IMG_REMEDES,
   },
@@ -601,7 +575,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '7 à 10 jours jusqu’à cicatrisation complète',
     precautions:
       'Nettoyer la zone avec de l’eau tiède propre avant chaque renouvellement du cataplasme.',
-    priceFcfa: 25000,
     format: 'Pot de pâte végétale 200g',
     imageUrl: IMG_REMEDES,
   },
@@ -621,7 +594,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cycle de 10 jours par mois sur 2 à 3 cycles',
     precautions:
       'Prendre tiède après un repas léger. Limiter les boissons glacées pendant les menstrues.',
-    priceFcfa: 65000,
     format: 'Sachet plantes + élixir',
     imageUrl: IMG_REMEDES,
   },
@@ -641,7 +613,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Protocole intensif de 3 nuits suivi de 7 jours de consolidation',
     precautions:
       'Suivre scrupuleusement les horaires nocturnes indiqués dans la notice jointe.',
-    priceFcfa: 46000,
     format: 'Coffret purification totale',
     imageUrl: IMG_REMEDES,
   },
@@ -661,7 +632,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure complète de 40 jours dès la fin des règles',
     precautions:
       'Suspendre immédiatement la prise dès qu’un retard de règles ou test positif est constaté.',
-    priceFcfa: 250000,
     format: 'Cure fertilité 40 jours',
     imageUrl: IMG_REMEDES,
   },
@@ -681,7 +651,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure régénérante de 45 jours continus',
     precautions:
       'Éviter le tabac, l’alcool fort et les bains trop chauds durant toute la période de cure.',
-    priceFcfa: 130000,
     format: 'Cure masculine 45 jours',
     imageUrl: IMG_REMEDES,
   },
@@ -701,7 +670,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure protectrice de 21 jours avec protection durable',
     precautions:
       'Ne pas consommer de viande de porc ni d’alcool fort les jours d’activation du rituel.',
-    priceFcfa: 50000,
     format: 'Préparation blindée',
     imageUrl: IMG_REMEDES,
   },
@@ -721,7 +689,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Soins biquotidiens sur 21 à 40 jours selon l’étendue',
     precautions:
       'Protéger la plaie avec une compresse propre entre les applications et éviter l’humidité stagnante.',
-    priceFcfa: 180000,
     format: 'Lotion + Poudre 200g',
     imageUrl: IMG_REMEDES,
   },
@@ -741,7 +708,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure de 1 mois (2 litres de préparation concentrée)',
     precautions:
       'Contrôler régulièrement la glycémie pour éviter toute baisse excessive en cas de traitement parallèle.',
-    priceFcfa: 160000,
     format: 'Cure 1 mois (2 litres)',
     imageUrl: IMG_REMEDES,
   },
@@ -761,7 +727,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure complète de 30 jours',
     precautions:
       'Boire suffisamment d’eau dans la journée et éviter de boire abondamment juste avant le coucher.',
-    priceFcfa: 110000,
     format: 'Cure 30 jours',
     imageUrl: IMG_REMEDES,
   },
@@ -781,7 +746,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: '14 jours matin et soir',
     precautions:
       'Utiliser uniquement de l’eau préalablement bouillie puis tiédie pour le bain de siège.',
-    priceFcfa: 25000,
     format: 'Kit interne & externe',
     imageUrl: IMG_REMEDES,
   },
@@ -801,7 +765,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cure de 3 à 4 semaines (3 prises hebdomadaires)',
     precautions:
       'Ne pas dépasser la dose recommandée par prise ; déconseillé en cas d’hypertension sévère non suivie.',
-    priceFcfa: 45000,
     format: 'Pot de poudre royale 250g',
     imageUrl: IMG_REMEDES,
   },
@@ -822,7 +785,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Travail rituel de 7 à 14 jours avec suivi continu',
     precautions:
       'Strictement confidentiel. Éviter les reproches ou provocations envers le partenaire pendant la phase d’apaisement.',
-    priceFcfa: 48000,
     format: 'Travail rituel complet',
     imageUrl: IMG_AMOUR,
   },
@@ -841,7 +803,6 @@ export const REMEDIES_CATALOG: RemedyItem[] = [
     durationCure: 'Cérémonie de scellement + protection permanente du couple',
     precautions:
       'Requiert les prénoms complets et dates de naissance (si connues) des deux membres du couple.',
-    priceFcfa: 130000,
     format: 'Cérémonie & scellement',
     imageUrl: IMG_AMOUR,
   },
@@ -891,7 +852,6 @@ export const SYNERGIES_SAVONS_PARFUMS: {
 export const DEFAULT_TESTIMONIALS: TestimonialRecord[] = [
   {
     id: 'temoignage-1',
-    authorUid: 'verified-client-1',
     authorName: 'Aïcha K.',
     city: 'Abidjan, Côte d’Ivoire',
     domain: 'amour',
@@ -905,7 +865,6 @@ export const DEFAULT_TESTIMONIALS: TestimonialRecord[] = [
   },
   {
     id: 'temoignage-2',
-    authorUid: 'verified-client-2',
     authorName: 'Jean-Baptiste D.',
     city: 'Cotonou, Bénin',
     domain: 'prosperite',
@@ -919,7 +878,6 @@ export const DEFAULT_TESTIMONIALS: TestimonialRecord[] = [
   },
   {
     id: 'temoignage-3',
-    authorUid: 'verified-client-3',
     authorName: 'Mireille T.',
     city: 'Lyon, France',
     domain: 'guerison',
@@ -933,7 +891,6 @@ export const DEFAULT_TESTIMONIALS: TestimonialRecord[] = [
   },
   {
     id: 'temoignage-4',
-    authorUid: 'verified-client-4',
     authorName: 'Sébastien O.',
     city: 'Dakar, Sénégal',
     domain: 'protection',
@@ -1050,12 +1007,3 @@ export const DOMAIN_LABELS: Record<TestimonialDomain, string> = {
   prosperite: 'Chance & Affaires',
   protection: 'Protection',
 };
-
-export function formatFcfa(amount: number): string {
-  return `${amount.toLocaleString('fr-FR')} FCFA`;
-}
-
-export function formatEurApprox(amountFcfa: number): string {
-  const eur = Math.round(amountFcfa / 655.957);
-  return `≈ ${eur} €`;
-}

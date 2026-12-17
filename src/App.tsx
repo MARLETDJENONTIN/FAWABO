@@ -13,11 +13,17 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { LoveSanctuarySection } from './components/LoveSanctuarySection';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { PharmacopeePage } from './components/PharmacopeePage';
 import { SavonsParfumsPage } from './components/SavonsParfumsPage';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { auth } from './lib/firebase';
+import {
+  auth,
+  isAdminUser,
+  signInWithGoogle,
+  signOutUser,
+} from './lib/firebase';
 import type { CartItem, ConsultationType, PageId, RemedyItem } from './types';
 
 const VALID_PAGES: PageId[] = [
@@ -47,6 +53,7 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [preselectedType, setPreselectedType] =
     useState<ConsultationType>('voyance');
+  const [adminNotice, setAdminNotice] = useState<string | null>(null);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -129,6 +136,26 @@ export default function App() {
     [handleNavigatePage],
   );
 
+  const handleAdminLogin = useCallback(async () => {
+    setAdminNotice(null);
+    try {
+      const signedUser = await signInWithGoogle();
+      if (!isAdminUser(signedUser)) {
+        await signOutUser();
+        setAdminNotice('Accès réservé à l’administrateur du sanctuaire.');
+        return;
+      }
+      handleNavigatePage('consultation');
+    } catch {
+      setAdminNotice('Connexion administrateur annulée.');
+    }
+  }, [handleNavigatePage]);
+
+  const handleAdminLogout = useCallback(async () => {
+    setAdminNotice(null);
+    await signOutUser();
+  }, []);
+
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
@@ -190,10 +217,7 @@ export default function App() {
             )}
 
             {activePage === 'temoignages' && (
-              <TestimonialsSection
-                user={user}
-                onNavigatePage={handleNavigatePage}
-              />
+              <TestimonialsSection onNavigatePage={handleNavigatePage} />
             )}
 
             {activePage === 'blog' && (
@@ -205,7 +229,13 @@ export default function App() {
             )}
           </main>
 
-          <Footer onNavigatePage={handleNavigatePage} />
+          <Footer
+            onNavigatePage={handleNavigatePage}
+            isAdmin={isAdminUser(user)}
+            onAdminLogin={() => void handleAdminLogin()}
+            onAdminLogout={() => void handleAdminLogout()}
+            adminNotice={adminNotice}
+          />
 
           <CartDrawer
             isOpen={cartOpen}
@@ -214,6 +244,11 @@ export default function App() {
             onUpdateQty={handleUpdateQty}
             onRemoveItem={handleRemoveCartItem}
             onProceedToBooking={() => handleBookConsultation()}
+          />
+
+          <MobileBottomNav
+            activePage={activePage}
+            onNavigatePage={handleNavigatePage}
           />
         </div>
       </MotionConfig>

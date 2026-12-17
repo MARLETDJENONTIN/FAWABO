@@ -9,32 +9,22 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
-  where,
 } from 'firebase/firestore';
 import {
   Calendar,
   CheckCircle2,
   Clock,
-  CreditCard,
   Lock,
   Printer,
   ShieldCheck,
-  Smartphone,
-  UserCheck,
 } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  CONSULTATION_OPTIONS,
-  formatEurApprox,
-  formatFcfa,
-} from '../data/catalog';
+import { CONSULTATION_OPTIONS } from '../data/catalog';
 import {
   db,
   handleFirestoreError,
   isAdminUser,
   OperationType,
-  signInWithGoogle,
-  signOutUser,
 } from '../lib/firebase';
 import type {
   CartItem,
@@ -43,7 +33,6 @@ import type {
   ConsultationStatus,
   ConsultationType,
   PageId,
-  PaymentMethod,
 } from '../types';
 import { PageBottomNav, PageIntro } from './PageIntro';
 
@@ -58,13 +47,6 @@ interface ConsultationStudioProps {
 }
 
 const TIME_SLOTS = ['09:00', '10:30', '14:00', '16:00', '18:30', '20:00'];
-
-const MOBILE_OPERATORS = [
-  'Orange Money',
-  'MTN Mobile Money',
-  'Wave',
-  'Moov Money',
-];
 
 function getNext14Days(): { iso: string; label: string }[] {
   const days: { iso: string; label: string }[] = [];
@@ -83,18 +65,12 @@ function getNext14Days(): { iso: string; label: string }[] {
   return days;
 }
 
-function formatCardNumber(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 16);
-  return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-}
-
-function formatExpiry(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 4);
-  if (digits.length >= 3) {
-    return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  }
-  return digits;
-}
+const STATUS_LABELS: Record<ConsultationStatus, string> = {
+  en_attente: 'En attente',
+  confirmee: 'Confirmée',
+  terminee: 'Terminée',
+  annulee: 'Annulée',
+};
 
 export function ConsultationStudio({
   user,
@@ -108,9 +84,7 @@ export function ConsultationStudio({
   const availableDates = useMemo(() => getNext14Days(), []);
   const isAdmin = isAdminUser(user);
 
-  const [activeTab, setActiveTab] = useState<'reserver' | 'historique' | 'admin'>(
-    'reserver',
-  );
+  const [activeTab, setActiveTab] = useState<'reserver' | 'admin'>('reserver');
 
   const [consultationType, setConsultationType] =
     useState<ConsultationType>(preselectedType);
@@ -125,41 +99,37 @@ export function ConsultationStudio({
   const [birthDate, setBirthDate] = useState('');
   const [situationNotes, setSituationNotes] = useState('');
 
-  const [paymentMethod, setPaymentMethod] =
-    useState<PaymentMethod>('mobile_money');
-  const [mobileOperator, setMobileOperator] = useState(MOBILE_OPERATORS[0]);
-  const [mobileNumber, setMobileNumber] = useState('');
-  const [cardHolder, setCardHolder] = useState('');
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvc, setCardCvc] = useState('');
-  const [paypalEmail, setPaypalEmail] = useState('');
-
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [confirmedReceipt, setConfirmedReceipt] =
     useState<ConsultationRecord | null>(null);
+  const [emailNotice, setEmailNotice] = useState<{
+    sent: boolean;
+    configured: boolean;
+    adminEmail: string;
+    message?: string;
+  } | null>(null);
+  const [smtpStatus, setSmtpStatus] = useState<{
+    configured: boolean;
+    host: string;
+    port: number;
+    adminEmail: string;
+  } | null>(null);
 
-  const [myConsultations, setMyConsultations] = useState<ConsultationRecord[]>(
-    [],
-  );
   const [adminConsultations, setAdminConsultations] = useState<
     ConsultationRecord[]
   >([]);
-  const [loadingHistory, setLoadingHistory] = useState(false);
-  const [authBusy, setAuthBusy] = useState(false);
+  const [loadingAdmin, setLoadingAdmin] = useState(false);
 
   useEffect(() => {
     setConsultationType(preselectedType);
   }, [preselectedType]);
 
   useEffect(() => {
-    if (user) {
-      if (!clientName && user.displayName) setClientName(user.displayName);
-      if (!clientEmail && user.email) setClientEmail(user.email);
-      if (!paypalEmail && user.email) setPaypalEmail(user.email);
+    if (!isAdmin && activeTab === 'admin') {
+      setActiveTab('reserver');
     }
-  }, [user, clientName, clientEmail, paypalEmail]);
+  }, [isAdmin, activeTab]);
 
   const selectedConsultOption = useMemo(
     () =>
@@ -168,47 +138,12 @@ export function ConsultationStudio({
     [consultationType],
   );
 
-  const remediesTotalFcfa = useMemo(
-    () =>
-      cartItems.reduce((sum, item) => sum + item.priceFcfa * item.quantity, 0),
-    [cartItems],
-  );
-
-  const grandTotalFcfa = selectedConsultOption.priceFcfa + remediesTotalFcfa;
-
-  const loadMyConsultations = useCallback(async () => {
-    if (!authReady || !user) {
-      setMyConsultations([]);
-      return;
-    }
-    setLoadingHistory(true);
-    try {
-      const q = query(
-        collection(db, 'consultations'),
-        where('userId', '==', user.uid),
-        limit(50),
-      );
-      const snap = await getDocs(q);
-      const list = snap.docs.map(
-        (d) => ({ id: d.id, ...d.data() }) as ConsultationRecord,
-      );
-      list.sort((a, b) =>
-        b.appointmentDate.localeCompare(a.appointmentDate),
-      );
-      setMyConsultations(list);
-    } catch (error) {
-      handleFirestoreError(error, OperationType.LIST, 'consultations');
-    } finally {
-      setLoadingHistory(false);
-    }
-  }, [authReady, user]);
-
   const loadAdminConsultations = useCallback(async () => {
     if (!authReady || !user || !isAdmin) {
       setAdminConsultations([]);
       return;
     }
-    setLoadingHistory(true);
+    setLoadingAdmin(true);
     try {
       const q = query(
         collection(db, 'consultations'),
@@ -223,33 +158,39 @@ export function ConsultationStudio({
     } catch (error) {
       handleFirestoreError(error, OperationType.LIST, 'consultations');
     } finally {
-      setLoadingHistory(false);
+      setLoadingAdmin(false);
+    }
+  }, [authReady, user, isAdmin]);
+
+  const loadEmailStatus = useCallback(async () => {
+    if (!authReady || !user || !isAdmin) {
+      return;
+    }
+    try {
+      const idToken = await user.getIdToken();
+      const resp = await fetch('/api/email-status', {
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as {
+          configured: boolean;
+          host: string;
+          port: number;
+          adminEmail: string;
+        };
+        setSmtpStatus(data);
+      }
+    } catch {
+      // Ignore network status read failure
     }
   }, [authReady, user, isAdmin]);
 
   useEffect(() => {
-    if (activeTab === 'historique' && user) {
-      void loadMyConsultations();
-    } else if (activeTab === 'admin' && isAdmin) {
+    if (activeTab === 'admin' && isAdmin) {
       void loadAdminConsultations();
+      void loadEmailStatus();
     }
-  }, [activeTab, user, isAdmin, loadMyConsultations, loadAdminConsultations]);
-
-  const handleGoogleLogin = async () => {
-    setFormError(null);
-    setAuthBusy(true);
-    try {
-      await signInWithGoogle();
-    } catch (err) {
-      setFormError(
-        err instanceof Error
-          ? err.message
-          : 'Connexion Google interrompue. Veuillez réessayer.',
-      );
-    } finally {
-      setAuthBusy(false);
-    }
-  };
+  }, [activeTab, isAdmin, loadAdminConsultations, loadEmailStatus]);
 
   const handleSubmitBooking = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -270,7 +211,9 @@ export function ConsultationStudio({
       return;
     }
     if (trimmedPhone.length < 6 || trimmedPhone.length > 40) {
-      setFormError('Veuillez saisir un numéro de téléphone ou WhatsApp valide.');
+      setFormError(
+        'Veuillez saisir un numéro de téléphone ou WhatsApp valide.',
+      );
       return;
     }
     if (trimmedNotes.length < 10 || trimmedNotes.length > 2000) {
@@ -280,54 +223,8 @@ export function ConsultationStudio({
       return;
     }
 
-    let providerLabel = '';
-    if (paymentMethod === 'carte_bancaire') {
-      const digits = cardNumber.replace(/\D/g, '');
-      if (cardHolder.trim().length < 2) {
-        setFormError('Veuillez indiquer le nom figurant sur la carte.');
-        return;
-      }
-      if (digits.length < 13 || digits.length > 16) {
-        setFormError('Veuillez saisir un numéro de carte bancaire valide.');
-        return;
-      }
-      if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) {
-        setFormError('Veuillez saisir une date d’expiration au format MM/AA.');
-        return;
-      }
-      if (!/^\d{3,4}$/.test(cardCvc.trim())) {
-        setFormError('Veuillez saisir un code CVC valide (3 ou 4 chiffres).');
-        return;
-      }
-      providerLabel = `Carte Bancaire (•••• ${digits.slice(-4)})`;
-    } else if (paymentMethod === 'mobile_money') {
-      if (mobileNumber.trim().length < 6) {
-        setFormError('Veuillez saisir votre numéro Mobile Money.');
-        return;
-      }
-      providerLabel = `${mobileOperator} (${mobileNumber.trim().slice(0, 20)})`;
-    } else {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paypalEmail.trim())) {
-        setFormError('Veuillez saisir votre email PayPal.');
-        return;
-      }
-      providerLabel = `PayPal (${paypalEmail.trim().slice(0, 40)})`;
-    }
-
     setSubmitting(true);
     try {
-      let currentUser = user;
-      if (!currentUser) {
-        currentUser = await signInWithGoogle();
-      }
-      if (!currentUser.emailVerified) {
-        setFormError(
-          'Votre adresse Google doit être vérifiée pour enregistrer un dossier confidentiel.',
-        );
-        setSubmitting(false);
-        return;
-      }
-
       const remediesList = cartItems
         .slice(0, 15)
         .map((item) => `${item.name} x${item.quantity}`.slice(0, 120));
@@ -335,13 +232,13 @@ export function ConsultationStudio({
       const docId = `cons_${Date.now()}_${Math.random()
         .toString(36)
         .slice(2, 7)}`;
-      const paymentRef = `FAW-${Date.now().toString(36).toUpperCase()}-${Math.random()
+      const referenceCode = `FAW-${Date.now().toString(36).toUpperCase()}-${Math.random()
         .toString(36)
         .slice(2, 6)
         .toUpperCase()}`;
 
       const payload = {
-        userId: currentUser.uid,
+        referenceCode,
         clientName: trimmedName,
         clientEmail: trimmedEmail,
         clientPhone: trimmedPhone,
@@ -352,12 +249,7 @@ export function ConsultationStudio({
         timeSlot,
         situationNotes: trimmedNotes,
         selectedRemedies: remediesList,
-        totalAmountFcfa: grandTotalFcfa,
-        paymentMethod,
-        paymentProvider: providerLabel.slice(0, 60),
-        paymentReference: paymentRef,
-        paymentStatus: 'paye' as const,
-        status: 'confirmee' as const,
+        status: 'en_attente' as const,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       };
@@ -372,33 +264,67 @@ export function ConsultationStudio({
         );
       }
 
+      try {
+        const emailResp = await fetch('/api/send-consultation-emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            referenceCode,
+            clientName: trimmedName,
+            clientEmail: trimmedEmail,
+            clientPhone: trimmedPhone,
+            birthDate: trimmedBirth.slice(0, 20),
+            consultationType,
+            mode,
+            appointmentDate,
+            timeSlot,
+            situationNotes: trimmedNotes,
+            selectedRemedies: remediesList,
+          }),
+        });
+        if (emailResp.ok) {
+          const emailJson = (await emailResp.json()) as {
+            sent: boolean;
+            configured: boolean;
+            adminEmail: string;
+            message?: string;
+          };
+          setEmailNotice(emailJson);
+        } else {
+          setEmailNotice({
+            sent: false,
+            configured: true,
+            adminEmail: 'contact@fawabo.com',
+            message:
+              'Votre demande est bien enregistrée, mais la confirmation par email n’a pas pu être expédiée immédiatement.',
+          });
+        }
+      } catch {
+        setEmailNotice({
+          sent: false,
+          configured: false,
+          adminEmail: 'contact@fawabo.com',
+          message:
+            'Votre demande est bien enregistrée. Envoi email temporairement indisponible.',
+        });
+      }
+
       setConfirmedReceipt({
         id: docId,
         ...payload,
       });
       onClearCart();
       setSituationNotes('');
-      void loadMyConsultations();
     } catch (err) {
       setFormError(
         err instanceof Error
           ? err.message
-          : 'Impossible de finaliser la réservation pour le moment.',
+          : 'Impossible d’enregistrer votre demande pour le moment.',
       );
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const handleCancelConsultation = async (id: string) => {
-    try {
-      await updateDoc(doc(db, 'consultations', id), {
-        status: 'annulee',
-        updatedAt: serverTimestamp(),
-      });
-      await loadMyConsultations();
-    } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, `consultations/${id}`);
     }
   };
 
@@ -425,13 +351,13 @@ export function ConsultationStudio({
         metrics={[
           { label: 'Formules dédiées', value: '5 types de séances' },
           { label: 'Formats', value: 'En ligne · Sanctuaire' },
-          { label: 'Paiement sécurisé', value: 'Mobile Money · Carte · PayPal' },
+          { label: 'Honoraires', value: 'Discutés en privé' },
         ]}
       />
 
       {/* Présentation détaillée des 5 formules */}
       {!confirmedReceipt && activeTab === 'reserver' && (
-        <section className="py-12 border-b border-slate-200 bg-white">
+        <section className="py-10 sm:py-12 border-b border-slate-200 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
@@ -442,17 +368,18 @@ export function ConsultationStudio({
               </h2>
               <p className="text-sm text-slate-600">
                 Sélectionnez la formule adaptée à votre situation : les points
-                analysés et les éléments à préparer s’affichent ci-dessous.
+                analysés et les éléments à préparer s’affichent ci-dessous. Le
+                tarif se discute en privé avec Maître FAWABO.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {CONSULTATION_OPTIONS.map((opt) => {
                 const isSelected = consultationType === opt.id;
                 return (
                   <article
                     key={opt.id}
-                    className={`rounded-2xl border p-6 flex flex-col justify-between gap-4 transition-all ${
+                    className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all ${
                       isSelected
                         ? 'bg-[#FBF5E6]/60 border-[#D4A843] shadow-sm'
                         : 'bg-[#F7F9FB] border-slate-200 hover:border-slate-300'
@@ -460,8 +387,8 @@ export function ConsultationStudio({
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono font-bold text-[#9B6F14] tabular-nums">
-                          {formatFcfa(opt.priceFcfa)} · {formatEurApprox(opt.priceFcfa)}
+                        <span className="font-semibold text-[#9B6F14]">
+                          Tarif convenu en privé
                         </span>
                         <span className="font-mono text-slate-500">
                           {opt.duration}
@@ -496,13 +423,15 @@ export function ConsultationStudio({
                           .getElementById('consultation-form-anchor')
                           ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }}
-                      className={`w-full py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                      className={`w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-[#091145] text-white border-[#091145]'
                           : 'bg-white text-[#091145] border-slate-200 hover:border-[#D4A843]'
                       }`}
                     >
-                      {isSelected ? 'Formule sélectionnée ✓' : 'Choisir cette formule'}
+                      {isSelected
+                        ? 'Formule sélectionnée ✓'
+                        : 'Choisir cette formule'}
                     </button>
                   </article>
                 );
@@ -514,114 +443,79 @@ export function ConsultationStudio({
 
       <section
         id="consultation-form-anchor"
-        className="py-14 lg:py-16 bg-[#F7F9FB] text-[#091145]"
+        className="py-10 sm:py-14 lg:py-16 bg-[#F7F9FB] text-[#091145]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* En-tête + Navigation d'onglets */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+          {/* En-tête + Bascule Admin uniquement si connecté en tant que Maître */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 sm:pb-6 border-b border-slate-200">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
-                Réservation &amp; Espace Personnel
+                Demande de Rendez-vous Directe
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091145]">
-                Planifier votre séance et régler en toute sécurité
+                Planifier votre séance par formulaire
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            {isAdmin && (
               <div
                 role="tablist"
                 aria-label="Gestion des consultations"
-                className="flex items-center gap-1 p-1 bg-white rounded-xl border border-slate-200"
+                className="flex items-center gap-1 p-1 bg-white rounded-xl border border-slate-200 w-full sm:w-auto"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'reserver'}
                   onClick={() => setActiveTab('reserver')}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === 'reserver'
                       ? 'bg-[#091145] text-white'
                       : 'text-slate-600 hover:text-[#091145]'
                   }`}
                 >
-                  Nouvelle Consultation
+                  Formulaire Public
                 </button>
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={activeTab === 'historique'}
-                  onClick={() => setActiveTab('historique')}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    activeTab === 'historique'
+                  aria-selected={activeTab === 'admin'}
+                  onClick={() => setActiveTab('admin')}
+                  className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    activeTab === 'admin'
                       ? 'bg-[#091145] text-white'
                       : 'text-slate-600 hover:text-[#091145]'
                   }`}
                 >
-                  Mes Rendez-vous
+                  Espace Maître
                 </button>
-                {isAdmin && (
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === 'admin'}
-                    onClick={() => setActiveTab('admin')}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      activeTab === 'admin'
-                        ? 'bg-[#091145] text-white'
-                        : 'text-slate-600 hover:text-[#091145]'
-                    }`}
-                  >
-                    Espace Maître
-                  </button>
-                )}
               </div>
-
-              {user ? (
-                <button
-                  type="button"
-                  onClick={() => void signOutUser()}
-                  className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-[#091145] whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Déconnexion ({user.displayName?.split(' ')[0] ?? 'Compte'})
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => void handleGoogleLogin()}
-                  disabled={authBusy}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#8C6210] bg-[#FBF5E6] border border-[#D4A843] hover:bg-[#D4A843] hover:text-[#091145] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
-                >
-                  <UserCheck className="w-3.5 h-3.5" />
-                  <span>{authBusy ? 'Connexion...' : 'Connexion Client'}</span>
-                </button>
-              )}
-            </div>
+            )}
           </div>
 
-          {/* ONGLET 1 : RÉSERVER & PAYER */}
+          {/* FORMULAIRE DE RÉSERVATION DIRECT */}
           {activeTab === 'reserver' && (
             <>
               {confirmedReceipt ? (
-                <div className="bg-white rounded-2xl border border-[#D4A843] shadow-xl shadow-[#091145]/[0.06] p-6 sm:p-10 space-y-6 max-w-3xl mx-auto">
-                  <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-6">
+                <div className="bg-white rounded-2xl border border-[#D4A843] shadow-xl shadow-[#091145]/[0.06] p-5 sm:p-10 space-y-6 max-w-3xl mx-auto">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">
                     <div className="space-y-2">
                       <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#9B6F14]">
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Consultation &amp; Paiement Confirmés</span>
+                        <span>Demande de Rendez-vous Enregistrée</span>
                       </div>
-                      <h3 className="text-2xl font-bold text-[#091145]">
-                        Reçu Officiel du Sanctuaire FAWABO
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#091145]">
+                        Récapitulatif de Votre Demande — Sanctuaire FAWABO
                       </h3>
                       <p className="text-xs font-mono text-[#9B6F14] font-semibold tabular-nums">
-                        Référence : {confirmedReceipt.paymentReference}
+                        Référence : {confirmedReceipt.referenceCode}
                       </p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-[#F7F9FB] text-xs font-semibold text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl border border-slate-200 bg-[#F7F9FB] text-xs font-semibold text-[#091145] hover:border-[#D4A843] cursor-pointer"
                     >
                       <Printer className="w-4 h-4" />
                       <span>Imprimer</span>
@@ -646,7 +540,7 @@ export function ConsultationStudio({
 
                     <div className="space-y-1.5">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
-                        Rendez-vous
+                        Rendez-vous souhaité
                       </p>
                       <p className="text-[#091145] font-bold">
                         {
@@ -661,7 +555,7 @@ export function ConsultationStudio({
                       </p>
                       <p className="text-slate-600">
                         {confirmedReceipt.mode === 'en_ligne'
-                          ? 'En ligne (Vidéo / WhatsApp sécurisé)'
+                          ? 'En ligne (Vidéo / WhatsApp privé)'
                           : 'En présentiel au Sanctuaire'}
                       </p>
                     </div>
@@ -670,7 +564,7 @@ export function ConsultationStudio({
                   {confirmedReceipt.selectedRemedies.length > 0 && (
                     <div className="pt-4 border-t border-slate-200 space-y-2">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
-                        Préparations &amp; Remèdes Inclus
+                        Préparations &amp; Remèdes Demandés
                       </p>
                       <ul className="space-y-1 text-sm text-slate-700">
                         {confirmedReceipt.selectedRemedies.map((rem) => (
@@ -680,51 +574,68 @@ export function ConsultationStudio({
                     </div>
                   )}
 
-                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                  {emailNotice && (
+                    <div
+                      className={`rounded-xl border p-4 text-xs leading-relaxed ${
+                        emailNotice.sent
+                          ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
+                          : 'bg-[#F7F9FB] border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      {emailNotice.sent ? (
+                        <p>
+                          Confirmation envoyée par email à{' '}
+                          <strong className="font-semibold">
+                            {confirmedReceipt.clientEmail}
+                          </strong>{' '}
+                          et notification transmise à{' '}
+                          <strong className="font-semibold">
+                            {emailNotice.adminEmail}
+                          </strong>
+                          .
+                        </p>
+                      ) : (
+                        <p>
+                          {emailNotice.message ??
+                            'Votre demande de rendez-vous a bien été enregistrée.'}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs text-slate-500">
-                        Réglé via {confirmedReceipt.paymentProvider}
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                        Honoraires &amp; Modalités
                       </p>
-                      <p className="font-mono text-2xl font-bold text-[#091145] tabular-nums mt-1">
-                        {formatFcfa(confirmedReceipt.totalAmountFcfa)}
+                      <p className="text-sm font-bold text-[#091145] mt-1">
+                        À discuter directement en privé avec Maître FAWABO
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setConfirmedReceipt(null);
-                          setActiveTab('historique');
-                        }}
-                        className="px-5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-xs font-semibold text-[#091145] hover:border-[#D4A843] cursor-pointer"
-                      >
-                        Voir dans Mes Rendez-vous
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmedReceipt(null)}
-                        className="px-5 py-2.5 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer"
-                      >
-                        Nouvelle demande
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmedReceipt(null)}
+                      className="px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer w-full sm:w-auto text-center"
+                    >
+                      Nouvelle demande
+                    </button>
                   </div>
                 </div>
               ) : (
                 <form
                   onSubmit={handleSubmitBooking}
-                  className="grid lg:grid-cols-12 gap-8 items-start"
+                  className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start"
                 >
                   {/* Colonne gauche : Formulaire Consultation + Créneau */}
-                  <div className="lg:col-span-7 space-y-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                  <div className="lg:col-span-7 space-y-7 sm:space-y-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8">
                     {/* Étape 1 : Type de consultation */}
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-xl font-bold text-[#091145]">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
                           01. Nature de la consultation
                         </h3>
-                        <span className="font-mono text-xs font-semibold text-[#9B6F14] tabular-nums">
+                        <span className="font-mono text-xs font-semibold text-[#9B6F14] tabular-nums shrink-0">
                           {selectedConsultOption.duration}
                         </span>
                       </div>
@@ -737,7 +648,7 @@ export function ConsultationStudio({
                               key={opt.id}
                               type="button"
                               onClick={() => setConsultationType(opt.id)}
-                              className={`text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                              className={`text-left p-3.5 sm:p-4 min-h-[44px] rounded-xl border transition-colors cursor-pointer ${
                                 selected
                                   ? 'bg-[#FBF5E6] border-[#D4A843]'
                                   : 'bg-[#F7F9FB] border-slate-200 hover:border-slate-300'
@@ -747,7 +658,7 @@ export function ConsultationStudio({
                                 {opt.label}
                               </span>
                               <p className="font-mono text-xs text-[#9B6F14] font-semibold mt-1.5 tabular-nums">
-                                {formatFcfa(opt.priceFcfa)}
+                                {opt.duration}
                               </p>
                             </button>
                           );
@@ -760,7 +671,7 @@ export function ConsultationStudio({
 
                     {/* Étape 2 : Date, Heure & Format */}
                     <div className="pt-6 border-t border-slate-200 space-y-4">
-                      <h3 className="text-xl font-bold text-[#091145]">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
                         02. Date &amp; créneau de rendez-vous
                       </h3>
 
@@ -778,7 +689,7 @@ export function ConsultationStudio({
                             onChange={(e) =>
                               setMode(e.target.value as ConsultationMode)
                             }
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                           >
                             <option value="en_ligne">
                               En ligne (Appel vidéo ou WhatsApp privé)
@@ -804,7 +715,7 @@ export function ConsultationStudio({
                               onChange={(e) =>
                                 setAppointmentDate(e.target.value)
                               }
-                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                             >
                               {availableDates.map((d) => (
                                 <option key={d.iso} value={d.iso}>
@@ -826,7 +737,7 @@ export function ConsultationStudio({
                               key={slot}
                               type="button"
                               onClick={() => setTimeSlot(slot)}
-                              className={`py-2 px-2 rounded-xl border font-mono text-xs tabular-nums transition-colors cursor-pointer flex items-center justify-center gap-1 ${
+                              className={`min-h-[44px] py-2.5 px-2 rounded-xl border font-mono text-xs tabular-nums transition-colors cursor-pointer flex items-center justify-center gap-1 ${
                                 timeSlot === slot
                                   ? 'bg-[#091145] text-white border-[#091145] font-semibold'
                                   : 'bg-[#F7F9FB] text-[#091145] border-slate-200 hover:border-[#D4A843]'
@@ -842,8 +753,8 @@ export function ConsultationStudio({
 
                     {/* Étape 3 : Coordonnées confidentielles */}
                     <div className="pt-6 border-t border-slate-200 space-y-4">
-                      <h3 className="text-xl font-bold text-[#091145]">
-                        03. Dossier confidentiel du consultant
+                      <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
+                        03. Vos coordonnées confidentielles
                       </h3>
 
                       <div className="grid sm:grid-cols-2 gap-4">
@@ -862,7 +773,7 @@ export function ConsultationStudio({
                             value={clientName}
                             onChange={(e) => setClientName(e.target.value)}
                             placeholder="Ex. Kouassi Koffi"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
                           />
                         </div>
 
@@ -881,7 +792,7 @@ export function ConsultationStudio({
                             value={clientPhone}
                             onChange={(e) => setClientPhone(e.target.value)}
                             placeholder="+229 01 00 00 00 00"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
                           />
                         </div>
 
@@ -900,7 +811,7 @@ export function ConsultationStudio({
                             value={clientEmail}
                             onChange={(e) => setClientEmail(e.target.value)}
                             placeholder="nom@exemple.com"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
                           />
                         </div>
 
@@ -918,7 +829,7 @@ export function ConsultationStudio({
                             value={birthDate}
                             onChange={(e) => setBirthDate(e.target.value)}
                             placeholder="JJ/MM/AAAA"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -938,34 +849,50 @@ export function ConsultationStudio({
                           value={situationNotes}
                           onChange={(e) => setSituationNotes(e.target.value)}
                           placeholder="Décrivez librement ce que vous traversez, vos attentes ou les préparations souhaitées..."
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Colonne droite : Récapitulatif + Paiement Sécurisé */}
-                  <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xl shadow-[#091145]/[0.07] p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
+                  {/* Colonne droite : Récapitulatif & Envoi de la demande */}
+                  <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xl shadow-[#091145]/[0.07] p-4 sm:p-8 space-y-6 lg:sticky lg:top-24">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                       <div>
-                        <h3 className="text-xl font-bold text-[#091145]">
-                          04. Règlement Sécurisé
+                        <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
+                          04. Récapitulatif &amp; Envoi
                         </h3>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          Validation immédiate de votre créneau
+                          Confirmation par email immédiate
                         </p>
                       </div>
                       <ShieldCheck className="w-5 h-5 text-[#9B6F14]" />
                     </div>
 
-                    {/* Récapitulatif des coûts */}
+                    {/* Récapitulatif de la demande */}
                     <div className="space-y-3 text-sm">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[#091145] font-medium">
+                        <span className="text-[#091145] font-semibold">
                           {selectedConsultOption.label}
                         </span>
-                        <span className="font-mono font-semibold text-[#091145] tabular-nums shrink-0">
-                          {formatFcfa(selectedConsultOption.priceFcfa)}
+                        <span className="font-mono text-xs font-semibold text-[#9B6F14] tabular-nums shrink-0">
+                          {selectedConsultOption.duration}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs text-slate-600">
+                        <span>Créneau souhaité</span>
+                        <span className="font-mono font-medium text-[#091145] tabular-nums">
+                          {appointmentDate} · {timeSlot}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs text-slate-600">
+                        <span>Format</span>
+                        <span className="font-medium text-[#091145]">
+                          {mode === 'en_ligne'
+                            ? 'En ligne (Vidéo / WhatsApp)'
+                            : 'Au Sanctuaire'}
                         </span>
                       </div>
 
@@ -982,238 +909,29 @@ export function ConsultationStudio({
                               <span className="truncate">
                                 {item.name} × {item.quantity}
                               </span>
-                              <div className="flex items-center gap-2 shrink-0">
-                                <span className="font-mono font-medium tabular-nums text-[#091145]">
-                                  {formatFcfa(item.priceFcfa * item.quantity)}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => onRemoveCartItem(item.id)}
-                                  className="text-slate-400 hover:text-red-600 cursor-pointer"
-                                >
-                                  Retirer
-                                </button>
-                              </div>
+                              <button
+                                type="button"
+                                onClick={() => onRemoveCartItem(item.id)}
+                                className="text-slate-400 hover:text-red-600 cursor-pointer shrink-0"
+                              >
+                                Retirer
+                              </button>
                             </div>
                           ))}
                         </div>
                       )}
-
-                      <div className="pt-3 border-t border-slate-200 flex items-baseline justify-between">
-                        <span className="font-bold text-[#091145]">
-                          Total à régler
-                        </span>
-                        <div className="text-right">
-                          <p className="font-mono text-xl font-bold text-[#9B6F14] tabular-nums">
-                            {formatFcfa(grandTotalFcfa)}
-                          </p>
-                          <p className="font-mono text-xs text-slate-500 tabular-nums">
-                            {formatEurApprox(grandTotalFcfa)}
-                          </p>
-                        </div>
-                      </div>
                     </div>
 
-                    {/* Choix du moyen de paiement */}
-                    <div className="space-y-3 pt-3 border-t border-slate-200">
-                      <span className="block text-xs font-semibold text-slate-600">
-                        Moyen de paiement
-                      </span>
-                      <div className="grid grid-cols-3 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod('mobile_money')}
-                          className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 cursor-pointer transition-colors ${
-                            paymentMethod === 'mobile_money'
-                              ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
-                              : 'bg-[#F7F9FB] border-slate-200 text-slate-600'
-                          }`}
-                        >
-                          <Smartphone className="w-4 h-4 text-[#9B6F14]" />
-                          <span>Mobile Money</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod('carte_bancaire')}
-                          className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 cursor-pointer transition-colors ${
-                            paymentMethod === 'carte_bancaire'
-                              ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
-                              : 'bg-[#F7F9FB] border-slate-200 text-slate-600'
-                          }`}
-                        >
-                          <CreditCard className="w-4 h-4 text-[#9B6F14]" />
-                          <span>Carte</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod('paypal')}
-                          className={`p-2.5 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 cursor-pointer transition-colors ${
-                            paymentMethod === 'paypal'
-                              ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
-                              : 'bg-[#F7F9FB] border-slate-200 text-slate-600'
-                          }`}
-                        >
-                          <Lock className="w-4 h-4 text-[#9B6F14]" />
-                          <span>PayPal</span>
-                        </button>
-                      </div>
-
-                      {paymentMethod === 'mobile_money' && (
-                        <div className="space-y-3 pt-2">
-                          <div className="space-y-1.5">
-                            <label
-                              htmlFor="mm-operator"
-                              className="block text-xs font-semibold text-slate-600"
-                            >
-                              Opérateur
-                            </label>
-                            <select
-                              id="mm-operator"
-                              value={mobileOperator}
-                              onChange={(e) =>
-                                setMobileOperator(e.target.value)
-                              }
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                            >
-                              {MOBILE_OPERATORS.map((op) => (
-                                <option key={op} value={op}>
-                                  {op}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <label
-                              htmlFor="mm-number"
-                              className="block text-xs font-semibold text-slate-600"
-                            >
-                              Numéro Mobile Money
-                            </label>
-                            <input
-                              id="mm-number"
-                              type="tel"
-                              value={mobileNumber}
-                              onChange={(e) => setMobileNumber(e.target.value)}
-                              placeholder="+225 07 00 00 00 00"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm font-mono text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                            />
-                          </div>
-                        </div>
-                      )}
-
-                      {paymentMethod === 'carte_bancaire' && (
-                        <div className="space-y-3 pt-2">
-                          <div className="space-y-1.5">
-                            <label
-                              htmlFor="card-holder"
-                              className="block text-xs font-semibold text-slate-600"
-                            >
-                              Titulaire de la carte
-                            </label>
-                            <input
-                              id="card-holder"
-                              type="text"
-                              value={cardHolder}
-                              onChange={(e) => setCardHolder(e.target.value)}
-                              placeholder="Nom complet sur la carte"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                            />
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <label
-                              htmlFor="card-number"
-                              className="block text-xs font-semibold text-slate-600"
-                            >
-                              Numéro de carte (Visa / Mastercard)
-                            </label>
-                            <input
-                              id="card-number"
-                              type="text"
-                              inputMode="numeric"
-                              value={cardNumber}
-                              onChange={(e) =>
-                                setCardNumber(formatCardNumber(e.target.value))
-                              }
-                              placeholder="4532 0000 0000 0000"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm font-mono text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                            />
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
-                              <label
-                                htmlFor="card-expiry"
-                                className="block text-xs font-semibold text-slate-600"
-                              >
-                                Expiration (MM/AA)
-                              </label>
-                              <input
-                                id="card-expiry"
-                                type="text"
-                                inputMode="numeric"
-                                value={cardExpiry}
-                                onChange={(e) =>
-                                  setCardExpiry(formatExpiry(e.target.value))
-                                }
-                                placeholder="08/28"
-                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm font-mono text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                              />
-                            </div>
-                            <div className="space-y-1.5">
-                              <label
-                                htmlFor="card-cvc"
-                                className="block text-xs font-semibold text-slate-600"
-                              >
-                                CVC
-                              </label>
-                              <input
-                                id="card-cvc"
-                                type="password"
-                                inputMode="numeric"
-                                maxLength={4}
-                                value={cardCvc}
-                                onChange={(e) =>
-                                  setCardCvc(e.target.value.replace(/\D/g, ''))
-                                }
-                                placeholder="123"
-                                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm font-mono text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {paymentMethod === 'paypal' && (
-                        <div className="space-y-1.5 pt-2">
-                          <label
-                            htmlFor="paypal-email"
-                            className="block text-xs font-semibold text-slate-600"
-                          >
-                            Email du compte PayPal
-                          </label>
-                          <input
-                            id="paypal-email"
-                            type="email"
-                            value={paypalEmail}
-                            onChange={(e) => setPaypalEmail(e.target.value)}
-                            placeholder="votre-email@paypal.com"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {!user && (
-                      <p className="text-xs text-slate-600 bg-[#F7F9FB] rounded-xl border border-slate-200 p-3 leading-relaxed">
-                        Lors de la validation, une connexion rapide via Google
-                        sécurisera votre dossier personnel pour retrouver votre
-                        reçu et vos rendez-vous à tout moment.
+                    <div className="rounded-xl bg-[#FBF5E6] border border-[#D4A843] p-4 space-y-1.5">
+                      <p className="text-xs font-bold text-[#091145]">
+                        Tarif discuté en privé avec le spiritualiste
                       </p>
-                    )}
+                      <p className="text-xs text-slate-700 leading-relaxed">
+                        Aucun paiement en ligne : le prix et les modalités
+                        seront discutés directement en privé avec Maître FAWABO
+                        lors de votre échange.
+                      </p>
+                    </div>
 
                     {formError && (
                       <div
@@ -1227,17 +945,18 @@ export function ConsultationStudio({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full py-4 px-5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-bold hover:bg-[#C2932B] transition-colors cursor-pointer disabled:opacity-60"
+                      className="w-full min-h-[50px] py-3.5 px-5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-bold hover:bg-[#C2932B] transition-colors cursor-pointer disabled:opacity-60"
                     >
                       {submitting
-                        ? 'Sécurisation et enregistrement...'
-                        : `Payer ${formatFcfa(grandTotalFcfa)} & Confirmer`}
+                        ? 'Enregistrement et envoi...'
+                        : 'Envoyer ma demande de rendez-vous'}
                     </button>
 
-                    <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-                      <Lock className="w-3 h-3 text-[#9B6F14]" />
+                    <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 text-center">
+                      <Lock className="w-3 h-3 text-[#9B6F14] shrink-0" />
                       <span>
-                        Transmission chiffrée · Confidentialité stricte garantie
+                        Sans création de compte · Confirmation envoyée par
+                        e-mail
                       </span>
                     </p>
                   </div>
@@ -1246,151 +965,68 @@ export function ConsultationStudio({
             </>
           )}
 
-          {/* ONGLET 2 : MES RENDEZ-VOUS */}
-          {activeTab === 'historique' && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-              {!user ? (
-                <div className="py-10 text-center space-y-4 max-w-md mx-auto">
-                  <h3 className="text-2xl font-bold text-[#091145]">
-                    Accédez à vos consultations privées
-                  </h3>
-                  <p className="text-sm text-slate-600">
-                    Connectez-vous avec votre compte Google pour consulter vos
-                    rendez-vous confirmés et vos reçus de paiement.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => void handleGoogleLogin()}
-                    className="px-6 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer"
-                  >
-                    Se connecter avec Google
-                  </button>
-                </div>
-              ) : loadingHistory ? (
-                <p className="text-sm text-slate-600 py-8 text-center">
-                  Chargement de vos rendez-vous...
-                </p>
-              ) : myConsultations.length === 0 ? (
-                <div className="py-10 text-center space-y-4">
-                  <p className="text-2xl font-bold text-[#091145]">
-                    Aucun rendez-vous enregistré
-                  </p>
-                  <p className="text-sm text-slate-600">
-                    Réservez votre première consultation spirituelle pour la
-                    voir apparaître ici.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('reserver')}
-                    className="px-6 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer"
-                  >
-                    Prendre rendez-vous
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {myConsultations.map((item) => (
-                    <div
-                      key={item.id}
-                      className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
-                    >
-                      <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                          <span className="font-mono text-[#9B6F14] font-semibold">
-                            {item.paymentReference}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono tabular-nums">
-                            {item.appointmentDate} à {item.timeSlot}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-semibold text-[#091145]">
-                            {item.status === 'confirmee'
-                              ? 'Confirmée'
-                              : item.status === 'terminee'
-                                ? 'Terminée'
-                                : 'Annulée'}
-                          </span>
-                        </div>
-                        <h4 className="text-lg font-bold text-[#091145]">
-                          {
-                            CONSULTATION_OPTIONS.find(
-                              (o) => o.id === item.consultationType,
-                            )?.label
-                          }
-                        </h4>
-                        <p className="text-xs text-slate-600">
-                          {item.mode === 'en_ligne'
-                            ? 'Consultation en ligne'
-                            : 'Au Sanctuaire'}{' '}
-                          · Réglé par {item.paymentProvider}
-                        </p>
-                        {item.selectedRemedies.length > 0 && (
-                          <p className="text-xs text-slate-500">
-                            Préparations : {item.selectedRemedies.join(', ')}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-4 shrink-0">
-                        <p className="font-mono text-base font-bold text-[#091145] tabular-nums">
-                          {formatFcfa(item.totalAmountFcfa)}
-                        </p>
-                        {item.status === 'confirmee' && (
-                          <button
-                            type="button"
-                            onClick={() => void handleCancelConsultation(item.id)}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-700 hover:bg-red-50 cursor-pointer"
-                          >
-                            Annuler
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* ONGLET 3 : ESPACE MAÎTRE (ADMIN) */}
+          {/* ONGLET ADMIN : ESPACE MAÎTRE */}
           {activeTab === 'admin' && isAdmin && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-2xl font-bold text-[#091145]">
-                    Registre des Consultations — Maître FAWABO
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#091145]">
+                    Registre des Demandes — Maître FAWABO
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Suivi des rendez-vous confirmés et des demandes de remèdes
+                    Suivi des rendez-vous et demandes de préparations reçues par
+                    formulaire
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => void loadAdminConsultations()}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7F9FB] border border-slate-200 text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                  onClick={() => {
+                    void loadAdminConsultations();
+                    void loadEmailStatus();
+                  }}
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold bg-[#F7F9FB] border border-slate-200 text-[#091145] hover:border-[#D4A843] cursor-pointer"
                 >
                   Actualiser
                 </button>
               </div>
 
-              {loadingHistory ? (
+              {smtpStatus && (
+                <div
+                  className={`rounded-xl border p-4 text-xs flex flex-wrap items-center justify-between gap-2 ${
+                    smtpStatus.configured
+                      ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
+                      : 'bg-[#F7F9FB] border-slate-200 text-slate-700'
+                  }`}
+                >
+                  <span>
+                    Messagerie Hostinger ({smtpStatus.host}:{smtpStatus.port} →{' '}
+                    <strong>{smtpStatus.adminEmail}</strong>) :{' '}
+                    <strong>
+                      {smtpStatus.configured
+                        ? 'Active et prête pour les notifications'
+                        : 'En attente de SMTP_USER et SMTP_PASS dans les Secrets'}
+                    </strong>
+                  </span>
+                </div>
+              )}
+
+              {loadingAdmin ? (
                 <p className="text-sm text-slate-600 py-6">Chargement...</p>
               ) : adminConsultations.length === 0 ? (
                 <p className="text-sm text-slate-600 py-6">
-                  Aucune consultation enregistrée pour le moment.
+                  Aucune demande enregistrée pour le moment.
                 </p>
               ) : (
                 <div className="space-y-4">
                   {adminConsultations.map((c) => (
                     <div
                       key={c.id}
-                      className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-5 space-y-3"
+                      className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="text-xs text-slate-600 flex flex-wrap items-center gap-2">
                           <span className="font-mono text-[#9B6F14] font-semibold">
-                            {c.paymentReference}
+                            {c.referenceCode}
                           </span>
                           <span aria-hidden="true">·</span>
                           <span className="font-semibold text-[#091145]">
@@ -1398,6 +1034,8 @@ export function ConsultationStudio({
                           </span>
                           <span aria-hidden="true">·</span>
                           <span>{c.clientPhone}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{c.clientEmail}</span>
                           <span aria-hidden="true">·</span>
                           <span className="font-mono tabular-nums">
                             {c.appointmentDate} {c.timeSlot}
@@ -1414,22 +1052,28 @@ export function ConsultationStudio({
                                 e.target.value as ConsultationStatus,
                               )
                             }
-                            className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-[#091145]"
+                            className="px-2.5 py-1.5 min-h-[38px] rounded-lg bg-white border border-slate-200 text-base sm:text-xs text-[#091145]"
                           >
-                            <option value="confirmee">Confirmée</option>
-                            <option value="terminee">Terminée</option>
-                            <option value="annulee">Annulée</option>
+                            {(
+                              Object.keys(STATUS_LABELS) as ConsultationStatus[]
+                            ).map((st) => (
+                              <option key={st} value={st}>
+                                {STATUS_LABELS[st]}
+                              </option>
+                            ))}
                           </select>
-                          <span className="font-mono text-xs text-[#091145] font-bold tabular-nums">
-                            {formatFcfa(c.totalAmountFcfa)}
+                          <span className="text-xs font-semibold text-[#9B6F14]">
+                            Tarif en privé
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-sm text-[#091145]">{c.situationNotes}</p>
+                      <p className="text-sm text-[#091145]">
+                        {c.situationNotes}
+                      </p>
                       {c.selectedRemedies.length > 0 && (
                         <p className="text-xs text-slate-500">
-                          Remèdes : {c.selectedRemedies.join(' · ')}
+                          Préparations : {c.selectedRemedies.join(' · ')}
                         </p>
                       )}
                     </div>

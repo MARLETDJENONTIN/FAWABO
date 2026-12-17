@@ -2,15 +2,15 @@
   "entities": {
     "Consultation": {
       "title": "Consultation",
-      "description": "Rendez-vous de consultation spirituelle ou commande de remèdes traditionnels avec paiement sécurisé.",
+      "description": "Demande de rendez-vous de consultation spirituelle ou de préparations traditionnelles soumise via formulaire (tarif convenu en privé avec Maître FAWABO).",
       "type": "object",
       "properties": {
-        "userId": {
+        "referenceCode": {
           "type": "string",
-          "description": "Identifiant Firebase Auth du client",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
+          "description": "Référence unique de la demande",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^FAW-[A-Z0-9\\-]+$"
         },
         "clientName": {
           "type": "string",
@@ -66,39 +66,12 @@
         },
         "selectedRemedies": {
           "type": "array",
-          "description": "Liste bornée des savons, parfums ou remèdes inclus"
-        },
-        "totalAmountFcfa": {
-          "type": "number",
-          "description": "Montant total réglé en FCFA"
-        },
-        "paymentMethod": {
-          "type": "string",
-          "description": "Moyen de paiement utilisé",
-          "enum": ["carte_bancaire", "mobile_money", "paypal"]
-        },
-        "paymentProvider": {
-          "type": "string",
-          "description": "Opérateur ou réseau de paiement",
-          "minLength": 2,
-          "maxLength": 60
-        },
-        "paymentReference": {
-          "type": "string",
-          "description": "Référence unique de transaction",
-          "minLength": 8,
-          "maxLength": 40,
-          "pattern": "^FAW-[A-Z0-9\\-]+$"
-        },
-        "paymentStatus": {
-          "type": "string",
-          "description": "Statut du règlement",
-          "enum": ["paye", "en_attente"]
+          "description": "Liste bornée des savons, parfums ou remèdes demandés"
         },
         "status": {
           "type": "string",
           "description": "Statut du rendez-vous",
-          "enum": ["confirmee", "terminee", "annulee"]
+          "enum": ["en_attente", "confirmee", "terminee", "annulee"]
         },
         "createdAt": {
           "type": "string",
@@ -112,7 +85,7 @@
         }
       },
       "required": [
-        "userId",
+        "referenceCode",
         "clientName",
         "clientEmail",
         "clientPhone",
@@ -123,11 +96,6 @@
         "timeSlot",
         "situationNotes",
         "selectedRemedies",
-        "totalAmountFcfa",
-        "paymentMethod",
-        "paymentProvider",
-        "paymentReference",
-        "paymentStatus",
         "status",
         "createdAt",
         "updatedAt"
@@ -138,13 +106,6 @@
       "description": "Témoignage public sans PII d'un client accompagné par Maître FAWABO.",
       "type": "object",
       "properties": {
-        "authorUid": {
-          "type": "string",
-          "description": "Identifiant Firebase Auth de l'auteur",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
-        },
         "authorName": {
           "type": "string",
           "description": "Nom ou prénom affiché",
@@ -189,7 +150,6 @@
         }
       },
       "required": [
-        "authorUid",
         "authorName",
         "city",
         "domain",
@@ -270,7 +230,7 @@
   "firestore": {
     "/consultations/{consultationId}": {
       "schema": { "$ref": "#/entities/Consultation" },
-      "description": "Dossiers privés de consultations, rendez-vous et paiements des clients"
+      "description": "Demandes privées de rendez-vous soumises par formulaire (lecture réservée à Maître FAWABO)"
     },
     "/testimonials/{testimonialId}": {
       "schema": { "$ref": "#/entities/Testimonial" },

@@ -3,6 +3,10 @@ import type { PageId } from '../types';
 
 interface FooterProps {
   onNavigatePage: (page: PageId) => void;
+  isAdmin?: boolean;
+  onAdminLogin?: () => void;
+  onAdminLogout?: () => void;
+  adminNotice?: string | null;
 }
 
 const FOOTER_PAGES: PageId[] = [
@@ -15,14 +19,20 @@ const FOOTER_PAGES: PageId[] = [
   'blog',
 ];
 
-export function Footer({ onNavigatePage }: FooterProps) {
+export function Footer({
+  onNavigatePage,
+  isAdmin = false,
+  onAdminLogin,
+  onAdminLogout,
+  adminNotice,
+}: FooterProps) {
   const handleLink = (e: React.MouseEvent, page: PageId) => {
     e.preventDefault();
     onNavigatePage(page);
   };
 
   return (
-    <footer className="bg-[#091145] text-slate-300 pt-14 pb-12 border-t border-[#D4A843]/25">
+    <footer className="bg-[#091145] text-slate-300 pt-12 pb-24 md:pt-14 md:pb-12 border-t border-[#D4A843]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
@@ -51,7 +61,7 @@ export function Footer({ onNavigatePage }: FooterProps) {
               remèdes ancestraux et travaux d’harmonie affective.
             </p>
             <p className="text-xs font-mono text-[#F3D37A]">
-              Consultations 7j/7 · 09h00 — 21h00 · Paiement sécurisé
+              Consultations 7j/7 · 09h00 — 21h00 · Tarif convenu en privé
             </p>
           </div>
 
@@ -95,10 +105,35 @@ export function Footer({ onNavigatePage }: FooterProps) {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Sanctuaire FAWABO. Tous droits réservés.</p>
-          <p>
-            Tradition spirituelle &amp; guérison ancestrale · Confidentialité garantie
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <span>
+              Tradition spirituelle &amp; guérison ancestrale · Confidentialité
+              garantie
+            </span>
+            {isAdmin && onAdminLogout ? (
+              <button
+                type="button"
+                onClick={onAdminLogout}
+                className="text-[#F3D37A] hover:underline cursor-pointer"
+              >
+                Déconnexion Maître
+              </button>
+            ) : (
+              onAdminLogin && (
+                <button
+                  type="button"
+                  onClick={onAdminLogin}
+                  className="text-slate-400 hover:text-[#F3D37A] transition-colors cursor-pointer"
+                >
+                  Accès Maître
+                </button>
+              )
+            )}
+          </div>
         </div>
+        {adminNotice && (
+          <p className="text-center text-xs text-[#F3D37A]">{adminNotice}</p>
+        )}
       </div>
     </footer>
   );

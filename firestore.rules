@@ -33,20 +33,16 @@ service cloud.firestore {
     // 3. Validation Blueprints
     function isValidConsultation(data) {
       return data.keys().hasAll([
-          'userId', 'clientName', 'clientEmail', 'clientPhone', 'birthDate',
+          'referenceCode', 'clientName', 'clientEmail', 'clientPhone', 'birthDate',
           'consultationType', 'mode', 'appointmentDate', 'timeSlot',
-          'situationNotes', 'selectedRemedies', 'totalAmountFcfa',
-          'paymentMethod', 'paymentProvider', 'paymentReference',
-          'paymentStatus', 'status', 'createdAt', 'updatedAt'
+          'situationNotes', 'selectedRemedies', 'status', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'userId', 'clientName', 'clientEmail', 'clientPhone', 'birthDate',
+          'referenceCode', 'clientName', 'clientEmail', 'clientPhone', 'birthDate',
           'consultationType', 'mode', 'appointmentDate', 'timeSlot',
-          'situationNotes', 'selectedRemedies', 'totalAmountFcfa',
-          'paymentMethod', 'paymentProvider', 'paymentReference',
-          'paymentStatus', 'status', 'createdAt', 'updatedAt'
+          'situationNotes', 'selectedRemedies', 'status', 'createdAt', 'updatedAt'
         ])
-        && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.referenceCode is string && data.referenceCode.size() >= 8 && data.referenceCode.size() <= 40 && data.referenceCode.matches('^FAW-[A-Z0-9\\-]+$')
         && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
         && data.clientEmail is string && data.clientEmail.size() >= 5 && data.clientEmail.size() <= 160
         && data.clientPhone is string && data.clientPhone.size() >= 6 && data.clientPhone.size() <= 40
@@ -58,26 +54,20 @@ service cloud.firestore {
         && data.situationNotes is string && data.situationNotes.size() >= 10 && data.situationNotes.size() <= 2000
         && data.selectedRemedies is list && data.selectedRemedies.size() <= 15
         && (data.selectedRemedies.size() == 0 || (data.selectedRemedies[0] is string && data.selectedRemedies[0].size() <= 120))
-        && data.totalAmountFcfa is number && data.totalAmountFcfa >= 0 && data.totalAmountFcfa <= 10000000
-        && data.paymentMethod in ['carte_bancaire', 'mobile_money', 'paypal']
-        && data.paymentProvider is string && data.paymentProvider.size() >= 2 && data.paymentProvider.size() <= 60
-        && data.paymentReference is string && data.paymentReference.size() >= 8 && data.paymentReference.size() <= 40 && data.paymentReference.matches('^FAW-[A-Z0-9\\-]+$')
-        && data.paymentStatus in ['paye', 'en_attente']
-        && data.status in ['confirmee', 'terminee', 'annulee']
+        && data.status in ['en_attente', 'confirmee', 'terminee', 'annulee']
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
 
     function isValidTestimonial(data) {
       return data.keys().hasAll([
-          'authorUid', 'authorName', 'city', 'domain',
+          'authorName', 'city', 'domain',
           'beforeSituation', 'outcome', 'rating', 'approved', 'createdAt'
         ])
         && data.keys().hasOnly([
-          'authorUid', 'authorName', 'city', 'domain',
+          'authorName', 'city', 'domain',
           'beforeSituation', 'outcome', 'rating', 'approved', 'createdAt'
         ])
-        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 && data.authorUid.matches('^[a-zA-Z0-9_\\-]+$')
         && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80
         && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
         && data.domain in ['amour', 'guerison', 'prosperite', 'protection']
@@ -110,49 +100,35 @@ service cloud.firestore {
 
     // 4. Collection Match Blocks
     match /consultations/{consultationId} {
-      allow get: if isSignedIn() && isValidId(consultationId) && (existing().userId == request.auth.uid || isAdmin());
-      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
-      allow create: if isSignedIn()
-        && isValidId(consultationId)
+      allow get: if isAdmin() && isValidId(consultationId);
+      allow list: if isAdmin();
+      allow create: if isValidId(consultationId)
         && isValidConsultation(incoming())
-        && incoming().userId == request.auth.uid
-        && incoming().status == 'confirmee'
+        && incoming().status == 'en_attente'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isSignedIn()
+      allow update: if isAdmin()
         && isValidId(consultationId)
         && isValidConsultation(incoming())
-        && incoming().userId == existing().userId
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && (
-          isAdmin() ||
-          (
-            existing().userId == request.auth.uid
-            && existing().status == 'confirmee'
-            && incoming().status == 'annulee'
-            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
-          )
-        );
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
       allow delete: if isAdmin() && isValidId(consultationId);
     }
 
     match /testimonials/{testimonialId} {
-      allow get: if isValidId(testimonialId) && (existing().approved == true || isAdmin() || (isSignedIn() && existing().authorUid == request.auth.uid));
-      allow list: if existing().approved == true || isAdmin() || (isSignedIn() && existing().authorUid == request.auth.uid);
-      allow create: if isSignedIn()
-        && isValidId(testimonialId)
+      allow get: if isValidId(testimonialId) && (existing().approved == true || isAdmin());
+      allow list: if existing().approved == true || isAdmin();
+      allow create: if isValidId(testimonialId)
         && isValidTestimonial(incoming())
-        && incoming().authorUid == request.auth.uid
         && incoming().approved == true
         && incoming().createdAt == request.time;
       allow update: if isAdmin()
         && isValidId(testimonialId)
         && isValidTestimonial(incoming())
-        && incoming().authorUid == existing().authorUid
         && incoming().createdAt == existing().createdAt
         && incoming().diff(existing()).affectedKeys().hasOnly(['approved', 'authorName', 'city', 'domain', 'beforeSituation', 'outcome', 'rating']);
-      allow delete: if isValidId(testimonialId) && (isAdmin() || (isSignedIn() && existing().authorUid == request.auth.uid));
+      allow delete: if isAdmin() && isValidId(testimonialId);
     }
 
     match /blog_posts/{postId} {

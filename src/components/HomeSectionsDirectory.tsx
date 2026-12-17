@@ -70,11 +70,11 @@ const DIRECTORY_CARDS: {
     kicker: 'Séances Privées',
     title: 'Consultation & Prise de Rendez-vous',
     description:
-      'Détail des 5 formules d’entretien, choix du créneau horaire en ligne ou sur place, et règlement sécurisé immédiat.',
+      'Détail des 5 formules d’entretien, choix du créneau horaire en ligne ou sur place, et demande par formulaire simple avec tarif convenu en privé.',
     highlights: [
       'Voyance, Amour, Guérison, Désenvoûtement & Ouverture d’affaires',
-      'Paiement par Mobile Money, Carte Bancaire ou PayPal',
-      'Suivi personnel dans Mes Rendez-vous et reçu officiel',
+      'Aucun paiement en ligne · Honoraires discutés en privé avec le Maître',
+      'Confirmation immédiate par e-mail avec référence de dossier',
     ],
     image: IMG_PARFUMS,
   },
@@ -87,7 +87,7 @@ const DIRECTORY_CARDS: {
       'Situations initiales, accompagnements suivis et résultats obtenus en amour, guérison traditionnelle, chance et protection.',
     highlights: [
       'Parcours classés par domaine avec avant / résultat',
-      'Publication authentifiée de votre propre retour',
+      'Publication directe de votre propre témoignage',
     ],
   },
   {
@@ -109,32 +109,33 @@ export function HomeSectionsDirectory({
   onNavigatePage,
 }: HomeSectionsDirectoryProps) {
   return (
-    <section id="sections" className="py-16 lg:py-20 bg-white text-[#091145]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <section id="sections" className="py-12 sm:py-16 lg:py-20 bg-white text-[#091145]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
               Domaines &amp; Spécialités
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#091145] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#091145] tracking-tight">
               Chaque section dispose d’une page détaillée
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Consultez les compositions végétales, les protocoles précis, les
-              durées de cure et les tarifs transparents avant votre séance.
+              Consultez les compositions végétales, les protocoles précis et les
+              durées de cure, puis échangez sur les honoraires en privé avec le
+              Maître.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => onNavigatePage('consultation')}
-            className="px-5 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-xs sm:text-sm font-semibold hover:bg-[#C2932B] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
+            className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-[#D4A843] text-[#091145] text-xs sm:text-sm font-semibold hover:bg-[#C2932B] transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center min-h-[44px]"
           >
             Accès direct : Prendre Rendez-vous
           </button>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {DIRECTORY_CARDS.map((card) => (
             <article
               key={card.pageId}
@@ -152,7 +153,7 @@ export function HomeSectionsDirectory({
                   </div>
                 )}
 
-                <div className="p-6 space-y-3.5">
+                <div className="p-5 sm:p-6 space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-[#9B6F14]">
                       {card.kicker}
@@ -160,7 +161,7 @@ export function HomeSectionsDirectory({
                     <span className="font-mono text-slate-400">{card.num}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#091145] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#091145] leading-snug">
                     {card.title}
                   </h3>
 
@@ -178,11 +179,11 @@ export function HomeSectionsDirectory({
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-1">
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1">
                 <button
                   type="button"
                   onClick={() => onNavigatePage(card.pageId)}
-                  className="w-full inline-flex items-center justify-between px-4 py-3 rounded-xl bg-[#F7F9FB] border border-slate-200 text-xs font-semibold text-[#091145] hover:bg-[#FBF5E6] hover:border-[#D4A843] transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-between px-4 py-3 rounded-xl bg-[#F7F9FB] border border-slate-200 text-xs font-semibold text-[#091145] hover:bg-[#FBF5E6] hover:border-[#D4A843] transition-colors cursor-pointer min-h-[44px]"
                 >
                   <span>Voir plus</span>
                   <ArrowRight className="w-4 h-4 text-[#9B6F14]" />

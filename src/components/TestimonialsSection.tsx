@@ -1,4 +1,3 @@
-import { type User } from 'firebase/auth';
 import {
   collection,
   doc,
@@ -17,20 +16,17 @@ import {
   db,
   handleFirestoreError,
   OperationType,
-  signInWithGoogle,
 } from '../lib/firebase';
 import type { PageId, TestimonialDomain, TestimonialRecord } from '../types';
 import { PageBottomNav, PageIntro } from './PageIntro';
 
 interface TestimonialsSectionProps {
-  user: User | null;
   onNavigatePage: (page: PageId) => void;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function TestimonialsSection({
-  user,
   onNavigatePage,
 }: TestimonialsSectionProps) {
   const [filter, setFilter] = useState<'all' | TestimonialDomain>('all');
@@ -45,12 +41,6 @@ export function TestimonialsSection({
   const [rating, setRating] = useState(5);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (user?.displayName && !authorName) {
-      setAuthorName(user.displayName);
-    }
-  }, [user, authorName]);
 
   const loadTestimonials = useCallback(async () => {
     try {
@@ -117,19 +107,8 @@ export function TestimonialsSection({
 
     setSubmitting(true);
     try {
-      let currentUser = user;
-      if (!currentUser) {
-        currentUser = await signInWithGoogle();
-      }
-      if (!currentUser.emailVerified) {
-        setFeedback('Votre compte Google doit être vérifié.');
-        setSubmitting(false);
-        return;
-      }
-
       const id = `tem_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       const payload = {
-        authorUid: currentUser.uid,
         authorName: cleanName,
         city: cleanCity,
         domain,
@@ -175,13 +154,13 @@ export function TestimonialsSection({
         ]}
       />
 
-      <section className="py-14 lg:py-16 bg-[#F7F9FB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+      <section className="py-10 sm:py-14 lg:py-16 bg-[#F7F9FB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200">
             <div
               role="tablist"
               aria-label="Filtrer les témoignages par domaine"
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-white rounded-xl border border-slate-200"
+              className="flex sm:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-white rounded-xl border border-slate-200 w-full sm:w-auto"
             >
               {(
                 [
@@ -225,7 +204,7 @@ export function TestimonialsSection({
             <button
               type="button"
               onClick={() => setShowForm((prev) => !prev)}
-              className="px-5 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+              className="px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] transition-colors whitespace-nowrap shrink-0 cursor-pointer w-full sm:w-auto text-center"
             >
               {showForm ? 'Fermer le formulaire' : 'Partager votre témoignage'}
             </button>
@@ -235,9 +214,9 @@ export function TestimonialsSection({
           {showForm && (
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5 max-w-3xl"
+              className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8 space-y-5 max-w-3xl"
             >
-              <h2 className="text-2xl font-bold text-[#091145]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#091145]">
                 Publier un retour d’expérience
               </h2>
 
@@ -257,7 +236,7 @@ export function TestimonialsSection({
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="Ex. Aminata B."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                   />
                 </div>
 
@@ -276,7 +255,7 @@ export function TestimonialsSection({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Ex. Lomé, Togo"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                   />
                 </div>
 
@@ -293,7 +272,7 @@ export function TestimonialsSection({
                     onChange={(e) =>
                       setDomain(e.target.value as TestimonialDomain)
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                   >
                     {(Object.keys(DOMAIN_LABELS) as TestimonialDomain[]).map(
                       (key) => (
@@ -321,7 +300,7 @@ export function TestimonialsSection({
                   value={beforeSituation}
                   onChange={(e) => setBeforeSituation(e.target.value)}
                   placeholder="Expliquez brièvement la difficulté que vous rencontriez..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                 />
               </div>
 
@@ -340,13 +319,13 @@ export function TestimonialsSection({
                   value={outcome}
                   onChange={(e) => setOutcome(e.target.value)}
                   placeholder="Décrivez les améliorations obtenues..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-slate-600">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-medium text-slate-600 mr-1">
                     Évaluation :
                   </span>
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -355,7 +334,7 @@ export function TestimonialsSection({
                       type="button"
                       onClick={() => setRating(star)}
                       aria-label={`${star} étoiles`}
-                      className="p-1 cursor-pointer"
+                      className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
                     >
                       <Star
                         className={`w-4 h-4 ${
@@ -371,13 +350,9 @@ export function TestimonialsSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-3 rounded-xl bg-[#091145] text-white text-xs font-semibold hover:bg-[#101D63] cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[#091145] text-white text-xs font-semibold hover:bg-[#101D63] cursor-pointer disabled:opacity-50"
                 >
-                  {submitting
-                    ? 'Publication...'
-                    : user
-                      ? 'Publier le témoignage'
-                      : 'Se connecter avec Google & Publier'}
+                  {submitting ? 'Publication...' : 'Publier le témoignage'}
                 </button>
               </div>
 
@@ -394,7 +369,7 @@ export function TestimonialsSection({
           )}
 
           {/* Grille des témoignages */}
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
             {allTestimonials.map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -406,7 +381,7 @@ export function TestimonialsSection({
                   ease: EASE_OUT,
                 }}
               >
-                <article className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] p-6 sm:p-7 h-full flex flex-col justify-between gap-6 transition-all">
+                <article className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] p-5 sm:p-7 h-full flex flex-col justify-between gap-5 sm:gap-6 transition-all">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs text-slate-500">
