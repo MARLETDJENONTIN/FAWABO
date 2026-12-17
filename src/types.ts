@@ -1,13 +1,33 @@
+export type PageId =
+  | 'accueil'
+  | 'savons-parfums'
+  | 'pharmacopee'
+  | 'amour'
+  | 'consultation'
+  | 'temoignages'
+  | 'blog';
+
 export type RemedyCategory = 'savons' | 'parfums' | 'medicaments' | 'amour';
+
+export type PharmacopeeGroup =
+  | 'protection'
+  | 'fertilite'
+  | 'vitalite'
+  | 'metabolisme'
+  | 'soins';
 
 export interface RemedyItem {
   id: string;
   name: string;
   category: RemedyCategory;
   categoryLabel: string;
+  subGroup?: PharmacopeeGroup;
   subtitle: string;
   description: string;
   usageRitual: string;
+  ingredients: string;
+  durationCure: string;
+  precautions: string;
   priceFcfa: number;
   format: string;
   imageUrl: string;

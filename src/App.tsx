@@ -4,44 +4,60 @@
  */
 
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import Lenis from 'lenis';
 import { MotionConfig } from 'motion/react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BlogSection } from './components/BlogSection';
 import { CartDrawer } from './components/CartDrawer';
 import { ConsultationStudio } from './components/ConsultationStudio';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
+import { HomePage } from './components/HomePage';
 import { LoveSanctuarySection } from './components/LoveSanctuarySection';
-import { PrologueSection } from './components/PrologueSection';
-import { RemediesCatalog } from './components/RemediesCatalog';
-import { SavarraHero } from './components/SavarraHero';
-import { SoundToggle } from './components/SoundToggle';
+import { PharmacopeePage } from './components/PharmacopeePage';
+import { SavonsParfumsPage } from './components/SavonsParfumsPage';
+import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { WhyFawaboSection } from './components/WhyFawaboSection';
 import { auth } from './lib/firebase';
-import {
-  BP,
-  gsap,
-  prefersReducedMotion,
-  ScrollTrigger,
-} from './lib/gsapSetup';
-import type { CartItem, ConsultationType, RemedyItem } from './types';
+import type { CartItem, ConsultationType, PageId, RemedyItem } from './types';
+
+const VALID_PAGES: PageId[] = [
+  'accueil',
+  'savons-parfums',
+  'pharmacopee',
+  'amour',
+  'consultation',
+  'temoignages',
+  'blog',
+];
+
+function getPageFromHash(): PageId {
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if ((VALID_PAGES as string[]).includes(raw)) {
+    return raw as PageId;
+  }
+  return 'accueil';
+}
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [fontsReady, setFontsReady] = useState(false);
-  const [darkInkToggle, setDarkInkToggle] = useState(false);
+  const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
 
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [preselectedType, setPreselectedType] =
     useState<ConsultationType>('voyance');
 
-  const lenisRef = useRef<Lenis | null>(null);
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getPageFromHash();
+      setActivePage(next);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
-  // Firebase Auth listener
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -50,134 +66,14 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-  // Wait for Syncopate 700, Cormorant Garamond 600, and Krona One 400 before GSAP + Slat init
-  useEffect(() => {
-    let active = true;
-    const loadFonts = async () => {
-      try {
-        await Promise.race([
-          Promise.all([
-            document.fonts.load('700 100px Syncopate'),
-            document.fonts.load('600 40px "Cormorant Garamond"'),
-            document.fonts.load('20px "Krona One"'),
-          ]),
-          new Promise((resolve) => window.setTimeout(resolve, 2500)),
-        ]);
-      } catch {
-        // Proceed with fallback fonts if font loading throws
-      }
-      if (active) {
-        setFontsReady(true);
-        window.requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
-        });
-      }
-    };
-    void loadFonts();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  // Lenis smooth scroll + GSAP ticker + BP breakpoint reload + SoundToggle contrast detector
-  useEffect(() => {
-    const reduced = prefersReducedMotion();
-    let wasDesktop = window.innerWidth >= BP;
-
-    const updateSoundInk = () => {
-      // Only while hovering at top over the full-screen dark hero photo use light bars;
-      // everywhere else on the white background use dark ink bars.
-      setDarkInkToggle(window.scrollY > window.innerHeight * 0.72);
-    };
-
-    if (!reduced) {
-      const lenis = new Lenis({
-        duration: 1.2,
-        smoothWheel: true,
-        touchMultiplier: 2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        infinite: false,
-        autoRaf: false,
-      });
-      lenisRef.current = lenis;
-
-      const onTick = (time: number) => {
-        lenis.raf(time * 1000);
-      };
-
-      const onLenisScroll = () => {
-        ScrollTrigger.update();
-        updateSoundInk();
-      };
-
-      lenis.on('scroll', onLenisScroll);
-      gsap.ticker.add(onTick);
-      gsap.ticker.lagSmoothing(0);
-
-      const onResize = () => {
-        const isDesktop = window.innerWidth >= BP;
-        if (isDesktop !== wasDesktop) {
-          window.location.reload();
-          return;
-        }
-        wasDesktop = isDesktop;
-        updateSoundInk();
-      };
-
-      window.addEventListener('resize', onResize);
-      updateSoundInk();
-
-      return () => {
-        window.removeEventListener('resize', onResize);
-        gsap.ticker.remove(onTick);
-        lenis.off('scroll', onLenisScroll);
-        lenis.destroy();
-        lenisRef.current = null;
-      };
+  const handleNavigatePage = useCallback((page: PageId) => {
+    setActivePage(page);
+    setCartOpen(false);
+    const nextHash = `#/${page}`;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
     }
-
-    const onScrollSimple = () => updateSoundInk();
-    const onResizeSimple = () => {
-      const isDesktop = window.innerWidth >= BP;
-      if (isDesktop !== wasDesktop) {
-        window.location.reload();
-        return;
-      }
-      wasDesktop = isDesktop;
-      updateSoundInk();
-    };
-    window.addEventListener('scroll', onScrollSimple, { passive: true });
-    window.addEventListener('resize', onResizeSimple);
-    updateSoundInk();
-
-    return () => {
-      window.removeEventListener('scroll', onScrollSimple);
-      window.removeEventListener('resize', onResizeSimple);
-    };
-  }, []);
-
-  // Refresh ScrollTrigger once fonts settle
-  useEffect(() => {
-    if (!fontsReady) return;
-    const id = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
-    return () => window.clearTimeout(id);
-  }, [fontsReady]);
-
-  const handleScrollTo = useCallback((selector: string) => {
-    const cleanTarget = selector.startsWith('#') ? selector : `#${selector}`;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(cleanTarget, { duration: 1.6 });
-    } else {
-      const el = document.querySelector(cleanTarget);
-      if (el) {
-        el.scrollIntoView({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'start',
-        });
-      }
-    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const cartCount = useMemo(
@@ -228,63 +124,88 @@ export default function App() {
       if (type) {
         setPreselectedType(type);
       }
-      handleScrollTo('#consultation');
+      handleNavigatePage('consultation');
     },
-    [handleScrollTo],
+    [handleNavigatePage],
   );
 
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#ffffff] text-[#141216] flex flex-col relative selection:bg-[#8A621E]/20 selection:text-[#141216]">
+        <div className="min-h-screen bg-white text-[#101D63] flex flex-col relative selection:bg-[#D4A843]/20 selection:text-[#101D63]">
+          <SiteHeader
+            activePage={activePage}
+            onNavigatePage={handleNavigatePage}
+            cartCount={cartCount}
+            onOpenCart={() => setCartOpen(true)}
+          />
+
           <main className="flex-1">
-            <SavarraHero
-              fontsReady={fontsReady}
-              cartCount={cartCount}
-              onOpenCart={() => setCartOpen(true)}
-              onScrollTo={handleScrollTo}
-            />
+            {activePage === 'accueil' && (
+              <HomePage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
+              />
+            )}
 
-            <PrologueSection fontsReady={fontsReady} />
+            {activePage === 'savons-parfums' && (
+              <SavonsParfumsPage
+                onNavigatePage={handleNavigatePage}
+                onAddToCart={handleAddToCart}
+                onOpenCart={() => setCartOpen(true)}
+                cartIds={cartIds}
+              />
+            )}
 
-            <WhyFawaboSection
-              fontsReady={fontsReady}
-              onScrollTo={handleScrollTo}
-            />
+            {activePage === 'pharmacopee' && (
+              <PharmacopeePage
+                onNavigatePage={handleNavigatePage}
+                onAddToCart={handleAddToCart}
+                cartIds={cartIds}
+              />
+            )}
 
-            <RemediesCatalog
-              onAddToCart={handleAddToCart}
-              cartCount={cartCount}
-              onOpenCart={() => setCartOpen(true)}
-              cartIds={cartIds}
-            />
+            {activePage === 'amour' && (
+              <LoveSanctuarySection
+                onNavigatePage={handleNavigatePage}
+                onSelectLoveConsultation={() => handleBookConsultation('amour')}
+                onAddToCart={(item) => {
+                  handleAddToCart(item);
+                  setCartOpen(true);
+                }}
+                cartIds={cartIds}
+              />
+            )}
 
-            <LoveSanctuarySection
-              onSelectLoveConsultation={() => handleBookConsultation('amour')}
-              onAddToCart={(item) => {
-                handleAddToCart(item);
-                setCartOpen(true);
-              }}
-            />
+            {activePage === 'consultation' && (
+              <ConsultationStudio
+                user={user}
+                authReady={authReady}
+                preselectedType={preselectedType}
+                cartItems={cartItems}
+                onClearCart={handleClearCart}
+                onRemoveCartItem={handleRemoveCartItem}
+                onNavigatePage={handleNavigatePage}
+              />
+            )}
 
-            <ConsultationStudio
-              user={user}
-              authReady={authReady}
-              preselectedType={preselectedType}
-              cartItems={cartItems}
-              onClearCart={handleClearCart}
-              onRemoveCartItem={handleRemoveCartItem}
-            />
+            {activePage === 'temoignages' && (
+              <TestimonialsSection
+                user={user}
+                onNavigatePage={handleNavigatePage}
+              />
+            )}
 
-            <TestimonialsSection user={user} />
-
-            <BlogSection
-              user={user}
-              onBookClick={() => handleBookConsultation()}
-            />
+            {activePage === 'blog' && (
+              <BlogSection
+                user={user}
+                onNavigatePage={handleNavigatePage}
+                onBookClick={() => handleBookConsultation()}
+              />
+            )}
           </main>
 
-          <Footer onScrollTo={handleScrollTo} />
+          <Footer onNavigatePage={handleNavigatePage} />
 
           <CartDrawer
             isOpen={cartOpen}
@@ -294,8 +215,6 @@ export default function App() {
             onRemoveItem={handleRemoveCartItem}
             onProceedToBooking={() => handleBookConsultation()}
           />
-
-          <SoundToggle darkInk={darkInkToggle} />
         </div>
       </MotionConfig>
     </ErrorBoundary>

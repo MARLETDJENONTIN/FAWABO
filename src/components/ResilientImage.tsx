@@ -18,27 +18,33 @@ export function ResilientImage({
   if (failed || !src) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center bg-gradient-to-br from-[#FAF8F4] via-[#F3EFE6] to-[#EAE3D5] border border-stone-200 p-6 text-center ${className}`}
+        className={`relative flex flex-col items-center justify-center bg-[#F7F9FB] border border-slate-200 p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
         <svg
-          className="w-12 h-12 text-[#8A621E]/70 mb-3"
+          className="w-11 h-11 text-[#9B6F14] mb-3"
           viewBox="0 0 64 64"
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="32" cy="32" r="24" stroke="currentColor" strokeWidth="1.2" />
+          <circle
+            cx="32"
+            cy="32"
+            r="24"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
           <polygon
             points="32,12 49,42 15,42"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.5"
             fill="none"
           />
-          <circle cx="32" cy="32" r="4" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="32" cy="32" r="4" stroke="currentColor" strokeWidth="1.5" />
         </svg>
         {title && (
-          <span className="font-serif text-base text-[#141216] max-w-[20ch]">
+          <span className="font-display text-sm font-bold text-[#091145] max-w-[22ch]">
             {title}
           </span>
         )}

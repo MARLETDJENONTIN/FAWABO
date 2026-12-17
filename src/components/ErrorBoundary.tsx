@@ -25,24 +25,24 @@ export class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#ffffff] text-[#141216] flex items-center justify-center px-6 py-16">
-          <div className="max-w-lg w-full bg-[#FAF9F7] border border-stone-200 p-8 space-y-5">
-            <p className="lbl text-[11px] text-[#8A621E]">
+        <div className="min-h-screen bg-[#F7F9FB] text-[#091145] flex items-center justify-center px-6 py-16">
+          <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 shadow-lg shadow-[#091145]/[0.05] p-8 space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
               Sanctuaire FAWABO · Interruption
             </p>
-            <h1 className="font-serif text-3xl font-semibold text-[#141216]">
+            <h1 className="text-2xl font-bold text-[#091145]">
               Une erreur technique s’est produite
             </h1>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               L’opération n’a pas pu aboutir. Vous pouvez recharger la page ou vérifier votre connexion.
             </p>
-            <p className="text-xs font-mono text-stone-600 bg-white border border-stone-200 p-3 break-words">
+            <p className="text-xs font-mono text-slate-600 bg-[#F7F9FB] border border-slate-200 rounded-xl p-3 break-words">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="lbl text-[11px] px-5 py-3 rounded-full bg-[#141216] text-white hover:bg-[#8A621E] transition-colors cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer"
             >
               Recharger le site
             </button>

@@ -1,113 +1,102 @@
+import { IMG_LOGO, PAGE_CONFIG } from '../data/catalog';
+import type { PageId } from '../types';
+
 interface FooterProps {
-  onScrollTo: (selector: string) => void;
+  onNavigatePage: (page: PageId) => void;
 }
 
-export function Footer({ onScrollTo }: FooterProps) {
-  const handleLink = (e: React.MouseEvent, target: string) => {
+const FOOTER_PAGES: PageId[] = [
+  'accueil',
+  'savons-parfums',
+  'pharmacopee',
+  'amour',
+  'consultation',
+  'temoignages',
+  'blog',
+];
+
+export function Footer({ onNavigatePage }: FooterProps) {
+  const handleLink = (e: React.MouseEvent, page: PageId) => {
     e.preventDefault();
-    onScrollTo(target);
+    onNavigatePage(page);
   };
 
   return (
-    <footer className="bg-[#FAF9F7] text-stone-600 py-16 border-t border-stone-200">
+    <footer className="bg-[#091145] text-slate-300 pt-14 pb-12 border-t border-[#D4A843]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-stone-200">
+        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
             <a
-              href="#top"
-              onClick={(e) => handleLink(e, '#top')}
-              className="font-wide font-bold text-2xl tracking-[0.04em] text-[#141216] inline-block"
+              href="#/accueil"
+              onClick={(e) => handleLink(e, 'accueil')}
+              className="inline-flex items-center gap-3.5 group"
             >
-              FAWABO
+              <img
+                src={IMG_LOGO}
+                alt="Emblème FAWABO Spiritualiste"
+                className="w-16 h-12 rounded-xl object-cover border border-[#D4A843]/45"
+              />
+              <div>
+                <span className="font-display font-extrabold text-2xl tracking-tight text-white block">
+                  FAWABO
+                </span>
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#F3D37A] font-semibold">
+                  Spiritualiste
+                </span>
+              </div>
             </a>
-            <p className="text-sm text-stone-600 leading-relaxed max-w-md">
+            <p className="text-sm text-slate-300 leading-relaxed max-w-md">
               Sanctuaire spirituel et pharmacopée traditionnelle. Consultations
               individuelles en ligne ou sur place, savons et parfums rituels,
               remèdes ancestraux et travaux d’harmonie affective.
             </p>
+            <p className="text-xs font-mono text-[#F3D37A]">
+              Consultations 7j/7 · 09h00 — 21h00 · Paiement sécurisé
+            </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="lbl text-[11px] text-[#8A621E]">
-              Navigation
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#F3D37A]">
+              Pages du Sanctuaire
             </p>
             <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href="#prologue"
-                  onClick={(e) => handleLink(e, '#prologue')}
-                  className="hover:text-[#141216] transition-colors"
-                >
-                  Prologue &amp; Sanctuaire
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#remedes"
-                  onClick={(e) => handleLink(e, '#remedes')}
-                  className="hover:text-[#141216] transition-colors"
-                >
-                  Savons, Parfums &amp; Remèdes
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#amour"
-                  onClick={(e) => handleLink(e, '#amour')}
-                  className="hover:text-[#141216] transition-colors"
-                >
-                  Côté Amour
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#consultation"
-                  onClick={(e) => handleLink(e, '#consultation')}
-                  className="hover:text-[#141216] transition-colors"
-                >
-                  Prendre Rendez-vous
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#temoignages"
-                  onClick={(e) => handleLink(e, '#temoignages')}
-                  className="hover:text-[#141216] transition-colors"
-                >
-                  Témoignages
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#blog"
-                  onClick={(e) => handleLink(e, '#blog')}
-                  className="hover:text-[#141216] transition-colors"
-                >
-                  Blog &amp; Rituels
-                </a>
-              </li>
+              {FOOTER_PAGES.map((pageId) => (
+                <li key={pageId}>
+                  <a
+                    href={`#/${pageId}`}
+                    onClick={(e) => handleLink(e, pageId)}
+                    className="text-slate-300 hover:text-[#F3D37A] transition-colors"
+                  >
+                    {PAGE_CONFIG[pageId].navLabel}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <p className="lbl text-[11px] text-[#8A621E]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#F3D37A]">
               Confidentialité &amp; Accompagnement
             </p>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed">
               Toutes les consultations sont strictement confidentielles. Les
               préparations traditionnelles sont expédiées sous pli neutre et
               sécurisé.
             </p>
-            <p className="text-xs text-stone-500">
-              Horaires des séances : Lundi au Dimanche · 09h00 — 21h00
-            </p>
+            <button
+              type="button"
+              onClick={() => onNavigatePage('consultation')}
+              className="mt-2 px-5 py-2.5 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer"
+            >
+              Prendre rendez-vous en ligne
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Sanctuaire FAWABO. Tous droits réservés.</p>
           <p>
-            Tradition spirituelle &amp; guérison ancestrale · Paiement sécurisé
+            Tradition spirituelle &amp; guérison ancestrale · Confidentialité garantie
           </p>
         </div>
       </div>
