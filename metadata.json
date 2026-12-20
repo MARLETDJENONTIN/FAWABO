@@ -1,0 +1,6 @@
+{
+  "name": "FAWABO — Sanctuaire Spirituel & Guérison Traditionnelle",
+  "description": "Consultations spirituelles, prise de rendez-vous en ligne, paiement sécurisé, savons sacrés, parfums rituels, phytothérapie traditionnelle et rituels d'amour avec Maître FAWABO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

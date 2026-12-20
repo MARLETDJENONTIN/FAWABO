@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-wide: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #091145;
+    background-color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #c2932b;
+    outline-offset: 2px;
+  }
+}
+
+.lbl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 1. Shared element transition (View Transitions API, ~0.45s) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Shake on error (3 allers-retours décroissants : 8, 6, 4, 2 px en 0.42s) */
+@keyframes shake-error {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  12.5% {
+    transform: translate3d(-8px, 0, 0);
+  }
+  25% {
+    transform: translate3d(8px, 0, 0);
+  }
+  37.5% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, 0, 0);
+  }
+  62.5% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  75% {
+    transform: translate3d(4px, 0, 0);
+  }
+  87.5% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  94% {
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+.animate-shake-error {
+  animation: shake-error 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* 3. Icon morph checkmark draw (stroke-dasharray / stroke-dashoffset) */
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.copy-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw-check 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 6. Animated accordion (grid-template-rows 0fr -> 1fr, ~0.3s) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* 9. Spotlight hover (desktop souris uniquement, deux radial-gradients dont bordure masquée) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --x: -999px;
+  --y: -999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before,
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Lumière douce interne */
+  .spotlight-card::before {
+    z-index: 0;
+    background: radial-gradient(
+      340px circle at var(--x) var(--y),
+      rgba(212, 168, 67, 0.16),
+      transparent 65%
+    );
+  }
+
+  /* Lumière sur la bordure (même pour les cartes voisines) */
+  .spotlight-card::after {
+    z-index: 2;
+    padding: 1.5px;
+    background: radial-gradient(
+      260px circle at var(--x) var(--y),
+      rgba(243, 211, 122, 0.9),
+      rgba(212, 168, 67, 0.25) 45%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  .spotlight-grid:hover .spotlight-card::before,
+  .spotlight-grid:hover .spotlight-card::after {
+    opacity: 1;
+  }
+}
+
+.spotlight-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake-error,
+  .copy-check-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .accordion-panel {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+  }
+}

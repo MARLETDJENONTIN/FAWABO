@@ -1,0 +1,158 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'djenontinmarlet2@gmail.com'
+      );
+    }
+
+    // 3. Validation Blueprints
+    function isValidConsultation(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'clientName', 'clientEmail', 'clientPhone', 'birthDate',
+          'consultationType', 'mode', 'appointmentDate', 'timeSlot',
+          'situationNotes', 'selectedRemedies', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'clientName', 'clientEmail', 'clientPhone', 'birthDate',
+          'consultationType', 'mode', 'appointmentDate', 'timeSlot',
+          'situationNotes', 'selectedRemedies', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string && data.referenceCode.size() >= 8 && data.referenceCode.size() <= 40 && data.referenceCode.matches('^FAW-[A-Z0-9\\-]+$')
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 120
+        && data.clientEmail is string && data.clientEmail.size() >= 5 && data.clientEmail.size() <= 160
+        && data.clientPhone is string && data.clientPhone.size() >= 6 && data.clientPhone.size() <= 40
+        && data.birthDate is string && data.birthDate.size() <= 20
+        && data.consultationType in ['voyance', 'amour', 'guerison', 'protection', 'prosperite']
+        && data.mode in ['en_ligne', 'presentiel']
+        && data.appointmentDate is string && data.appointmentDate.size() == 10 && data.appointmentDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.timeSlot is string && data.timeSlot.size() >= 4 && data.timeSlot.size() <= 20
+        && data.situationNotes is string && data.situationNotes.size() >= 10 && data.situationNotes.size() <= 2000
+        && data.selectedRemedies is list && data.selectedRemedies.size() <= 15
+        && (data.selectedRemedies.size() == 0 || (data.selectedRemedies[0] is string && data.selectedRemedies[0].size() <= 120))
+        && data.status in ['en_attente', 'confirmee', 'terminee', 'annulee']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+          'authorName', 'city', 'domain',
+          'beforeSituation', 'outcome', 'rating', 'approved', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'authorName', 'city', 'domain',
+          'beforeSituation', 'outcome', 'rating', 'approved', 'createdAt'
+        ])
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.domain in ['amour', 'guerison', 'prosperite', 'protection']
+        && data.beforeSituation is string && data.beforeSituation.size() >= 10 && data.beforeSituation.size() <= 400
+        && data.outcome is string && data.outcome.size() >= 10 && data.outcome.size() <= 600
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.approved is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBlogPost(data) {
+      return data.keys().hasAll([
+          'authorUid', 'title', 'category', 'readTimeMinutes',
+          'excerpt', 'content', 'published', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid', 'title', 'category', 'readTimeMinutes',
+          'excerpt', 'content', 'published', 'createdAt', 'updatedAt'
+        ])
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 && data.authorUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 4 && data.title.size() <= 160
+        && data.category in ['rituels', 'savons_parfums', 'pharmacopee', 'amour', 'protection']
+        && data.readTimeMinutes is number && data.readTimeMinutes >= 1 && data.readTimeMinutes <= 60
+        && data.excerpt is string && data.excerpt.size() >= 15 && data.excerpt.size() <= 360
+        && data.content is string && data.content.size() >= 40 && data.content.size() <= 8000
+        && data.published is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Match Blocks
+    match /consultations/{consultationId} {
+      allow get: if isAdmin() && isValidId(consultationId);
+      allow list: if isAdmin();
+      allow create: if isValidId(consultationId)
+        && isValidConsultation(incoming())
+        && incoming().status == 'en_attente'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(consultationId)
+        && isValidConsultation(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(consultationId);
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().approved == true || isAdmin());
+      allow list: if existing().approved == true || isAdmin();
+      allow create: if isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().approved == true
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['approved', 'authorName', 'city', 'domain', 'beforeSituation', 'outcome', 'rating']);
+      allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
+    match /blog_posts/{postId} {
+      allow get: if isValidId(postId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(postId)
+        && isValidBlogPost(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(postId)
+        && isValidBlogPost(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'readTimeMinutes', 'excerpt', 'content', 'published', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(postId);
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}

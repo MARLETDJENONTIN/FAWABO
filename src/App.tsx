@@ -1,0 +1,295 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { MotionConfig } from 'motion/react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Toaster, toast } from 'sonner';
+import { BlogSection } from './components/BlogSection';
+import { CartDrawer } from './components/CartDrawer';
+import { ConsultationStudio } from './components/ConsultationStudio';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Footer } from './components/Footer';
+import { HomePage } from './components/HomePage';
+import { LoveSanctuarySection } from './components/LoveSanctuarySection';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { PharmacopeePage } from './components/PharmacopeePage';
+import { SavonsParfumsPage } from './components/SavonsParfumsPage';
+import { SiteHeader } from './components/SiteHeader';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import {
+  auth,
+  isAdminUser,
+  signInWithGoogle,
+  signOutUser,
+} from './lib/firebase';
+import { runViewTransition } from './lib/viewTransition';
+import type { CartItem, ConsultationType, PageId, RemedyItem } from './types';
+
+const VALID_PAGES: PageId[] = [
+  'accueil',
+  'savons-parfums',
+  'pharmacopee',
+  'amour',
+  'consultation',
+  'temoignages',
+  'blog',
+];
+
+function getPageFromHash(): PageId {
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if ((VALID_PAGES as string[]).includes(raw)) {
+    return raw as PageId;
+  }
+  return 'accueil';
+}
+
+export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
+
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [preselectedType, setPreselectedType] =
+    useState<ConsultationType>('voyance');
+  const [adminNotice, setAdminNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getPageFromHash();
+      setActivePage(next);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setAuthReady(true);
+    });
+    return unsubscribe;
+  }, []);
+
+  const handleNavigatePage = useCallback((page: PageId) => {
+    runViewTransition(() => {
+      setActivePage(page);
+      setCartOpen(false);
+    });
+    const nextHash = `#/${page}`;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const cartCount = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    [cartItems],
+  );
+
+  const cartIds = useMemo(
+    () => new Set(cartItems.map((item) => item.id)),
+    [cartItems],
+  );
+
+  const handleAddToCart = useCallback((item: RemedyItem) => {
+    setCartItems((prev) => {
+      const existing = prev.find((i) => i.id === item.id);
+      if (existing) {
+        toast.success('Quantité mise à jour', {
+          description: `${item.name} (× ${existing.quantity + 1})`,
+        });
+        return prev.map((i) =>
+          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i,
+        );
+      }
+      if (prev.length >= 15) {
+        toast.error('Limite atteinte', {
+          description: 'Maximum 15 préparations par demande.',
+        });
+        return prev;
+      }
+      toast.success('Ajouté à votre sélection', {
+        description: item.name,
+      });
+      return [...prev, { ...item, quantity: 1 }];
+    });
+  }, []);
+
+  const handleUpdateQty = useCallback((id: string, delta: number) => {
+    setCartItems((prev) =>
+      prev
+        .map((item) =>
+          item.id === id ? { ...item, quantity: item.quantity + delta } : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
+  }, []);
+
+  const handleRemoveCartItem = useCallback((id: string) => {
+    setCartItems((prev) => {
+      const removed = prev.find((i) => i.id === id);
+      if (removed) {
+        toast('Préparation retirée', {
+          description: removed.name,
+        });
+      }
+      return prev.filter((item) => item.id !== id);
+    });
+  }, []);
+
+  const handleClearCart = useCallback(() => {
+    setCartItems([]);
+  }, []);
+
+  const handleBookConsultation = useCallback(
+    (type?: ConsultationType) => {
+      if (type) {
+        setPreselectedType(type);
+      }
+      handleNavigatePage('consultation');
+    },
+    [handleNavigatePage],
+  );
+
+  const handleAdminLogin = useCallback(async () => {
+    setAdminNotice(null);
+    try {
+      const signedUser = await signInWithGoogle();
+      if (!isAdminUser(signedUser)) {
+        await signOutUser();
+        setAdminNotice('Accès réservé à l’administrateur du sanctuaire.');
+        return;
+      }
+      handleNavigatePage('consultation');
+    } catch {
+      setAdminNotice('Connexion administrateur annulée.');
+    }
+  }, [handleNavigatePage]);
+
+  const handleAdminLogout = useCallback(async () => {
+    setAdminNotice(null);
+    await signOutUser();
+  }, []);
+
+  return (
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-white text-[#101D63] flex flex-col relative selection:bg-[#D4A843]/20 selection:text-[#101D63]">
+          <SiteHeader
+            activePage={activePage}
+            onNavigatePage={handleNavigatePage}
+            cartCount={cartCount}
+            onOpenCart={() => setCartOpen(true)}
+          />
+
+          <main className="flex-1">
+            {activePage === 'accueil' && (
+              <HomePage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
+              />
+            )}
+
+            {activePage === 'savons-parfums' && (
+              <SavonsParfumsPage
+                onNavigatePage={handleNavigatePage}
+                onAddToCart={handleAddToCart}
+                onOpenCart={() => setCartOpen(true)}
+                cartIds={cartIds}
+              />
+            )}
+
+            {activePage === 'pharmacopee' && (
+              <PharmacopeePage
+                onNavigatePage={handleNavigatePage}
+                onAddToCart={handleAddToCart}
+                cartIds={cartIds}
+              />
+            )}
+
+            {activePage === 'amour' && (
+              <LoveSanctuarySection
+                onNavigatePage={handleNavigatePage}
+                onSelectLoveConsultation={() => handleBookConsultation('amour')}
+                onAddToCart={(item) => {
+                  handleAddToCart(item);
+                  setCartOpen(true);
+                }}
+                cartIds={cartIds}
+              />
+            )}
+
+            {activePage === 'consultation' && (
+              <ConsultationStudio
+                user={user}
+                authReady={authReady}
+                preselectedType={preselectedType}
+                cartItems={cartItems}
+                onClearCart={handleClearCart}
+                onRemoveCartItem={handleRemoveCartItem}
+                onNavigatePage={handleNavigatePage}
+              />
+            )}
+
+            {activePage === 'temoignages' && (
+              <TestimonialsSection onNavigatePage={handleNavigatePage} />
+            )}
+
+            {activePage === 'blog' && (
+              <BlogSection
+                user={user}
+                onNavigatePage={handleNavigatePage}
+                onBookClick={() => handleBookConsultation()}
+              />
+            )}
+          </main>
+
+          <Footer
+            onNavigatePage={handleNavigatePage}
+            isAdmin={isAdminUser(user)}
+            onAdminLogin={() => void handleAdminLogin()}
+            onAdminLogout={() => void handleAdminLogout()}
+            adminNotice={adminNotice}
+          />
+
+          <CartDrawer
+            isOpen={cartOpen}
+            onClose={() => setCartOpen(false)}
+            items={cartItems}
+            onUpdateQty={handleUpdateQty}
+            onRemoveItem={handleRemoveCartItem}
+            onProceedToBooking={() => handleBookConsultation()}
+          />
+
+          <MobileBottomNav
+            activePage={activePage}
+            onNavigatePage={handleNavigatePage}
+          />
+
+          <Toaster
+            position="bottom-right"
+            expand={false}
+            visibleToasts={4}
+            duration={4000}
+            toastOptions={{
+              classNames: {
+                toast:
+                  'bg-white text-[#091145] border border-slate-200 shadow-xl shadow-[#091145]/10 rounded-xl font-sans',
+                title: 'text-sm font-bold text-[#091145]',
+                description: 'text-xs text-slate-600',
+                success: 'border-[#D4A843]/70',
+                error: 'border-red-300',
+              },
+            }}
+          />
+        </div>
+      </MotionConfig>
+    </ErrorBoundary>
+  );
+}
