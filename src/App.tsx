@@ -25,6 +25,7 @@ import {
   signInWithGoogle,
   signOutUser,
 } from './lib/firebase';
+import { applyPageSeo } from './lib/seo';
 import { runViewTransition } from './lib/viewTransition';
 import type { CartItem, ConsultationType, PageId, RemedyItem } from './types';
 
@@ -66,6 +67,10 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    applyPageSeo(activePage);
+  }, [activePage]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {

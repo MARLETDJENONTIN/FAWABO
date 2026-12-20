@@ -51,7 +51,7 @@ interface ConsultationStudioProps {
   onNavigatePage: (page: PageId) => void;
 }
 
-const TIME_SLOTS = ['09:00', '10:30', '14:00', '16:00', '18:30', '20:00'];
+const TIME_SLOTS = ['07:00', '09:00', '11:00', '14:00', '16:00', '18:00'];
 
 function getNext14Days(): { iso: string; label: string }[] {
   const days: { iso: string; label: string }[] = [];
@@ -97,7 +97,7 @@ export function ConsultationStudio({
   const [appointmentDate, setAppointmentDate] = useState(
     availableDates[0]?.iso ?? '2026-12-16',
   );
-  const [timeSlot, setTimeSlot] = useState('10:30');
+  const [timeSlot, setTimeSlot] = useState('09:00');
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [clientPhone, setClientPhone] = useState('');
@@ -764,7 +764,7 @@ export function ConsultationStudio({
 
                       <div className="space-y-2">
                         <span className="block text-xs font-semibold text-slate-600">
-                          Créneau horaire disponible (GMT / UTC+1)
+                          Créneau horaire disponible (07h–19h · GMT / UTC+1)
                         </span>
                         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                           {TIME_SLOTS.map((slot) => (

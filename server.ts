@@ -521,6 +521,51 @@ async function startServer(): Promise<void> {
     },
   );
 
+  const resolveBaseUrl = (req: Request): string => {
+    const envUrl = process.env.APP_URL?.trim();
+    if (envUrl && /^https?:\/\//i.test(envUrl)) {
+      return envUrl.replace(/\/+$/, '');
+    }
+    const rawProto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    const proto = rawProto === 'http' ? 'http' : 'https';
+    const rawHost = String(req.headers['x-forwarded-host'] || req.get('host') || '')
+      .split(',')[0]
+      .trim();
+    if (!rawHost || !/^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost)) return '';
+    return `${proto}://${rawHost}`.replace(/\/+$/, '');
+  };
+
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const baseUrl = resolveBaseUrl(req);
+    const lines = [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /api/',
+      '',
+      `Sitemap: ${baseUrl ? `${baseUrl}/sitemap.xml` : '/sitemap.xml'}`,
+      '',
+    ];
+    res.type('text/plain; charset=utf-8').send(lines.join('\n'));
+  });
+
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const baseUrl = resolveBaseUrl(req) || 'https://fawabo.com';
+    const lastmod = new Date().toISOString().slice(0, 10);
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${baseUrl}/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`;
+    res.type('application/xml; charset=utf-8').send(xml);
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -530,9 +575,41 @@ async function startServer(): Promise<void> {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    const indexHtmlPath = path.join(distDir, 'index.html');
+    let cachedHtml = '';
+    try {
+      cachedHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    } catch {
+      cachedHtml = '';
+    }
+
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', (req: Request, res: Response) => {
+      if (!cachedHtml) {
+        res.sendFile(indexHtmlPath);
+        return;
+      }
+      const baseUrl = resolveBaseUrl(req);
+      let html = cachedHtml;
+      if (baseUrl) {
+        const ogAssetPath = '/assets/aistudio/fawabo-logo-v2-fond-bleu_34011339.png';
+        const canonical = `${baseUrl}/`;
+        const absoluteLogo = `${baseUrl}${ogAssetPath}`;
+        html = html
+          .replaceAll(
+            `content="${ogAssetPath}"`,
+            `content="${absoluteLogo}"`,
+          )
+          .replaceAll(
+            `"logo": "${ogAssetPath}"`,
+            `"logo": "${absoluteLogo}"`,
+          )
+          .replace(
+            '</head>',
+            `  <link rel="canonical" href="${canonical}" />\n  <meta property="og:url" content="${canonical}" />\n</head>`,
+          );
+      }
+      res.type('text/html; charset=utf-8').send(html);
     });
   }
 

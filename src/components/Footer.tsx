@@ -62,7 +62,7 @@ export function Footer({
               remèdes ancestraux et travaux d’harmonie affective.
             </p>
             <p className="text-xs font-mono text-[#F3D37A]">
-              Consultations 7j/7 · 09h00 — 21h00 · Tarif convenu en privé
+              Consultations 7j/7 · 07h00 — 19h00 · Tarif convenu en privé
             </p>
           </div>
 

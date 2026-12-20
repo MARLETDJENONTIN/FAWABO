@@ -259,7 +259,7 @@ export function HomePage({
               7j/7
             </p>
             <p className="text-xs font-medium text-slate-600 leading-snug">
-              Consultations en ligne et au sanctuaire (09h–21h)
+              Consultations en ligne et au sanctuaire (07h–19h)
             </p>
           </div>
           <div className="space-y-1 bg-white sm:bg-transparent p-3.5 sm:p-0 rounded-xl sm:rounded-none border border-slate-200/80 sm:border-0">
