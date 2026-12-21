@@ -370,7 +370,7 @@ export function ConsultationStudio({
   };
 
   return (
-    <div className="bg-white text-[#091145]">
+    <div className="bg-[var(--surface-1)] text-[var(--light)]">
       <PageIntro
         pageId="consultation"
         onNavigatePage={onNavigatePage}
@@ -383,16 +383,16 @@ export function ConsultationStudio({
 
       {/* Présentation détaillée des 5 formules */}
       {!confirmedReceipt && activeTab === 'reserver' && (
-        <section className="py-10 sm:py-12 border-b border-slate-200 bg-white">
+        <section className="py-10 sm:py-12 border-b border-[var(--hairline)] bg-[var(--surface-1)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                 Guide des Séances Privées
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091145]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--light)]">
                 Détail des 5 Formules de Consultation
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-[var(--muted)]">
                 Sélectionnez la formule adaptée à votre situation : les points
                 analysés et les éléments à préparer s’affichent ci-dessous. Le
                 tarif se discute en privé avec Maître FAWABO.
@@ -407,36 +407,36 @@ export function ConsultationStudio({
                     key={opt.id}
                     className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all ${
                       isSelected
-                        ? 'bg-[#FBF5E6]/60 border-[#D4A843] shadow-sm'
-                        : 'bg-[#F7F9FB] border-slate-200 hover:border-slate-300'
+                        ? 'bg-[var(--accent)]/15/60 border-[var(--gold)] shadow-sm'
+                        : 'bg-[var(--surface-2)] border-[var(--hairline)] hover:border-[var(--hairline-strong)]'
                     }`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#9B6F14]">
+                        <span className="font-semibold text-[var(--gold-soft)]">
                           Tarif convenu en privé
                         </span>
-                        <span className="font-mono text-slate-500">
+                        <span className="font-mono text-[var(--muted)]">
                           {opt.duration}
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#091145]">
+                      <h3 className="text-lg font-bold text-[var(--light)]">
                         {opt.label}
                       </h3>
 
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs text-[var(--muted)] leading-relaxed">
                         {opt.summary}
                       </p>
 
-                      <ul className="space-y-1.5 pt-2.5 border-t border-slate-200 text-xs text-slate-700">
+                      <ul className="space-y-1.5 pt-2.5 border-t border-[var(--hairline)] text-xs text-[var(--light)]/85">
                         {opt.stepsIncluded.map((step) => (
                           <li key={step}>· {step}</li>
                         ))}
                       </ul>
 
-                      <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-200/70">
-                        <strong className="text-[#091145]">À préparer :</strong>{' '}
+                      <p className="text-[11px] text-[var(--muted)] pt-2 border-t border-[var(--hairline)]">
+                        <strong className="text-[var(--light)]">À préparer :</strong>{' '}
                         {opt.toPrepare}
                       </p>
                     </div>
@@ -451,8 +451,8 @@ export function ConsultationStudio({
                       }}
                       className={`w-full min-h-[44px] py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[#091145] text-white border-[#091145]'
-                          : 'bg-white text-[#091145] border-slate-200 hover:border-[#D4A843]'
+                          ? 'bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] border-[var(--gold)]'
+                          : 'bg-[var(--surface-1)] text-[var(--light)] border-[var(--hairline)] hover:border-[var(--gold)]'
                       }`}
                     >
                       {isSelected
@@ -469,16 +469,16 @@ export function ConsultationStudio({
 
       <section
         id="consultation-form-anchor"
-        className="py-10 sm:py-14 lg:py-16 bg-[#F7F9FB] text-[#091145]"
+        className="py-10 sm:py-14 lg:py-16 bg-[var(--surface-2)] text-[var(--light)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {/* En-tête + Bascule Admin uniquement si connecté en tant que Maître */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 sm:pb-6 border-b border-slate-200">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 sm:pb-6 border-b border-[var(--hairline)]">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                 Demande de Rendez-vous Directe
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091145]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--light)]">
                 Planifier votre séance par formulaire
               </h2>
             </div>
@@ -487,7 +487,7 @@ export function ConsultationStudio({
               <div
                 role="tablist"
                 aria-label="Gestion des consultations"
-                className="flex items-center gap-1 p-1 bg-white rounded-xl border border-slate-200 w-full sm:w-auto"
+                className="flex items-center gap-1 p-1 bg-[var(--surface-1)] rounded-xl border border-[var(--hairline)] w-full sm:w-auto"
               >
                 <button
                   type="button"
@@ -496,8 +496,8 @@ export function ConsultationStudio({
                   onClick={() => setActiveTab('reserver')}
                   className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === 'reserver'
-                      ? 'bg-[#091145] text-white'
-                      : 'text-slate-600 hover:text-[#091145]'
+                      ? 'bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)]'
+                      : 'text-[var(--muted)] hover:text-[var(--light)]'
                   }`}
                 >
                   Formulaire Public
@@ -509,8 +509,8 @@ export function ConsultationStudio({
                   onClick={() => setActiveTab('admin')}
                   className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     activeTab === 'admin'
-                      ? 'bg-[#091145] text-white'
-                      : 'text-slate-600 hover:text-[#091145]'
+                      ? 'bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)]'
+                      : 'text-[var(--muted)] hover:text-[var(--light)]'
                   }`}
                 >
                   Espace Maître
@@ -523,18 +523,18 @@ export function ConsultationStudio({
           {activeTab === 'reserver' && (
             <>
               {confirmedReceipt ? (
-                <div className="bg-white rounded-2xl border border-[#D4A843] shadow-xl shadow-[#091145]/[0.06] p-5 sm:p-10 space-y-6 max-w-3xl mx-auto">
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">
+                <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--gold)] shadow-xl shadow-black/30 p-5 sm:p-10 space-y-6 max-w-3xl mx-auto">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--hairline)] pb-6">
                     <div className="space-y-2">
-                      <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#9B6F14]">
+                      <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--gold-soft)]">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Demande de Rendez-vous Enregistrée</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#091145]">
+                      <h3 className="text-xl sm:text-2xl font-bold text-[var(--light)]">
                         Récapitulatif de Votre Demande — Sanctuaire FAWABO
                       </h3>
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-xs font-mono text-[#9B6F14] font-semibold tabular-nums">
+                        <p className="text-xs font-mono text-[var(--gold-soft)] font-semibold tabular-nums">
                           Référence : {confirmedReceipt.referenceCode}
                         </p>
                         <CopyButton
@@ -542,7 +542,7 @@ export function ConsultationStudio({
                           label="Copier"
                           copiedLabel="Copié"
                           showText
-                          className="px-2.5 py-1 rounded-lg bg-[#FBF5E6] border border-[#D4A843]/60 text-[11px] font-semibold text-[#091145] hover:border-[#D4A843]"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--accent)]/15 border border-[var(--hairline-strong)] text-[11px] font-semibold text-[var(--light)] hover:border-[var(--gold)]"
                         />
                       </div>
                     </div>
@@ -550,7 +550,7 @@ export function ConsultationStudio({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl border border-slate-200 bg-[#F7F9FB] text-xs font-semibold text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl border border-[var(--hairline)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--light)] hover:border-[var(--gold)] cursor-pointer"
                     >
                       <Printer className="w-4 h-4" />
                       <span>Imprimer</span>
@@ -559,36 +559,36 @@ export function ConsultationStudio({
 
                   <div className="grid sm:grid-cols-2 gap-6 text-sm">
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                         Consultant
                       </p>
-                      <p className="text-[#091145] font-bold">
+                      <p className="text-[var(--light)] font-bold">
                         {confirmedReceipt.clientName}
                       </p>
-                      <p className="text-slate-600">
+                      <p className="text-[var(--muted)]">
                         {confirmedReceipt.clientEmail}
                       </p>
-                      <p className="text-slate-600">
+                      <p className="text-[var(--muted)]">
                         {confirmedReceipt.clientPhone}
                       </p>
                     </div>
 
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                         Rendez-vous souhaité
                       </p>
-                      <p className="text-[#091145] font-bold">
+                      <p className="text-[var(--light)] font-bold">
                         {
                           CONSULTATION_OPTIONS.find(
                             (o) => o.id === confirmedReceipt.consultationType,
                           )?.label
                         }
                       </p>
-                      <p className="font-mono text-[#9B6F14] font-semibold tabular-nums">
+                      <p className="font-mono text-[var(--gold-soft)] font-semibold tabular-nums">
                         {confirmedReceipt.appointmentDate} ·{' '}
                         {confirmedReceipt.timeSlot}
                       </p>
-                      <p className="text-slate-600">
+                      <p className="text-[var(--muted)]">
                         {confirmedReceipt.mode === 'en_ligne'
                           ? 'En ligne (Vidéo / WhatsApp privé)'
                           : 'En présentiel au Sanctuaire'}
@@ -597,11 +597,11 @@ export function ConsultationStudio({
                   </div>
 
                   {confirmedReceipt.selectedRemedies.length > 0 && (
-                    <div className="pt-4 border-t border-slate-200 space-y-2">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                    <div className="pt-4 border-t border-[var(--hairline)] space-y-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                         Préparations &amp; Remèdes Demandés
                       </p>
-                      <ul className="space-y-1 text-sm text-slate-700">
+                      <ul className="space-y-1 text-sm text-[var(--light)]/85">
                         {confirmedReceipt.selectedRemedies.map((rem) => (
                           <li key={rem}>· {rem}</li>
                         ))}
@@ -613,8 +613,8 @@ export function ConsultationStudio({
                     <div
                       className={`rounded-xl border p-4 text-xs leading-relaxed ${
                         emailNotice.sent
-                          ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
-                          : 'bg-[#F7F9FB] border-slate-200 text-slate-600'
+                          ? 'bg-[var(--accent)]/15 border-[var(--gold)] text-[var(--light)]'
+                          : 'bg-[var(--surface-2)] border-[var(--hairline)] text-[var(--muted)]'
                       }`}
                     >
                       {emailNotice.sent ? (
@@ -638,12 +638,12 @@ export function ConsultationStudio({
                     </div>
                   )}
 
-                  <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="pt-4 border-t border-[var(--hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                         Honoraires &amp; Modalités
                       </p>
-                      <p className="text-sm font-bold text-[#091145] mt-1">
+                      <p className="text-sm font-bold text-[var(--light)] mt-1">
                         À discuter directement en privé avec Maître FAWABO
                       </p>
                     </div>
@@ -651,7 +651,7 @@ export function ConsultationStudio({
                     <button
                       type="button"
                       onClick={() => setConfirmedReceipt(null)}
-                      className="px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer w-full sm:w-auto text-center"
+                      className="px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto text-center"
                     >
                       Nouvelle demande
                     </button>
@@ -663,14 +663,14 @@ export function ConsultationStudio({
                   className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start"
                 >
                   {/* Colonne gauche : Formulaire Consultation + Créneau */}
-                  <div className="lg:col-span-7 space-y-7 sm:space-y-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8">
+                  <div className="lg:col-span-7 space-y-7 sm:space-y-8 bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-sm p-4 sm:p-8">
                     {/* Étape 1 : Type de consultation */}
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
+                        <h3 className="text-lg sm:text-xl font-bold text-[var(--light)]">
                           01. Nature de la consultation
                         </h3>
-                        <span className="font-mono text-xs font-semibold text-[#9B6F14] tabular-nums shrink-0">
+                        <span className="font-mono text-xs font-semibold text-[var(--gold-soft)] tabular-nums shrink-0">
                           {selectedConsultOption.duration}
                         </span>
                       </div>
@@ -685,28 +685,28 @@ export function ConsultationStudio({
                               onClick={() => setConsultationType(opt.id)}
                               className={`text-left p-3.5 sm:p-4 min-h-[44px] rounded-xl border transition-colors cursor-pointer ${
                                 selected
-                                  ? 'bg-[#FBF5E6] border-[#D4A843]'
-                                  : 'bg-[#F7F9FB] border-slate-200 hover:border-slate-300'
+                                  ? 'bg-[var(--accent)]/15 border-[var(--gold)]'
+                                  : 'bg-[var(--surface-2)] border-[var(--hairline)] hover:border-[var(--hairline-strong)]'
                               }`}
                             >
-                              <span className="text-sm font-bold text-[#091145] block">
+                              <span className="text-sm font-bold text-[var(--light)] block">
                                 {opt.label}
                               </span>
-                              <p className="font-mono text-xs text-[#9B6F14] font-semibold mt-1.5 tabular-nums">
+                              <p className="font-mono text-xs text-[var(--gold-soft)] font-semibold mt-1.5 tabular-nums">
                                 {opt.duration}
                               </p>
                             </button>
                           );
                         })}
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs text-[var(--muted)] leading-relaxed">
                         {selectedConsultOption.summary}
                       </p>
                     </div>
 
                     {/* Étape 2 : Date, Heure & Format */}
-                    <div className="pt-6 border-t border-slate-200 space-y-4">
-                      <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
+                    <div className="pt-6 border-t border-[var(--hairline)] space-y-4">
+                      <h3 className="text-lg sm:text-xl font-bold text-[var(--light)]">
                         02. Date &amp; créneau de rendez-vous
                       </h3>
 
@@ -714,7 +714,7 @@ export function ConsultationStudio({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="consult-mode"
-                            className="block text-xs font-semibold text-slate-600"
+                            className="block text-xs font-semibold text-[var(--muted)]"
                           >
                             Mode de séance
                           </label>
@@ -724,7 +724,7 @@ export function ConsultationStudio({
                             onChange={(e) =>
                               setMode(e.target.value as ConsultationMode)
                             }
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                           >
                             <option value="en_ligne">
                               En ligne (Appel vidéo ou WhatsApp privé)
@@ -738,19 +738,19 @@ export function ConsultationStudio({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="consult-date"
-                            className="block text-xs font-semibold text-slate-600"
+                            className="block text-xs font-semibold text-[var(--muted)]"
                           >
                             Date souhaitée
                           </label>
                           <div className="relative">
-                            <Calendar className="w-4 h-4 text-[#9B6F14] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <Calendar className="w-4 h-4 text-[var(--gold-soft)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <select
                               id="consult-date"
                               value={appointmentDate}
                               onChange={(e) =>
                                 setAppointmentDate(e.target.value)
                               }
-                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                             >
                               {availableDates.map((d) => (
                                 <option key={d.iso} value={d.iso}>
@@ -763,7 +763,7 @@ export function ConsultationStudio({
                       </div>
 
                       <div className="space-y-2">
-                        <span className="block text-xs font-semibold text-slate-600">
+                        <span className="block text-xs font-semibold text-[var(--muted)]">
                           Créneau horaire disponible (07h–19h · GMT / UTC+1)
                         </span>
                         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -774,8 +774,8 @@ export function ConsultationStudio({
                               onClick={() => setTimeSlot(slot)}
                               className={`min-h-[44px] py-2.5 px-2 rounded-xl border font-mono text-xs tabular-nums transition-colors cursor-pointer flex items-center justify-center gap-1 ${
                                 timeSlot === slot
-                                  ? 'bg-[#091145] text-white border-[#091145] font-semibold'
-                                  : 'bg-[#F7F9FB] text-[#091145] border-slate-200 hover:border-[#D4A843]'
+                                  ? 'bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] border-[var(--gold)] font-semibold'
+                                  : 'bg-[var(--surface-2)] text-[var(--light)] border-[var(--hairline)] hover:border-[var(--gold)]'
                               }`}
                             >
                               <Clock className="w-3 h-3" />
@@ -787,8 +787,8 @@ export function ConsultationStudio({
                     </div>
 
                     {/* Étape 3 : Coordonnées confidentielles */}
-                    <div className="pt-6 border-t border-slate-200 space-y-4">
-                      <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
+                    <div className="pt-6 border-t border-[var(--hairline)] space-y-4">
+                      <h3 className="text-lg sm:text-xl font-bold text-[var(--light)]">
                         03. Vos coordonnées confidentielles
                       </h3>
 
@@ -796,7 +796,7 @@ export function ConsultationStudio({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-name"
-                            className="block text-xs font-semibold text-slate-600"
+                            className="block text-xs font-semibold text-[var(--muted)]"
                           >
                             Nom et prénoms complets *
                           </label>
@@ -817,10 +817,10 @@ export function ConsultationStudio({
                               }}
                               aria-invalid={Boolean(fieldErrors.name)}
                               placeholder="Ex. Kouassi Koffi"
-                              className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:outline-none ${
+                              className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                                 fieldErrors.name
-                                  ? 'border-red-500 focus:border-red-600'
-                                  : 'border-slate-200 focus:border-[#D4A843]'
+                                  ? 'border-[#cb4435] focus:border-red-600'
+                                  : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                               }`}
                             />
                           </div>
@@ -828,7 +828,7 @@ export function ConsultationStudio({
                             <p
                               role="alert"
                               aria-live="polite"
-                              className="text-xs text-red-600 font-medium"
+                              className="text-xs text-red-700 dark:text-red-300 font-medium"
                             >
                               {fieldErrors.name}
                             </p>
@@ -838,7 +838,7 @@ export function ConsultationStudio({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-phone"
-                            className="block text-xs font-semibold text-slate-600"
+                            className="block text-xs font-semibold text-[var(--muted)]"
                           >
                             Téléphone / WhatsApp *
                           </label>
@@ -859,10 +859,10 @@ export function ConsultationStudio({
                               }}
                               aria-invalid={Boolean(fieldErrors.phone)}
                               placeholder="+229 01 00 00 00 00"
-                              className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:outline-none ${
+                              className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                                 fieldErrors.phone
-                                  ? 'border-red-500 focus:border-red-600'
-                                  : 'border-slate-200 focus:border-[#D4A843]'
+                                  ? 'border-[#cb4435] focus:border-red-600'
+                                  : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                               }`}
                             />
                           </div>
@@ -870,7 +870,7 @@ export function ConsultationStudio({
                             <p
                               role="alert"
                               aria-live="polite"
-                              className="text-xs text-red-600 font-medium"
+                              className="text-xs text-red-700 dark:text-red-300 font-medium"
                             >
                               {fieldErrors.phone}
                             </p>
@@ -880,7 +880,7 @@ export function ConsultationStudio({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-email"
-                            className="block text-xs font-semibold text-slate-600"
+                            className="block text-xs font-semibold text-[var(--muted)]"
                           >
                             Adresse email *
                           </label>
@@ -901,10 +901,10 @@ export function ConsultationStudio({
                               }}
                               aria-invalid={Boolean(fieldErrors.email)}
                               placeholder="nom@exemple.com"
-                              className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:outline-none ${
+                              className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                                 fieldErrors.email
-                                  ? 'border-red-500 focus:border-red-600'
-                                  : 'border-slate-200 focus:border-[#D4A843]'
+                                  ? 'border-[#cb4435] focus:border-red-600'
+                                  : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                               }`}
                             />
                           </div>
@@ -912,7 +912,7 @@ export function ConsultationStudio({
                             <p
                               role="alert"
                               aria-live="polite"
-                              className="text-xs text-red-600 font-medium"
+                              className="text-xs text-red-700 dark:text-red-300 font-medium"
                             >
                               {fieldErrors.email}
                             </p>
@@ -922,7 +922,7 @@ export function ConsultationStudio({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-birth"
-                            className="block text-xs font-semibold text-slate-600"
+                            className="block text-xs font-semibold text-[var(--muted)]"
                           >
                             Date de naissance (optionnel)
                           </label>
@@ -933,7 +933,7 @@ export function ConsultationStudio({
                             value={birthDate}
                             onChange={(e) => setBirthDate(e.target.value)}
                             placeholder="JJ/MM/AAAA"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -941,7 +941,7 @@ export function ConsultationStudio({
                       <div className="space-y-1.5">
                         <label
                           htmlFor="situation-notes"
-                          className="block text-xs font-semibold text-slate-600"
+                          className="block text-xs font-semibold text-[var(--muted)]"
                         >
                           Exposé de votre situation, prénoms ou symptômes *
                         </label>
@@ -962,10 +962,10 @@ export function ConsultationStudio({
                             }}
                             aria-invalid={Boolean(fieldErrors.notes)}
                             placeholder="Décrivez librement ce que vous traversez, vos attentes ou les préparations souhaitées..."
-                            className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] placeholder:text-slate-400 focus:bg-white focus:outline-none ${
+                            className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                               fieldErrors.notes
-                                ? 'border-red-500 focus:border-red-600'
-                                : 'border-slate-200 focus:border-[#D4A843]'
+                                ? 'border-[#cb4435] focus:border-red-600'
+                                : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                             }`}
                           />
                         </div>
@@ -973,7 +973,7 @@ export function ConsultationStudio({
                           <p
                             role="alert"
                             aria-live="polite"
-                            className="text-xs text-red-600 font-medium"
+                            className="text-xs text-red-700 dark:text-red-300 font-medium"
                           >
                             {fieldErrors.notes}
                           </p>
@@ -983,40 +983,40 @@ export function ConsultationStudio({
                   </div>
 
                   {/* Colonne droite : Récapitulatif & Envoi de la demande */}
-                  <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xl shadow-[#091145]/[0.07] p-4 sm:p-8 space-y-6 lg:sticky lg:top-24">
-                    <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                  <div className="lg:col-span-5 bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-xl shadow-black/30 p-4 sm:p-8 space-y-6 lg:sticky lg:top-24">
+                    <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-4">
                       <div>
-                        <h3 className="text-lg sm:text-xl font-bold text-[#091145]">
+                        <h3 className="text-lg sm:text-xl font-bold text-[var(--light)]">
                           04. Récapitulatif &amp; Envoi
                         </h3>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-[var(--muted)] mt-0.5">
                           Confirmation par email immédiate
                         </p>
                       </div>
-                      <ShieldCheck className="w-5 h-5 text-[#9B6F14]" />
+                      <ShieldCheck className="w-5 h-5 text-[var(--gold-soft)]" />
                     </div>
 
                     {/* Récapitulatif de la demande */}
                     <div className="space-y-3 text-sm">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[#091145] font-semibold">
+                        <span className="text-[var(--light)] font-semibold">
                           {selectedConsultOption.label}
                         </span>
-                        <span className="font-mono text-xs font-semibold text-[#9B6F14] tabular-nums shrink-0">
+                        <span className="font-mono text-xs font-semibold text-[var(--gold-soft)] tabular-nums shrink-0">
                           {selectedConsultOption.duration}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-slate-600">
+                      <div className="flex items-center justify-between text-xs text-[var(--muted)]">
                         <span>Créneau souhaité</span>
-                        <span className="font-mono font-medium text-[#091145] tabular-nums">
+                        <span className="font-mono font-medium text-[var(--light)] tabular-nums">
                           {appointmentDate} · {timeSlot}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-slate-600">
+                      <div className="flex items-center justify-between text-xs text-[var(--muted)]">
                         <span>Format</span>
-                        <span className="font-medium text-[#091145]">
+                        <span className="font-medium text-[var(--light)]">
                           {mode === 'en_ligne'
                             ? 'En ligne (Vidéo / WhatsApp)'
                             : 'Au Sanctuaire'}
@@ -1024,8 +1024,8 @@ export function ConsultationStudio({
                       </div>
 
                       {cartItems.length > 0 && (
-                        <div className="pt-3 border-t border-slate-200 space-y-2">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                        <div className="pt-3 border-t border-[var(--hairline)] space-y-2">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                             Préparations jointes ({cartItems.length}) :
                           </p>
                           <AnimatePresence initial={false}>
@@ -1042,14 +1042,14 @@ export function ConsultationStudio({
                                   onDelete={() => onRemoveCartItem(item.id)}
                                   deleteLabel="Retirer"
                                 >
-                                  <div className="flex items-center justify-between gap-2 text-xs text-slate-700 bg-[#F7F9FB] border border-slate-200 rounded-xl px-3 py-2.5">
+                                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--light)]/85 bg-[var(--surface-2)] border border-[var(--hairline)] rounded-xl px-3 py-2.5">
                                     <span className="truncate font-medium">
                                       {item.name} × {item.quantity}
                                     </span>
                                     <button
                                       type="button"
                                       onClick={() => onRemoveCartItem(item.id)}
-                                      className="text-slate-500 hover:text-red-600 font-semibold cursor-pointer shrink-0"
+                                      className="text-[var(--muted)] hover:text-red-700 dark:text-red-300 font-semibold cursor-pointer shrink-0"
                                     >
                                       Retirer
                                     </button>
@@ -1062,11 +1062,11 @@ export function ConsultationStudio({
                       )}
                     </div>
 
-                    <div className="rounded-xl bg-[#FBF5E6] border border-[#D4A843] p-4 space-y-1.5">
-                      <p className="text-xs font-bold text-[#091145]">
+                    <div className="rounded-xl bg-[var(--accent)]/15 border border-[var(--gold)] p-4 space-y-1.5">
+                      <p className="text-xs font-bold text-[var(--light)]">
                         Tarif discuté en privé avec le spiritualiste
                       </p>
-                      <p className="text-xs text-slate-700 leading-relaxed">
+                      <p className="text-xs text-[var(--light)]/85 leading-relaxed">
                         Aucun paiement en ligne : le prix et les modalités
                         seront discutés directement en privé avec Maître FAWABO
                         lors de votre échange.
@@ -1076,7 +1076,7 @@ export function ConsultationStudio({
                     {formError && (
                       <div
                         role="alert"
-                        className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+                        className="p-3 rounded-xl bg-red-500/12 border border-[#cb4435]/30 text-xs text-red-700 dark:text-red-300 font-medium"
                       >
                         {formError}
                       </div>
@@ -1085,15 +1085,15 @@ export function ConsultationStudio({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full min-h-[50px] py-3.5 px-5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-bold hover:bg-[#C2932B] transition-colors cursor-pointer disabled:opacity-60"
+                      className="w-full min-h-[50px] py-3.5 px-5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-sm font-bold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer disabled:opacity-60"
                     >
                       {submitting
                         ? 'Enregistrement et envoi...'
                         : 'Envoyer ma demande de rendez-vous'}
                     </button>
 
-                    <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 text-center">
-                      <Lock className="w-3 h-3 text-[#9B6F14] shrink-0" />
+                    <p className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--muted)] text-center">
+                      <Lock className="w-3 h-3 text-[var(--gold-soft)] shrink-0" />
                       <span>
                         Sans création de compte · Confirmation envoyée par
                         e-mail
@@ -1107,13 +1107,13 @@ export function ConsultationStudio({
 
           {/* ONGLET ADMIN : ESPACE MAÎTRE */}
           {activeTab === 'admin' && isAdmin && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 space-y-6">
+            <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] p-4 sm:p-8 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#091145]">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--light)]">
                     Registre des Demandes — Maître FAWABO
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-[var(--muted)] mt-1">
                     Suivi des rendez-vous et demandes de préparations reçues par
                     formulaire
                   </p>
@@ -1124,7 +1124,7 @@ export function ConsultationStudio({
                     void loadAdminConsultations();
                     void loadEmailStatus();
                   }}
-                  className="px-4 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold bg-[#F7F9FB] border border-slate-200 text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl text-xs font-semibold bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--light)] hover:border-[var(--gold)] cursor-pointer"
                 >
                   Actualiser
                 </button>
@@ -1134,8 +1134,8 @@ export function ConsultationStudio({
                 <div
                   className={`rounded-xl border p-4 text-xs flex flex-wrap items-center justify-between gap-2 ${
                     smtpStatus.configured
-                      ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
-                      : 'bg-[#F7F9FB] border-slate-200 text-slate-700'
+                      ? 'bg-[var(--accent)]/15 border-[var(--gold)] text-[var(--light)]'
+                      : 'bg-[var(--surface-2)] border-[var(--hairline)] text-[var(--light)]/85'
                   }`}
                 >
                   <span>
@@ -1151,9 +1151,9 @@ export function ConsultationStudio({
               )}
 
               {loadingAdmin ? (
-                <p className="text-sm text-slate-600 py-6">Chargement...</p>
+                <p className="text-sm text-[var(--muted)] py-6">Chargement...</p>
               ) : adminConsultations.length === 0 ? (
-                <p className="text-sm text-slate-600 py-6">
+                <p className="text-sm text-[var(--muted)] py-6">
                   Aucune demande enregistrée pour le moment.
                 </p>
               ) : (
@@ -1161,20 +1161,20 @@ export function ConsultationStudio({
                   {adminConsultations.map((c) => (
                     <div
                       key={c.id}
-                      className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3"
+                      className="bg-[var(--surface-2)] rounded-xl border border-[var(--hairline)] p-4 sm:p-5 space-y-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-xs text-slate-600 flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[#9B6F14] font-semibold">
+                        <div className="text-xs text-[var(--muted)] flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-[var(--gold-soft)] font-semibold">
                             {c.referenceCode}
                           </span>
                           <CopyButton
                             text={`${c.referenceCode} — ${c.clientName} (${c.clientPhone} / ${c.clientEmail})`}
                             ariaLabel={`Copier la référence ${c.referenceCode}`}
-                            className="p-1 rounded-md border border-slate-200 bg-white text-slate-500 hover:text-[#091145] hover:border-[#D4A843]"
+                            className="p-1 rounded-md border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--muted)] hover:text-[var(--light)] hover:border-[var(--gold)]"
                           />
                           <span aria-hidden="true">·</span>
-                          <span className="font-semibold text-[#091145]">
+                          <span className="font-semibold text-[var(--light)]">
                             {c.clientName}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -1197,7 +1197,7 @@ export function ConsultationStudio({
                                 e.target.value as ConsultationStatus,
                               )
                             }
-                            className="px-2.5 py-1.5 min-h-[38px] rounded-lg bg-white border border-slate-200 text-base sm:text-xs text-[#091145]"
+                            className="px-2.5 py-1.5 min-h-[38px] rounded-lg bg-[var(--surface-1)] border border-[var(--hairline)] text-base sm:text-xs text-[var(--light)]"
                           >
                             {(
                               Object.keys(STATUS_LABELS) as ConsultationStatus[]
@@ -1207,17 +1207,17 @@ export function ConsultationStudio({
                               </option>
                             ))}
                           </select>
-                          <span className="text-xs font-semibold text-[#9B6F14]">
+                          <span className="text-xs font-semibold text-[var(--gold-soft)]">
                             Tarif en privé
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-sm text-[#091145]">
+                      <p className="text-sm text-[var(--light)]">
                         {c.situationNotes}
                       </p>
                       {c.selectedRemedies.length > 0 && (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--muted)]">
                           Préparations : {c.selectedRemedies.join(' · ')}
                         </p>
                       )}
@@ -1229,12 +1229,12 @@ export function ConsultationStudio({
           )}
 
           {/* FAQ Accordéon sur la réservation */}
-          <div className="pt-8 border-t border-slate-200 space-y-5 max-w-4xl">
+          <div className="pt-8 border-t border-[var(--hairline)] space-y-5 max-w-4xl">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                 Questions Fréquentes
               </p>
-              <h3 className="text-2xl font-extrabold text-[#091145]">
+              <h3 className="text-2xl font-extrabold text-[var(--light)]">
                 Avant d’envoyer votre demande
               </h3>
             </div>

@@ -166,7 +166,7 @@ export function BlogSection({
   };
 
   return (
-    <div className="bg-white text-[#091145]">
+    <div className="bg-[var(--surface-1)] text-[var(--light)]">
       <PageIntro
         pageId="blog"
         onNavigatePage={onNavigatePage}
@@ -177,14 +177,14 @@ export function BlogSection({
         ]}
       />
 
-      <section className="py-10 sm:py-14 lg:py-16 bg-[#F7F9FB]">
+      <section className="py-10 sm:py-14 lg:py-16 bg-[var(--surface-2)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {/* Barre d'onglets + Éditeur Admin */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-[var(--hairline)]">
             <div
               role="tablist"
               aria-label="Filtrer les articles du blog"
-              className="flex sm:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-white rounded-xl border border-slate-200 w-full sm:w-auto"
+              className="flex sm:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-[var(--surface-1)] rounded-xl border border-[var(--hairline)] w-full sm:w-auto"
             >
               {(
                 [
@@ -205,7 +205,7 @@ export function BlogSection({
                     className={`relative px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'text-white'
-                        : 'text-slate-600 hover:text-[#091145]'
+                        : 'text-[var(--muted)] hover:text-[var(--light)]'
                     }`}
                   >
                     {active && (
@@ -216,7 +216,7 @@ export function BlogSection({
                           stiffness: 340,
                           damping: 30,
                         }}
-                        className="absolute inset-0 bg-[#091145] rounded-lg"
+                        className="absolute inset-0 bg-[var(--accent)] rounded-lg"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -229,7 +229,7 @@ export function BlogSection({
               <button
                 type="button"
                 onClick={() => setShowComposer((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto"
               >
                 <PenLine className="w-4 h-4" />
                 <span>
@@ -243,9 +243,9 @@ export function BlogSection({
           {isAdmin && showComposer && (
             <form
               onSubmit={handlePublishPost}
-              className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 space-y-4 max-w-3xl"
+              className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] p-4 sm:p-8 space-y-4 max-w-3xl"
             >
-              <h2 className="text-xl sm:text-2xl font-bold text-[#091145]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[var(--light)]">
                 Nouvel article ou rituel spirituel
               </h2>
 
@@ -253,7 +253,7 @@ export function BlogSection({
                 <div className="sm:col-span-2 space-y-1.5">
                   <label
                     htmlFor="blog-title"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Titre *
                   </label>
@@ -264,14 +264,14 @@ export function BlogSection({
                     maxLength={160}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="blog-cat"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Catégorie
                   </label>
@@ -279,7 +279,7 @@ export function BlogSection({
                     id="blog-cat"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as BlogCategory)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                   >
                     {(Object.keys(BLOG_CATEGORY_LABELS) as BlogCategory[]).map(
                       (k) => (
@@ -296,7 +296,7 @@ export function BlogSection({
                 <div className="sm:col-span-3 space-y-1.5">
                   <label
                     htmlFor="blog-excerpt"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Résumé d’accroche *
                   </label>
@@ -307,13 +307,13 @@ export function BlogSection({
                     maxLength={360}
                     value={excerpt}
                     onChange={(e) => setExcerpt(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor="blog-minutes"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Minutes
                   </label>
@@ -324,7 +324,7 @@ export function BlogSection({
                     max={60}
                     value={readTimeMinutes}
                     onChange={(e) => setReadTimeMinutes(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm font-mono text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm font-mono text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -332,7 +332,7 @@ export function BlogSection({
               <div className="space-y-1.5">
                 <label
                   htmlFor="blog-content"
-                  className="block text-xs font-semibold text-slate-600"
+                  className="block text-xs font-semibold text-[var(--muted)]"
                 >
                   Contenu &amp; étapes du rituel *
                 </label>
@@ -343,18 +343,18 @@ export function BlogSection({
                   maxLength={8000}
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                 />
               </div>
 
               {publishError && (
-                <p className="text-xs text-red-600">{publishError}</p>
+                <p className="text-xs text-red-700 dark:text-red-300">{publishError}</p>
               )}
 
               <button
                 type="submit"
                 disabled={publishing}
-                className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-[#091145] text-white text-xs font-semibold hover:bg-[#101D63] cursor-pointer disabled:opacity-50"
+                className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] text-xs font-semibold hover:bg-[var(--surface-3)] cursor-pointer disabled:opacity-50"
               >
                 {publishing ? 'Publication...' : 'Publier dans le blog'}
               </button>
@@ -362,21 +362,21 @@ export function BlogSection({
           )}
 
           {/* Article à la une */}
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-[var(--muted)]">
             <span>Articles affichés</span>
-            <span className="font-mono font-semibold text-[#091145] tabular-nums inline-flex items-center gap-1">
+            <span className="font-mono font-semibold text-[var(--light)] tabular-nums inline-flex items-center gap-1">
               <NumberTicker value={posts.length} />
               <span>article(s)</span>
             </span>
           </div>
 
           {featuredPost && (
-            <article className="grid lg:grid-cols-12 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <article className="grid lg:grid-cols-12 bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-sm overflow-hidden">
               {featuredPost.imageUrl && (
                 <button
                   type="button"
                   onClick={() => openPostWithTransition(featuredPost)}
-                  className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-slate-100 overflow-hidden cursor-pointer block text-left"
+                  className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-[var(--surface-2)] overflow-hidden cursor-pointer block text-left"
                   aria-label={`Ouvrir l’article ${featuredPost.title}`}
                 >
                   <div
@@ -400,8 +400,8 @@ export function BlogSection({
               )}
               <div className="lg:col-span-6 p-5 sm:p-10 flex flex-col justify-between gap-6">
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    <span className="font-semibold text-[#9B6F14]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
+                    <span className="font-semibold text-[var(--gold-soft)]">
                       À la une · {BLOG_CATEGORY_LABELS[featuredPost.category]}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -413,10 +413,10 @@ export function BlogSection({
                       {featuredPost.readTimeMinutes} min de lecture
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-3xl font-extrabold text-[#091145] leading-tight">
+                  <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--light)] leading-tight">
                     {featuredPost.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
                     {featuredPost.excerpt}
                   </p>
                 </div>
@@ -424,7 +424,7 @@ export function BlogSection({
                 <button
                   type="button"
                   onClick={() => openPostWithTransition(featuredPost)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] transition-colors w-full sm:w-fit cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors w-full sm:w-fit cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Lire l’article complet</span>
@@ -448,12 +448,12 @@ export function BlogSection({
                     ease: EASE_OUT,
                   }}
                 >
-                  <article className="group bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] overflow-hidden h-full flex flex-col transition-all duration-200">
+                  <article className="group bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-black/30 overflow-hidden h-full flex flex-col transition-all duration-200">
                     {post.imageUrl && (
                       <button
                         type="button"
                         onClick={() => openPostWithTransition(post)}
-                        className="aspect-[16/9] w-full overflow-hidden bg-slate-100 border-b border-slate-100 block cursor-pointer"
+                        className="aspect-[16/9] w-full overflow-hidden bg-[var(--surface-2)] border-b border-[var(--hairline)] block cursor-pointer"
                         aria-label={`Ouvrir l’article ${post.title}`}
                       >
                         <div
@@ -476,8 +476,8 @@ export function BlogSection({
 
                     <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
                       <div className="space-y-3">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                          <span className="font-semibold text-[#9B6F14]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
+                          <span className="font-semibold text-[var(--gold-soft)]">
                             {BLOG_CATEGORY_LABELS[post.category]}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -486,22 +486,22 @@ export function BlogSection({
                           </span>
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-bold text-[#091145] leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold text-[var(--light)] leading-snug">
                           {post.title}
                         </h3>
 
-                        <p className="text-sm text-slate-600 leading-relaxed">
+                        <p className="text-sm text-[var(--muted)] leading-relaxed">
                           {post.excerpt}
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                      <div className="pt-4 border-t border-[var(--hairline)] flex items-center justify-between">
                         <button
                           type="button"
                           onClick={() => openPostWithTransition(post)}
-                          className="inline-flex items-center gap-2 min-h-[40px] text-xs font-semibold text-[#091145] hover:text-[#9B6F14] cursor-pointer"
+                          className="inline-flex items-center gap-2 min-h-[40px] text-xs font-semibold text-[var(--light)] hover:text-[var(--gold-soft)] cursor-pointer"
                         >
-                          <BookOpen className="w-4 h-4 text-[#9B6F14]" />
+                          <BookOpen className="w-4 h-4 text-[var(--gold-soft)]" />
                           <span>Lire l’article</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                         </button>
@@ -526,18 +526,18 @@ export function BlogSection({
         {readingPost && (
           <div
             onClick={closePostWithTransition}
-            className="fixed inset-0 z-50 bg-[#091145]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="blog-modal-title"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-white text-[#091145] rounded-t-2xl sm:rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl"
+              className="bg-[var(--surface-1)] text-[var(--light)] rounded-t-2xl sm:rounded-2xl border border-[var(--hairline)] max-w-2xl w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl"
             >
               {readingPost.imageUrl && (
                 <div
-                  className="relative aspect-[16/8] w-full overflow-hidden bg-slate-100 shrink-0"
+                  className="relative aspect-[16/8] w-full overflow-hidden bg-[var(--surface-2)] shrink-0"
                   style={{ viewTransitionName: `blog-photo-${readingPost.id}` }}
                 >
                   <ResilientImage
@@ -550,7 +550,7 @@ export function BlogSection({
                     type="button"
                     onClick={closePostWithTransition}
                     aria-label="Fermer l'article"
-                    className="absolute top-3 right-3 w-10 h-10 rounded-xl bg-white/95 border border-slate-200 text-[#091145] flex items-center justify-center hover:border-[#D4A843] shadow-sm cursor-pointer"
+                    className="absolute top-3 right-3 w-10 h-10 rounded-xl bg-[var(--surface-1)]/95 border border-[var(--hairline)] text-[var(--light)] flex items-center justify-center hover:border-[var(--gold)] shadow-sm cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -563,10 +563,10 @@ export function BlogSection({
                 transition={{ duration: 0.35, delay: 0.12, ease: EASE_OUT }}
                 className="flex flex-col flex-1 min-h-0"
               >
-                <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-200 flex items-start justify-between gap-4">
+                <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-[var(--hairline)] flex items-start justify-between gap-4">
                   <div className="space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <span className="font-semibold text-[#9B6F14]">
+                    <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
+                      <span className="font-semibold text-[var(--gold-soft)]">
                         {BLOG_CATEGORY_LABELS[readingPost.category]}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -576,7 +576,7 @@ export function BlogSection({
                     </div>
                     <h3
                       id="blog-modal-title"
-                      className="text-xl sm:text-2xl font-bold text-[#091145]"
+                      className="text-xl sm:text-2xl font-bold text-[var(--light)]"
                     >
                       {readingPost.title}
                     </h3>
@@ -587,7 +587,7 @@ export function BlogSection({
                       type="button"
                       onClick={closePostWithTransition}
                       aria-label="Fermer l'article"
-                      className="w-10 h-10 rounded-xl border border-slate-200 text-[#091145] flex items-center justify-center hover:border-[#D4A843] shrink-0 cursor-pointer"
+                      className="w-10 h-10 rounded-xl border border-[var(--hairline)] text-[var(--light)] flex items-center justify-center hover:border-[var(--gold)] shrink-0 cursor-pointer"
                     >
                       <X className="w-5 h-5" />
                     </button>
@@ -598,20 +598,20 @@ export function BlogSection({
                   {readingPost.content.split('\n\n').map((para, idx) => (
                     <p
                       key={idx}
-                      className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"
+                      className="text-sm sm:text-base text-[var(--light)]/85 leading-relaxed whitespace-pre-line"
                     >
                       {para}
                     </p>
                   ))}
                 </div>
 
-                <div className="px-5 sm:px-6 py-4 border-t border-slate-200 bg-[#F7F9FB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="px-5 sm:px-6 py-4 border-t border-[var(--hairline)] bg-[var(--surface-2)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <CopyButton
                     text={`${readingPost.title} — ${window.location.href}`}
                     label="Copier le lien"
                     copiedLabel="Copié"
                     showText
-                    className="px-4 py-2.5 min-h-[42px] rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#091145] hover:border-[#D4A843]"
+                    className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[var(--surface-1)] border border-[var(--hairline)] text-xs font-semibold text-[var(--light)] hover:border-[var(--gold)]"
                   />
                   <button
                     type="button"
@@ -619,7 +619,7 @@ export function BlogSection({
                       closePostWithTransition();
                       onBookClick();
                     }}
-                    className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] cursor-pointer text-center"
+                    className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer text-center"
                   >
                     Consulter Maître FAWABO
                   </button>

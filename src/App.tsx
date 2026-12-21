@@ -19,6 +19,7 @@ import { PharmacopeePage } from './components/PharmacopeePage';
 import { SavonsParfumsPage } from './components/SavonsParfumsPage';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { ThemeToggle } from './components/ThemeToggle';
 import {
   auth,
   isAdminUser,
@@ -185,7 +186,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-white text-[#101D63] flex flex-col relative selection:bg-[#D4A843]/20 selection:text-[#101D63]">
+        <div className="min-h-screen bg-[var(--black)] text-[var(--light)] flex flex-col relative">
           <SiteHeader
             activePage={activePage}
             onNavigatePage={handleNavigatePage}
@@ -277,6 +278,8 @@ export default function App() {
             onNavigatePage={handleNavigatePage}
           />
 
+          <ThemeToggle />
+
           <Toaster
             position="bottom-right"
             expand={false}
@@ -285,11 +288,11 @@ export default function App() {
             toastOptions={{
               classNames: {
                 toast:
-                  'bg-white text-[#091145] border border-slate-200 shadow-xl shadow-[#091145]/10 rounded-xl font-sans',
-                title: 'text-sm font-bold text-[#091145]',
-                description: 'text-xs text-slate-600',
-                success: 'border-[#D4A843]/70',
-                error: 'border-red-300',
+                  'bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] shadow-2xl rounded-2xl font-sans',
+                title: 'text-sm font-bold text-[var(--light)]',
+                description: 'text-xs text-[var(--muted)]',
+                success: 'border-[var(--gold)]',
+                error: 'border-[#cb4435]',
               },
             }}
           />

@@ -162,7 +162,7 @@ export function TestimonialsSection({
   };
 
   return (
-    <div className="bg-white text-[#091145]">
+    <div className="bg-[var(--surface-1)] text-[var(--light)]">
       <PageIntro
         pageId="temoignages"
         onNavigatePage={onNavigatePage}
@@ -173,13 +173,13 @@ export function TestimonialsSection({
         ]}
       />
 
-      <section className="py-10 sm:py-14 lg:py-16 bg-[#F7F9FB]">
+      <section className="py-10 sm:py-14 lg:py-16 bg-[var(--surface-2)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-[var(--hairline)]">
             <div
               role="tablist"
               aria-label="Filtrer les témoignages par domaine"
-              className="flex sm:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-white rounded-xl border border-slate-200 w-full sm:w-auto"
+              className="flex sm:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-[var(--surface-1)] rounded-xl border border-[var(--hairline)] w-full sm:w-auto"
             >
               {(
                 [
@@ -200,7 +200,7 @@ export function TestimonialsSection({
                     className={`relative px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'text-white'
-                        : 'text-slate-600 hover:text-[#091145]'
+                        : 'text-[var(--muted)] hover:text-[var(--light)]'
                     }`}
                   >
                     {active && (
@@ -211,7 +211,7 @@ export function TestimonialsSection({
                           stiffness: 340,
                           damping: 30,
                         }}
-                        className="absolute inset-0 bg-[#091145] rounded-lg"
+                        className="absolute inset-0 bg-[var(--accent)] rounded-lg"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -223,7 +223,7 @@ export function TestimonialsSection({
             <button
               type="button"
               onClick={() => setShowForm((prev) => !prev)}
-              className="px-5 py-3 min-h-[44px] rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] transition-colors whitespace-nowrap shrink-0 cursor-pointer w-full sm:w-auto text-center"
+              className="px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer w-full sm:w-auto text-center"
             >
               {showForm ? 'Fermer le formulaire' : 'Partager votre témoignage'}
             </button>
@@ -233,9 +233,9 @@ export function TestimonialsSection({
           {showForm && (
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8 space-y-5 max-w-3xl"
+              className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-sm p-4 sm:p-8 space-y-5 max-w-3xl"
             >
-              <h2 className="text-xl sm:text-2xl font-bold text-[#091145]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[var(--light)]">
                 Publier un retour d’expérience
               </h2>
 
@@ -243,7 +243,7 @@ export function TestimonialsSection({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="tem-name"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Prénom ou nom affiché *
                   </label>
@@ -264,15 +264,15 @@ export function TestimonialsSection({
                       }}
                       aria-invalid={Boolean(fieldErrors.authorName)}
                       placeholder="Ex. Aminata B."
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] focus:bg-white focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                         fieldErrors.authorName
-                          ? 'border-red-500'
-                          : 'border-slate-200 focus:border-[#D4A843]'
+                          ? 'border-[#cb4435]'
+                          : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                       }`}
                     />
                   </div>
                   {fieldErrors.authorName && (
-                    <p role="alert" aria-live="polite" className="text-xs text-red-600">
+                    <p role="alert" aria-live="polite" className="text-xs text-red-700 dark:text-red-300">
                       {fieldErrors.authorName}
                     </p>
                   )}
@@ -281,7 +281,7 @@ export function TestimonialsSection({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="tem-city"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Ville &amp; pays *
                   </label>
@@ -302,15 +302,15 @@ export function TestimonialsSection({
                       }}
                       aria-invalid={Boolean(fieldErrors.city)}
                       placeholder="Ex. Lomé, Togo"
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] focus:bg-white focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                         fieldErrors.city
-                          ? 'border-red-500'
-                          : 'border-slate-200 focus:border-[#D4A843]'
+                          ? 'border-[#cb4435]'
+                          : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                       }`}
                     />
                   </div>
                   {fieldErrors.city && (
-                    <p role="alert" aria-live="polite" className="text-xs text-red-600">
+                    <p role="alert" aria-live="polite" className="text-xs text-red-700 dark:text-red-300">
                       {fieldErrors.city}
                     </p>
                   )}
@@ -319,7 +319,7 @@ export function TestimonialsSection({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="tem-domain"
-                    className="block text-xs font-semibold text-slate-600"
+                    className="block text-xs font-semibold text-[var(--muted)]"
                   >
                     Domaine concerné *
                   </label>
@@ -329,7 +329,7 @@ export function TestimonialsSection({
                     onChange={(e) =>
                       setDomain(e.target.value as TestimonialDomain)
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border border-slate-200 text-base sm:text-sm text-[#091145] focus:bg-white focus:border-[#D4A843] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--hairline)] text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:border-[var(--gold)] focus:outline-none"
                   >
                     {(Object.keys(DOMAIN_LABELS) as TestimonialDomain[]).map(
                       (key) => (
@@ -345,7 +345,7 @@ export function TestimonialsSection({
               <div className="space-y-1.5">
                 <label
                   htmlFor="tem-before"
-                  className="block text-xs font-semibold text-slate-600"
+                  className="block text-xs font-semibold text-[var(--muted)]"
                 >
                   Situation avant votre démarche *
                 </label>
@@ -369,15 +369,15 @@ export function TestimonialsSection({
                     }}
                     aria-invalid={Boolean(fieldErrors.beforeSituation)}
                     placeholder="Expliquez brièvement la difficulté que vous rencontriez..."
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] focus:bg-white focus:outline-none ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                       fieldErrors.beforeSituation
-                        ? 'border-red-500'
-                        : 'border-slate-200 focus:border-[#D4A843]'
+                        ? 'border-[#cb4435]'
+                        : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                     }`}
                   />
                 </div>
                 {fieldErrors.beforeSituation && (
-                  <p role="alert" aria-live="polite" className="text-xs text-red-600">
+                  <p role="alert" aria-live="polite" className="text-xs text-red-700 dark:text-red-300">
                     {fieldErrors.beforeSituation}
                   </p>
                 )}
@@ -386,7 +386,7 @@ export function TestimonialsSection({
               <div className="space-y-1.5">
                 <label
                   htmlFor="tem-outcome"
-                  className="block text-xs font-semibold text-slate-600"
+                  className="block text-xs font-semibold text-[var(--muted)]"
                 >
                   Résultat constaté après l’accompagnement *
                 </label>
@@ -407,15 +407,15 @@ export function TestimonialsSection({
                     }}
                     aria-invalid={Boolean(fieldErrors.outcome)}
                     placeholder="Décrivez les améliorations obtenues..."
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9FB] border text-base sm:text-sm text-[#091145] focus:bg-white focus:outline-none ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                       fieldErrors.outcome
-                        ? 'border-red-500'
-                        : 'border-slate-200 focus:border-[#D4A843]'
+                        ? 'border-[#cb4435]'
+                        : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                     }`}
                   />
                 </div>
                 {fieldErrors.outcome && (
-                  <p role="alert" aria-live="polite" className="text-xs text-red-600">
+                  <p role="alert" aria-live="polite" className="text-xs text-red-700 dark:text-red-300">
                     {fieldErrors.outcome}
                   </p>
                 )}
@@ -423,7 +423,7 @@ export function TestimonialsSection({
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-medium text-slate-600 mr-1">
+                  <span className="text-xs font-medium text-[var(--muted)] mr-1">
                     Évaluation :
                   </span>
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -437,8 +437,8 @@ export function TestimonialsSection({
                       <Star
                         className={`w-4 h-4 ${
                           star <= rating
-                            ? 'fill-[#C2932B] text-[#C2932B]'
-                            : 'text-slate-300'
+                            ? 'fill-[var(--gold)] text-[var(--gold)]'
+                            : 'text-[var(--muted)]'
                         }`}
                       />
                     </button>
@@ -448,14 +448,14 @@ export function TestimonialsSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[#091145] text-white text-xs font-semibold hover:bg-[#101D63] cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] text-xs font-semibold hover:bg-[var(--surface-3)] cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? 'Publication...' : 'Publier le témoignage'}
                 </button>
               </div>
 
               {feedback && (
-                <p className="text-xs text-[#8C6210] font-semibold">
+                <p className="text-xs text-[var(--gold-soft)] font-semibold">
                   {feedback}
                 </p>
               )}
@@ -463,13 +463,13 @@ export function TestimonialsSection({
           )}
 
           {!showForm && feedback && (
-            <p className="text-sm text-[#8C6210] font-semibold">{feedback}</p>
+            <p className="text-sm text-[var(--gold-soft)] font-semibold">{feedback}</p>
           )}
 
           {/* Grille des témoignages */}
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-[var(--muted)]">
             <span>Retours affichés</span>
-            <span className="font-mono font-semibold text-[#091145] tabular-nums inline-flex items-center gap-1">
+            <span className="font-mono font-semibold text-[var(--light)] tabular-nums inline-flex items-center gap-1">
               <NumberTicker value={allTestimonials.length} />
               <span>témoignage(s)</span>
             </span>
@@ -487,11 +487,11 @@ export function TestimonialsSection({
                   ease: EASE_OUT,
                 }}
               >
-                <article className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] p-5 sm:p-7 h-full flex flex-col justify-between gap-5 sm:gap-6 transition-all">
+                <article className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-black/30 p-5 sm:p-7 h-full flex flex-col justify-between gap-5 sm:gap-6 transition-all">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
-                        <span className="font-semibold text-[#9B6F14]">
+                      <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
+                        <span className="font-semibold text-[var(--gold-soft)]">
                           {DOMAIN_LABELS[item.domain]}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -505,7 +505,7 @@ export function TestimonialsSection({
                         {Array.from({ length: item.rating }).map((_, starIdx) => (
                           <Star
                             key={starIdx}
-                            className="w-3.5 h-3.5 fill-[#C2932B] text-[#C2932B]"
+                            className="w-3.5 h-3.5 fill-[var(--gold)] text-[var(--gold)]"
                           />
                         ))}
                       </div>
@@ -513,27 +513,27 @@ export function TestimonialsSection({
 
                     <div className="space-y-3 text-sm leading-relaxed">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--grey-stmt)] mb-1">
                           Situation initiale
                         </p>
-                        <p className="text-slate-600">{item.beforeSituation}</p>
+                        <p className="text-[var(--muted)]">{item.beforeSituation}</p>
                       </div>
-                      <div className="pt-3 border-t border-slate-100">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14] mb-1">
+                      <div className="pt-3 border-t border-[var(--hairline)]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)] mb-1">
                           Résultat constaté
                         </p>
-                        <p className="text-[#091145] font-medium">
+                        <p className="text-[var(--light)] font-medium">
                           {item.outcome}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#091145]">
+                  <div className="pt-4 border-t border-[var(--hairline)] flex items-center justify-between text-xs">
+                    <span className="font-bold text-[var(--light)]">
                       {item.authorName}
                     </span>
-                    <span className="text-slate-500">{item.city}</span>
+                    <span className="text-[var(--muted)]">{item.city}</span>
                   </div>
                 </article>
               </motion.div>

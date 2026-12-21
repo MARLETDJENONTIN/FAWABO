@@ -34,7 +34,7 @@ export function CartDrawer({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#091145]/50 backdrop-blur-sm flex justify-end"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-labelledby="cart-drawer-title"
@@ -45,17 +45,17 @@ export function CartDrawer({
             exit={{ x: '100%' }}
             transition={{ duration: 0.28, ease: EASE_OUT }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white text-[#091145] border-l border-slate-200 h-full flex flex-col justify-between shadow-2xl"
+            className="w-full max-w-md bg-[var(--surface-1)] text-[var(--light)] border-l border-[var(--hairline)] h-full flex flex-col justify-between shadow-2xl"
           >
-            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200 flex items-center justify-between">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[var(--hairline)] flex items-center justify-between">
               <div>
                 <h2
                   id="cart-drawer-title"
-                  className="text-lg sm:text-xl font-bold text-[#091145]"
+                  className="text-lg sm:text-xl font-bold text-[var(--light)]"
                 >
                   Votre Sélection
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[var(--muted)] mt-0.5">
                   Savons, parfums, phytothérapie &amp; rituels
                 </p>
               </div>
@@ -63,7 +63,7 @@ export function CartDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer la sélection"
-                className="w-10 h-10 rounded-xl border border-slate-200 text-[#091145] flex items-center justify-center hover:border-[#D4A843] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-xl border border-[var(--hairline)] text-[var(--light)] flex items-center justify-center hover:border-[var(--gold)] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -72,10 +72,10 @@ export function CartDrawer({
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
               {items.length === 0 ? (
                 <div className="py-14 text-center space-y-3">
-                  <p className="text-lg font-bold text-[#091145]">
+                  <p className="text-lg font-bold text-[var(--light)]">
                     Votre sélection est vide
                   </p>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
                     Parcourez nos savons sacrés, parfums rituels et médicaments
                     traditionnels pour les joindre à votre consultation.
                   </p>
@@ -95,13 +95,13 @@ export function CartDrawer({
                         onDelete={() => onRemoveItem(item.id)}
                         deleteLabel="Supprimer"
                       >
-                        <div className="bg-[#F7F9FB] border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div className="bg-[var(--surface-2)] border border-[var(--hairline)] rounded-xl p-4 space-y-3">
                           <div className="flex items-start justify-between gap-3">
                             <div>
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9B6F14]">
+                              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                                 {item.categoryLabel}
                               </p>
-                              <h3 className="text-base font-bold text-[#091145] mt-0.5">
+                              <h3 className="text-base font-bold text-[var(--light)] mt-0.5">
                                 {item.name}
                               </h3>
                             </div>
@@ -109,36 +109,36 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onRemoveItem(item.id)}
                               aria-label={`Supprimer ${item.name}`}
-                              className="text-slate-400 hover:text-red-600 p-1 cursor-pointer"
+                              className="text-[var(--grey-stmt)] hover:text-red-700 dark:text-red-300 p-1 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
 
-                          <div className="flex items-center justify-between pt-2.5 border-t border-slate-200">
+                          <div className="flex items-center justify-between pt-2.5 border-t border-[var(--hairline)]">
                             <div className="flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => onUpdateQty(item.id, -1)}
                                 aria-label="Diminuer la quantité"
-                                className="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                                className="w-9 h-9 rounded-lg border border-[var(--hairline)] bg-[var(--surface-1)] flex items-center justify-center text-[var(--light)] hover:border-[var(--gold)] cursor-pointer"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="font-mono text-sm font-semibold w-7 text-center tabular-nums text-[#091145]">
+                              <span className="font-mono text-sm font-semibold w-7 text-center tabular-nums text-[var(--light)]">
                                 <NumberTicker value={item.quantity} />
                               </span>
                               <button
                                 type="button"
                                 onClick={() => onUpdateQty(item.id, 1)}
                                 aria-label="Augmenter la quantité"
-                                className="w-9 h-9 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[#091145] hover:border-[#D4A843] cursor-pointer"
+                                className="w-9 h-9 rounded-lg border border-[var(--hairline)] bg-[var(--surface-1)] flex items-center justify-center text-[var(--light)] hover:border-[var(--gold)] cursor-pointer"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
                             </div>
 
-                            <p className="text-xs font-semibold text-[#9B6F14]">
+                            <p className="text-xs font-semibold text-[var(--gold-soft)]">
                               Tarif discuté en privé
                             </p>
                           </div>
@@ -149,24 +149,24 @@ export function CartDrawer({
                 </AnimatePresence>
               )}
               {items.length > 0 && (
-                <p className="text-[11px] text-slate-400 text-center pt-1">
+                <p className="text-[11px] text-[var(--grey-stmt)] text-center pt-1">
                   Astuce : glissez une ligne vers la gauche pour la supprimer.
                 </p>
               )}
             </div>
 
-            <div className="p-4 sm:p-6 border-t border-slate-200 bg-[#F7F9FB] space-y-4">
+            <div className="p-4 sm:p-6 border-t border-[var(--hairline)] bg-[var(--surface-2)] space-y-4">
               <div className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-medium text-slate-600 inline-flex items-baseline gap-1">
+                <span className="text-sm font-medium text-[var(--muted)] inline-flex items-baseline gap-1">
                   <span>Sélection (</span>
                   <NumberTicker value={totalQty} />
                   <span>préparation{totalQty > 1 ? 's' : ''})</span>
                 </span>
                 <div className="text-right">
-                  <p className="text-sm font-bold text-[#091145]">
+                  <p className="text-sm font-bold text-[var(--light)]">
                     Tarif convenu en privé
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--muted)]">
                     Discuté avec Maître FAWABO
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export function CartDrawer({
                   onClose();
                   onProceedToBooking();
                 }}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer min-h-[48px]"
+                className="w-full py-3.5 px-5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer min-h-[48px]"
               >
                 {items.length > 0
                   ? 'Joindre à ma demande de rendez-vous'

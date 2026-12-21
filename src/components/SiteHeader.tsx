@@ -1,4 +1,5 @@
 import { Calendar, Menu, ShoppingBag, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import { IMG_LOGO, PAGE_CONFIG } from '../data/catalog';
 import type { PageId } from '../types';
@@ -44,39 +45,39 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-[#091145]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+      <header className="sticky top-0 z-40 px-3 sm:px-6 lg:px-8 pt-2.5 sm:pt-3.5 pb-2 pointer-events-none">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6 pointer-events-auto">
           {/* Zone 1 : Menu mobile + Emblème & Marque */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Ouvrir le menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 text-[#091145] hover:border-[#D4A843] transition-colors shrink-0 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full orv-nav-shell text-[var(--light)] hover:text-[var(--gold-soft)] transition-colors shrink-0 cursor-pointer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
 
             <button
               type="button"
               onClick={() => go('accueil')}
-              className="inline-flex items-center gap-2 group whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full orv-nav-shell group whitespace-nowrap shrink-0 cursor-pointer"
             >
               <img
                 src={IMG_LOGO}
                 alt="Emblème FAWABO Spiritualiste"
-                className="w-9 h-7 sm:w-10 sm:h-8 rounded-lg object-cover border border-[#D4A843]/50 shadow-xs"
+                className="w-7 h-7 rounded-full object-cover border border-[var(--hairline-strong)]"
               />
-              <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#091145] group-hover:text-[#9B6F14] transition-colors">
+              <span className="font-display font-bold text-lg sm:text-xl tracking-wide text-[var(--light)] group-hover:text-[var(--gold-soft)] transition-colors">
                 FAWABO
               </span>
             </button>
           </div>
 
-          {/* Zone 2 : Liens de navigation desktop sur une ligne */}
+          {/* Zone 2 : Barre flottante en pilule avec indicateur coulissant bordeaux */}
           <nav
             aria-label="Navigation principale"
-            className="hidden lg:flex items-center gap-6 text-sm font-medium"
+            className="hidden lg:inline-flex items-center p-1 rounded-full orv-nav-shell"
           >
             {CENTER_LINKS.map((pageId) => {
               const isCurrent = activePage === pageId;
@@ -86,35 +87,43 @@ export function SiteHeader({
                   type="button"
                   onClick={() => go(pageId)}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={`relative py-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`relative px-4 xl:px-5 h-9 rounded-full text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'text-[#091145] font-semibold'
-                      : 'text-slate-600 hover:text-[#091145]'
+                      ? 'text-[#f6efe4]'
+                      : 'text-[var(--muted)] hover:text-[var(--light)]'
                   }`}
                 >
-                  <span>{PAGE_CONFIG[pageId].shortLabel}</span>
                   {isCurrent && (
-                    <span
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-full bg-[var(--accent)]"
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#D4A843]"
                     />
                   )}
+                  <span className="relative z-10">
+                    {PAGE_CONFIG[pageId].shortLabel}
+                  </span>
                 </button>
               );
             })}
           </nav>
 
           {/* Zone 3 : Sélection & Action Principale */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenCart}
               aria-label={`Ouvrir ma sélection (${cartCount} articles)`}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-slate-200 bg-[#F7F9FB] text-xs font-semibold text-[#091145] hover:border-[#D4A843] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px]"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 h-10 rounded-full orv-nav-shell text-xs font-semibold text-[var(--light)] hover:text-[var(--gold-soft)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#9B6F14]" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[var(--gold-soft)]" />
               <span className="hidden sm:inline">Sélection</span>
-              <span className="font-mono text-[#9B6F14] tabular-nums inline-flex items-baseline">
+              <span className="font-mono text-[var(--gold-soft)] tabular-nums inline-flex items-baseline">
                 (<NumberTicker value={cartCount} />)
               </span>
             </button>
@@ -122,10 +131,10 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => go('consultation')}
-              className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] ${
+              className={`px-4 sm:px-5 h-10 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activePage === 'consultation'
-                  ? 'bg-[#091145] text-white'
-                  : 'bg-[#D4A843] text-[#091145] hover:bg-[#C2932B]'
+                  ? 'bg-[var(--gold)] text-[#1a1114]'
+                  : 'bg-[var(--accent)] text-[#f6efe4] hover:bg-[var(--accent-hover)] shadow-lg shadow-[#000000]/30'
               }`}
             >
               <span className="sm:hidden">Rendez-vous</span>
@@ -135,26 +144,26 @@ export function SiteHeader({
         </div>
       </header>
 
-      {/* Menu mobile plein écran */}
+      {/* Menu mobile plein écran éditorial */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 bg-white flex flex-col justify-between p-5 sm:p-8 text-[#091145] overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[var(--black)] flex flex-col justify-between p-5 sm:p-8 text-[var(--light)] overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navigation FAWABO"
         >
-          <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-            <div className="inline-flex items-center gap-2.5">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--hairline)]">
+            <div className="inline-flex items-center gap-3">
               <img
                 src={IMG_LOGO}
                 alt="Emblème FAWABO Spiritualiste"
-                className="w-10 h-8 rounded-lg object-cover border border-[#D4A843]/50"
+                className="w-10 h-10 rounded-full object-cover border border-[var(--hairline-strong)]"
               />
               <div>
-                <span className="font-display font-extrabold text-lg tracking-tight text-[#091145] block leading-none">
+                <span className="font-display font-bold text-2xl tracking-wide text-[var(--light)] block leading-none">
                   FAWABO
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.18em] text-[#9B6F14] font-semibold">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--gold-soft)] font-semibold">
                   Spiritualiste
                 </span>
               </div>
@@ -163,13 +172,13 @@ export function SiteHeader({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Fermer le menu"
-              className="w-10 h-10 rounded-xl border border-slate-200 text-[#091145] flex items-center justify-center hover:border-[#D4A843] cursor-pointer"
+              className="w-10 h-10 rounded-full border border-[var(--hairline-strong)] text-[var(--light)] flex items-center justify-center hover:border-[var(--gold)] cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
-          <nav className="flex flex-col divide-y divide-slate-100 my-4 flex-1 justify-center">
+          <nav className="flex flex-col divide-y divide-[var(--hairline)] my-4 flex-1 justify-center">
             {ALL_PAGES.map((pageId, index) => {
               const item = PAGE_CONFIG[pageId];
               const isCurrent = activePage === pageId;
@@ -178,43 +187,43 @@ export function SiteHeader({
                   key={pageId}
                   type="button"
                   onClick={() => go(pageId)}
-                  className="py-3.5 min-h-[52px] text-left flex items-center justify-between gap-4 group cursor-pointer"
+                  className="py-4 min-h-[56px] text-left flex items-center justify-between gap-4 group cursor-pointer"
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-semibold text-[#9B6F14]">
+                  <div className="flex items-baseline gap-3.5">
+                    <span className="font-mono text-xs font-semibold text-[var(--gold)] tabular-nums">
                       0{index + 1}.
                     </span>
                     <span
-                      className={`text-lg font-bold transition-colors ${
+                      className={`font-display text-2xl sm:text-3xl font-semibold transition-colors ${
                         isCurrent
-                          ? 'text-[#9B6F14]'
-                          : 'text-[#091145] group-hover:text-[#9B6F14]'
+                          ? 'text-[var(--gold-soft)]'
+                          : 'text-[var(--light)] group-hover:text-[var(--gold-soft)]'
                       }`}
                     >
                       {item.navLabel}
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-slate-400 shrink-0">
-                    {isCurrent ? 'Active' : 'Ouvrir →'}
+                  <span className="text-xs font-medium text-[var(--muted)] shrink-0">
+                    {isCurrent ? 'Active' : 'Voir →'}
                   </span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="pt-4 border-t border-slate-200 space-y-3">
+          <div className="pt-4 border-t border-[var(--hairline)] space-y-3">
             <button
               type="button"
               onClick={() => go('consultation')}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 px-5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#f6efe4] text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Calendar className="w-4 h-4" />
               <span>Prendre rendez-vous en ligne</span>
             </button>
 
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs text-slate-500">
-                Confidentialité absolue · 7j/7
+              <p className="text-xs text-[var(--muted)]">
+                Confidentialité absolue · 7j/7 (07h–19h)
               </p>
               <button
                 type="button"
@@ -222,7 +231,7 @@ export function SiteHeader({
                   setDrawerOpen(false);
                   onOpenCart();
                 }}
-                className="text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#F7F9FB] border border-slate-200 text-[#091145] cursor-pointer"
+                className="text-xs font-semibold px-4 py-2 rounded-full bg-[var(--surface-2)] border border-[var(--hairline-strong)] text-[var(--light)] cursor-pointer"
               >
                 Ma Sélection ({cartCount})
               </button>

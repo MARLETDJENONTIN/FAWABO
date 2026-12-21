@@ -70,7 +70,7 @@ export function LoveSanctuarySection({
   );
 
   return (
-    <div className="bg-white text-[#091145]">
+    <div className="bg-[var(--surface-1)] text-[var(--light)]">
       <PageIntro
         pageId="amour"
         onNavigatePage={onNavigatePage}
@@ -82,10 +82,10 @@ export function LoveSanctuarySection({
       />
 
       {/* Présentation principale */}
-      <section className="py-14 lg:py-16 border-b border-slate-200 bg-white">
+      <section className="py-14 lg:py-16 border-b border-[var(--hairline)] bg-[var(--surface-1)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div
-            className="lg:col-span-5 relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[4/3] lg:aspect-[4/5]"
+            className="lg:col-span-5 relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-2)] aspect-[4/3] lg:aspect-[4/5]"
             style={{ viewTransitionName: 'dir-photo-amour' }}
           >
             <ResilientImage
@@ -97,13 +97,13 @@ export function LoveSanctuarySection({
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
               Philosophie Affective du Sanctuaire
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#091145] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--light)] tracking-tight leading-tight">
               Apaiser les cœurs, lever les obstacles et sceller le foyer
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
               Une séparation brutale, un silence inexpliqué ou une suite de
               fiançailles avortées s’accompagnent souvent de blocages invisibles
               ou d’influences extérieures. Maître FAWABO intervient avec mesure
@@ -111,10 +111,10 @@ export function LoveSanctuarySection({
               durable.
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200 text-xs text-slate-600">
-              <div className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-4 space-y-1.5">
-                <p className="font-bold text-[#091145] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#9B6F14]" />
+            <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--hairline)] text-xs text-[var(--muted)]">
+              <div className="bg-[var(--surface-2)] rounded-xl border border-[var(--hairline)] p-4 space-y-1.5">
+                <p className="font-bold text-[var(--light)] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[var(--gold-soft)]" />
                   <span>Secret Professionnel Total</span>
                 </p>
                 <p>
@@ -122,9 +122,9 @@ export function LoveSanctuarySection({
                   envois restent strictement confidentiels.
                 </p>
               </div>
-              <div className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-4 space-y-1.5">
-                <p className="font-bold text-[#091145] flex items-center gap-1.5">
-                  <Heart className="w-4 h-4 text-[#9B6F14]" />
+              <div className="bg-[var(--surface-2)] rounded-xl border border-[var(--hairline)] p-4 space-y-1.5">
+                <p className="font-bold text-[var(--light)] flex items-center gap-1.5">
+                  <Heart className="w-4 h-4 text-[var(--gold-soft)]" />
                   <span>À Distance ou Au Sanctuaire</span>
                 </p>
                 <p>
@@ -138,11 +138,11 @@ export function LoveSanctuarySection({
               <button
                 type="button"
                 onClick={onSelectLoveConsultation}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#D4A843] text-[#091145] text-xs sm:text-sm font-semibold hover:bg-[#C2932B] transition-colors text-center cursor-pointer min-h-[46px]"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs sm:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors text-center cursor-pointer min-h-[46px]"
               >
                 Demander une étude amoureuse
               </button>
-              <span className="text-xs text-slate-500 text-center sm:text-left">
+              <span className="text-xs text-[var(--muted)] text-center sm:text-left">
                 Étude astrale sur prénoms · Séance de 60 min
               </span>
             </div>
@@ -151,13 +151,13 @@ export function LoveSanctuarySection({
       </section>
 
       {/* Les 2 Grands Travaux + Parfum Mariage */}
-      <section className="py-14 lg:py-16 border-b border-slate-200 bg-[#F7F9FB]">
+      <section className="py-14 lg:py-16 border-b border-[var(--hairline)] bg-[var(--surface-2)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
               Protocoles Affectifs Détaillés
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091145]">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--light)]">
               Les Rituels &amp; Préparations d’Amour
             </h2>
           </div>
@@ -168,53 +168,53 @@ export function LoveSanctuarySection({
               return (
                 <article
                   key={item.id}
-                  className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-lg hover:shadow-[#091145]/[0.05] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all"
+                  className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-black/30 p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono font-semibold text-[#9B6F14]">
+                      <span className="font-mono font-semibold text-[var(--gold-soft)]">
                         0{idx + 1}. Travail Sacré
                       </span>
-                      <span className="font-mono text-slate-500">
+                      <span className="font-mono text-[var(--muted)]">
                         {item.format}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-2xl font-bold text-[#091145]">
+                      <h3 className="text-2xl font-bold text-[var(--light)]">
                         {item.name}
                       </h3>
-                      <p className="text-xs font-medium text-slate-500 mt-1">
+                      <p className="text-xs font-medium text-[var(--muted)] mt-1">
                         {item.subtitle}
                       </p>
                     </div>
 
-                    <p className="text-sm text-slate-700 leading-relaxed">
+                    <p className="text-sm text-[var(--light)]/85 leading-relaxed">
                       {item.description}
                     </p>
 
-                    <div className="bg-[#F7F9FB] rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs">
-                      <p className="text-slate-700">
-                        <span className="font-semibold text-[#091145]">
+                    <div className="bg-[var(--surface-2)] rounded-xl border border-[var(--hairline)] p-4 space-y-2.5 text-xs">
+                      <p className="text-[var(--light)]/85">
+                        <span className="font-semibold text-[var(--light)]">
                           Éléments consacrés :
                         </span>{' '}
                         {item.ingredients}
                       </p>
-                      <p className="text-slate-700">
-                        <span className="font-semibold text-[#091145]">
+                      <p className="text-[var(--light)]/85">
+                        <span className="font-semibold text-[var(--light)]">
                           Démarche :
                         </span>{' '}
                         {item.usageRitual}
                       </p>
-                      <p className="text-slate-700 flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#9B6F14] shrink-0" />
+                      <p className="text-[var(--light)]/85 flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[var(--gold-soft)] shrink-0" />
                         <span>
-                          <strong className="text-[#091145]">Durée :</strong>{' '}
+                          <strong className="text-[var(--light)]">Durée :</strong>{' '}
                           {item.durationCure}
                         </span>
                       </p>
-                      <p className="text-slate-600">
-                        <span className="font-semibold text-slate-700">
+                      <p className="text-[var(--muted)]">
+                        <span className="font-semibold text-[var(--light)]/85">
                           Précaution :
                         </span>{' '}
                         {item.precautions}
@@ -222,12 +222,12 @@ export function LoveSanctuarySection({
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                  <div className="pt-4 border-t border-[var(--hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <div>
-                      <p className="text-sm font-bold text-[#091145]">
+                      <p className="text-sm font-bold text-[var(--light)]">
                         Tarif discuté en privé
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--muted)]">
                         Convenu avec Maître FAWABO
                       </p>
                     </div>
@@ -237,8 +237,8 @@ export function LoveSanctuarySection({
                       onClick={() => onAddToCart(item)}
                       className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[44px] ${
                         inCart
-                          ? 'bg-[#FBF5E6] text-[#8C6210] border border-[#D4A843]'
-                          : 'bg-[#D4A843] text-[#091145] hover:bg-[#C2932B]'
+                          ? 'bg-[var(--accent)]/15 text-[var(--gold-soft)] border border-[var(--gold)]'
+                          : 'bg-[var(--accent)] text-[#f6efe4] hover:bg-[var(--accent-hover)]'
                       }`}
                     >
                       {inCart ? (
@@ -260,32 +260,32 @@ export function LoveSanctuarySection({
           </div>
 
           {marriagePerfume && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14] inline-flex items-center gap-1.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)] inline-flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Complément Recommandé</span>
                 </p>
-                <h3 className="text-2xl font-bold text-[#091145]">
+                <h3 className="text-2xl font-bold text-[var(--light)]">
                   {marriagePerfume.name}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
                   {marriagePerfume.description} ({marriagePerfume.durationCure}).
                 </p>
               </div>
-              <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0">
+              <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto pt-4 md:pt-0 border-t md:border-t-0 border-[var(--hairline)] shrink-0">
                 <div className="text-left md:text-right">
-                  <p className="text-sm font-bold text-[#091145]">
+                  <p className="text-sm font-bold text-[var(--light)]">
                     Tarif discuté en privé
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--muted)]">
                     Convenu avec le Maître
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onAddToCart(marriagePerfume)}
-                  className="px-5 py-3 rounded-xl bg-[#091145] text-white text-xs font-semibold hover:bg-[#101D63] transition-colors cursor-pointer min-h-[44px]"
+                  className="px-5 py-3 rounded-xl bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] text-xs font-semibold hover:bg-[var(--surface-3)] transition-colors cursor-pointer min-h-[44px]"
                 >
                   {cartIds.has(marriagePerfume.id)
                     ? 'Ajouté ✓'
@@ -297,15 +297,15 @@ export function LoveSanctuarySection({
         </div>
       </section>
 
-      {/* Déroulement en 4 étapes (cartes #091145 contrastées) + FAQ */}
-      <section className="py-14 lg:py-16 bg-white">
+      {/* Déroulement en 4 étapes (cartes bordeaux/or contrastées) + FAQ */}
+      <section className="py-14 lg:py-16 bg-[var(--surface-1)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="space-y-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
                 Méthode Étape par Étape
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091145]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--light)]">
                 Comment se déroule un accompagnement amoureux
               </h2>
             </div>
@@ -314,16 +314,16 @@ export function LoveSanctuarySection({
               {LOVE_STEPS.map((st) => (
                 <SpotlightCard
                   key={st.step}
-                  className="bg-[#091145] text-white border border-white/10 p-6 flex flex-col justify-between gap-4"
+                  className="bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] border border-[var(--hairline)] p-6 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">
-                    <p className="font-mono text-sm font-semibold text-[#F3D37A]">
+                    <p className="font-mono text-sm font-semibold text-[var(--gold-soft)]">
                       {st.step}
                     </p>
                     <h3 className="text-lg font-bold leading-snug">
                       {st.title}
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[var(--muted)] leading-relaxed">
                       {st.detail}
                     </p>
                   </div>
@@ -332,8 +332,8 @@ export function LoveSanctuarySection({
             </SpotlightGrid>
           </div>
 
-          <div className="pt-10 border-t border-slate-200 space-y-6 max-w-4xl">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#091145]">
+          <div className="pt-10 border-t border-[var(--hairline)] space-y-6 max-w-4xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--light)]">
               Questions Fréquentes — Plan Sentimental
             </h2>
             <AnimatedAccordion

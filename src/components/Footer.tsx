@@ -33,9 +33,9 @@ export function Footer({
   };
 
   return (
-    <footer className="bg-[#091145] text-slate-300 pt-12 pb-24 md:pt-14 md:pb-12 border-t border-[#D4A843]/25">
+    <footer className="bg-[var(--surface-1)] text-[var(--muted)] pt-14 pb-24 md:pt-16 md:pb-12 border-t border-[var(--hairline-strong)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-[var(--hairline)]">
           <div className="md:col-span-5 space-y-4">
             <a
               href="#/accueil"
@@ -45,38 +45,38 @@ export function Footer({
               <img
                 src={IMG_LOGO}
                 alt="Emblème FAWABO Spiritualiste"
-                className="w-16 h-12 rounded-xl object-cover border border-[#D4A843]/45"
+                className="w-12 h-12 rounded-full object-cover border border-[var(--hairline-strong)]"
               />
               <div>
-                <span className="font-display font-extrabold text-2xl tracking-tight text-white block">
+                <span className="font-display font-bold text-3xl tracking-wide text-[var(--light)] block leading-none">
                   FAWABO
                 </span>
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#F3D37A] font-semibold">
+                <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--gold-soft)] font-semibold">
                   Spiritualiste
                 </span>
               </div>
             </a>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-md">
+            <p className="text-sm text-[var(--muted)] leading-relaxed max-w-md">
               Sanctuaire spirituel et phytothérapie traditionnelle. Consultations
               individuelles en ligne ou sur place, savons et parfums rituels,
               remèdes ancestraux et travaux d’harmonie affective.
             </p>
-            <p className="text-xs font-mono text-[#F3D37A]">
+            <p className="text-xs font-mono text-[var(--gold-soft)] tabular-nums">
               Consultations 7j/7 · 07h00 — 19h00 · Tarif convenu en privé
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F3D37A]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
               Pages du Sanctuaire
             </p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {FOOTER_PAGES.map((pageId) => (
                 <li key={pageId}>
                   <a
                     href={`#/${pageId}`}
                     onClick={(e) => handleLink(e, pageId)}
-                    className="text-slate-300 hover:text-[#F3D37A] transition-colors"
+                    className="text-[var(--muted)] hover:text-[var(--gold-soft)] transition-colors"
                   >
                     {PAGE_CONFIG[pageId].navLabel}
                   </a>
@@ -86,16 +86,16 @@ export function Footer({
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F3D37A]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
               Confidentialité &amp; Accompagnement
             </p>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[var(--muted)] leading-relaxed">
               Toutes les consultations sont strictement confidentielles. Les
               préparations traditionnelles sont expédiées sous pli neutre et
               sécurisé.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="font-mono text-xs text-slate-200">
+              <span className="font-mono text-xs text-[var(--light)]">
                 contact@fawabo.com
               </span>
               <CopyButton
@@ -103,40 +103,40 @@ export function Footer({
                 label="Copier"
                 copiedLabel="Copié"
                 showText
-                className="px-2.5 py-1.5 rounded-lg border border-white/15 text-[11px] font-semibold text-[#F3D37A] hover:border-[#F3D37A] hover:bg-white/5"
+                className="px-3 py-1.5 rounded-full border border-[var(--hairline-strong)] text-[11px] font-semibold text-[var(--gold-soft)] hover:border-[var(--gold)] hover:bg-[var(--surface-2)]"
               />
             </div>
             <button
               type="button"
               onClick={() => onNavigatePage('consultation')}
-              className="mt-2 px-5 py-2.5 rounded-xl bg-[#D4A843] text-[#091145] text-xs font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer"
+              className="mt-2 px-6 py-2.5 rounded-full bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
             >
               Prendre rendez-vous en ligne
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]">
           <p>© {new Date().getFullYear()} Sanctuaire FAWABO. Tous droits réservés.</p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <span>
-              Tradition spirituelle &amp; guérison ancestrale · Confidentialité
-              garantie
-            </span>
-            {isAdmin && onAdminLogout ? (
+
+          <div className="flex flex-wrap items-center gap-3">
+            {adminNotice && (
+              <span className="text-[var(--gold-soft)]">{adminNotice}</span>
+            )}
+            {isAdmin ? (
               <button
                 type="button"
                 onClick={onAdminLogout}
-                className="text-[#F3D37A] hover:underline cursor-pointer"
+                className="text-[var(--gold-soft)] hover:text-[var(--light)] underline-offset-4 hover:underline transition-colors cursor-pointer"
               >
-                Déconnexion Maître
+                Déconnexion admin
               </button>
             ) : (
               onAdminLogin && (
                 <button
                   type="button"
                   onClick={onAdminLogin}
-                  className="text-slate-400 hover:text-[#F3D37A] transition-colors cursor-pointer"
+                  className="text-[var(--muted)] hover:text-[var(--gold-soft)] underline-offset-4 hover:underline transition-colors cursor-pointer"
                 >
                   Accès Maître
                 </button>
@@ -144,9 +144,6 @@ export function Footer({
             )}
           </div>
         </div>
-        {adminNotice && (
-          <p className="text-center text-xs text-[#F3D37A]">{adminNotice}</p>
-        )}
       </div>
     </footer>
   );

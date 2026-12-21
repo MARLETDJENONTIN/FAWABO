@@ -9,6 +9,7 @@ import {
 import { useMemo, useState } from 'react';
 import {
   CONSULTATION_OPTIONS,
+  IMG_HERO,
   IMG_LOGO,
 } from '../data/catalog';
 import type { ConsultationMode, ConsultationType, PageId } from '../types';
@@ -38,46 +39,59 @@ export function HomePage({
   );
 
   return (
-    <div className="bg-white text-[#091145]">
-      {/* Hero Split : Proposition à gauche · Module d'orientation interactif à droite */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
+    <div className="bg-[var(--black)] text-[var(--light)]">
+      {/* Hero éditorial sombre bordeaux / or avec image masquée en douceur */}
+      <section className="relative orv-hero-ambient border-b border-[var(--hairline)] overflow-hidden">
+        {/* Image d'ambiance centrée et fondue latéralement dans le fond sombre */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-3xl opacity-[0.22] dark:opacity-[0.24] orv-hero-photo-mask"
+        >
+          <ResilientImage
+            src={IMG_HERO}
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[var(--hero-bg)]/70 via-transparent to-[var(--hero-bg)]" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Colonne gauche */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+            {/* Colonne gauche : Identité monumentale serif */}
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--gold-soft)]">
                 Sanctuaire Spirituel · Maître FAWABO
               </p>
 
-              <h1 className="text-[28px] sm:text-4xl lg:text-5xl font-extrabold text-[#091145] tracking-tight leading-[1.12] text-balance">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-semibold text-[var(--light)] tracking-tight leading-[1.06] text-balance">
                 <TextScramble
                   text="Consultations spirituelles, phytothérapie traditionnelle et rituels d’harmonie"
                   durationMs={1000}
                 />
               </h1>
 
-              <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed max-w-xl">
                 Voyance sacrée, 6 savons médicinaux, 5 parfums rituels, 20
                 remèdes ancestraux et travaux affectifs conduits avec méthode,
                 transparence et discrétion absolue.
               </p>
 
-              <ul className="space-y-2 text-sm text-slate-700 pt-0.5">
+              <ul className="space-y-2.5 text-sm text-[var(--light)]/90 pt-0.5">
                 <li className="flex items-start sm:items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#9B6F14] shrink-0 mt-0.5 sm:mt-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--gold-soft)] shrink-0 mt-0.5 sm:mt-0" />
                   <span>
-                    Séance individuelle en ligne (vidéo/WhatsApp) ou au
+                    Séance individuelle en ligne (vidéo / WhatsApp) ou au
                     sanctuaire
                   </span>
                 </li>
                 <li className="flex items-start sm:items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#9B6F14] shrink-0 mt-0.5 sm:mt-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--gold-soft)] shrink-0 mt-0.5 sm:mt-0" />
                   <span>
                     Tarif et honoraires discutés en privé avec le spiritualiste
                   </span>
                 </li>
                 <li className="flex items-start sm:items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#9B6F14] shrink-0 mt-0.5 sm:mt-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--gold-soft)] shrink-0 mt-0.5 sm:mt-0" />
                   <span>
                     Envoi des préparations sous pli neutre et suivi continu
                   </span>
@@ -88,7 +102,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onStartConsultation(selectedType)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer min-h-[46px]"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#f6efe4] text-sm font-semibold transition-colors cursor-pointer min-h-[48px] shadow-lg shadow-black/30"
                 >
                   <span>Prendre rendez-vous</span>
                   <ArrowRight className="w-4 h-4" />
@@ -97,32 +111,32 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigatePage('pharmacopee')}
-                  className="px-6 py-3.5 rounded-xl border border-slate-200 bg-white text-[#091145] text-sm font-semibold hover:border-[#091145] transition-colors text-center cursor-pointer min-h-[46px]"
+                  className="px-7 py-3.5 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)]/60 text-[var(--light)] text-sm font-medium hover:border-[var(--gold)] hover:bg-[var(--surface-2)] transition-colors text-center cursor-pointer min-h-[48px]"
                 >
                   Voir les 20 remèdes
                 </button>
               </div>
             </div>
 
-            {/* Colonne droite : Carte interactive d'orientation directe */}
+            {/* Colonne droite : Carte d'orientation directe façon pilier bordeaux/or */}
             <div className="lg:col-span-6">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-[#091145]/[0.07] p-4 sm:p-8 space-y-5 sm:space-y-6">
-                <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 sm:pb-5">
+              <div className="orv-pillar-surface rounded-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-2xl shadow-black/30">
+                <div className="flex items-start justify-between gap-4 border-b border-[var(--hairline)] pb-4 sm:pb-5">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-soft)]">
                       Orientation Directe
                     </p>
-                    <h2 className="text-lg sm:text-2xl font-bold text-[#091145] mt-1">
-                      Estimez et préparez votre séance
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--light)] mt-1">
+                      Préparez votre consultation
                     </h2>
                   </div>
-                  <ShieldCheck className="w-6 h-6 text-[#9B6F14] shrink-0" />
+                  <ShieldCheck className="w-6 h-6 text-[var(--gold-soft)] shrink-0" />
                 </div>
 
                 {/* Choix du besoin */}
-                <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-slate-600">
-                    1. Domaine de votre demande
+                <div className="space-y-2.5">
+                  <label className="block text-xs font-medium text-[var(--muted)]">
+                    01. Domaine de votre demande
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {CONSULTATION_OPTIONS.map((opt) => {
@@ -134,12 +148,12 @@ export function HomePage({
                           onClick={() => setSelectedType(opt.id)}
                           className={`text-left px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer min-h-[44px] flex items-center justify-between gap-2 ${
                             active
-                              ? 'bg-[#FBF5E6] border-[#D4A843] text-[#091145]'
-                              : 'bg-[#F7F9FB] border-slate-200 text-slate-700 hover:border-slate-300'
+                              ? 'bg-[var(--accent)]/18 border-[var(--gold)] text-[var(--light)]'
+                              : 'bg-[var(--surface-2)]/70 border-[var(--hairline)] text-[var(--muted)] hover:border-[var(--hairline-strong)] hover:text-[var(--light)]'
                           }`}
                         >
                           <span>{opt.label}</span>
-                          <span className="sm:hidden font-mono text-[11px] text-[#9B6F14] shrink-0 tabular-nums">
+                          <span className="sm:hidden font-mono text-[11px] text-[var(--gold-soft)] shrink-0 tabular-nums">
                             {opt.duration}
                           </span>
                         </button>
@@ -149,18 +163,18 @@ export function HomePage({
                 </div>
 
                 {/* Mode de séance */}
-                <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-slate-600">
-                    2. Format souhaité
+                <div className="space-y-2.5">
+                  <label className="block text-xs font-medium text-[var(--muted)]">
+                    02. Format souhaité
                   </label>
-                  <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F7F9FB] rounded-xl border border-slate-200">
+                  <div className="grid grid-cols-2 gap-1.5 p-1 bg-[var(--surface-1)] rounded-full border border-[var(--hairline)]">
                     <button
                       type="button"
                       onClick={() => setMode('en_ligne')}
-                      className={`py-2.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center text-center min-h-[40px] ${
+                      className={`py-2.5 px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center text-center min-h-[40px] ${
                         mode === 'en_ligne'
-                          ? 'bg-white text-[#091145] shadow-sm'
-                          : 'text-slate-600 hover:text-[#091145]'
+                          ? 'bg-[var(--accent)] text-[#f6efe4]'
+                          : 'text-[var(--muted)] hover:text-[var(--light)]'
                       }`}
                     >
                       <span className="sm:hidden">En ligne (Vidéo)</span>
@@ -171,10 +185,10 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={() => setMode('presentiel')}
-                      className={`py-2.5 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center text-center min-h-[40px] ${
+                      className={`py-2.5 px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center text-center min-h-[40px] ${
                         mode === 'presentiel'
-                          ? 'bg-white text-[#091145] shadow-sm'
-                          : 'text-slate-600 hover:text-[#091145]'
+                          ? 'bg-[var(--accent)] text-[#f6efe4]'
+                          : 'text-[var(--muted)] hover:text-[var(--light)]'
                       }`}
                     >
                       Au Sanctuaire
@@ -183,25 +197,25 @@ export function HomePage({
                 </div>
 
                 {/* Résumé & modalités */}
-                <div className="bg-[#F7F9FB] border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+                <div className="bg-[var(--surface-1)]/80 border border-[var(--hairline)] rounded-xl p-4 sm:p-5 space-y-3">
                   <div className="flex items-baseline justify-between gap-4">
                     <div>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--muted)]">
                         Honoraires &amp; modalités
                       </p>
-                      <p className="text-lg sm:text-xl font-bold text-[#091145] mt-0.5">
+                      <p className="font-display text-xl sm:text-2xl font-semibold text-[var(--light)] mt-0.5">
                         Tarif convenu en privé
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--muted)]">
                         À discuter directement avec Maître FAWABO
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#9B6F14]">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--gold-soft)] tabular-nums">
                         <Clock className="w-3.5 h-3.5" />
                         <span>{activeOption.duration}</span>
                       </p>
-                      <p className="text-[11px] text-slate-500 mt-1">
+                      <p className="text-[11px] text-[var(--muted)] mt-1">
                         {mode === 'en_ligne'
                           ? 'Distance · Mondial'
                           : 'Sur place'}
@@ -209,7 +223,7 @@ export function HomePage({
                     </div>
                   </div>
 
-                  <ul className="space-y-1.5 pt-3 border-t border-slate-200 text-xs text-slate-700">
+                  <ul className="space-y-1.5 pt-3 border-t border-[var(--hairline)] text-xs text-[var(--muted)]">
                     {activeOption.stepsIncluded.map((step) => (
                       <li key={step}>· {step}</li>
                     ))}
@@ -219,15 +233,17 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onStartConsultation(selectedType)}
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#091145] text-white text-sm font-semibold hover:bg-[#101D63] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
+                  className="w-full py-3.5 px-5 rounded-full bg-[var(--gold)] hover:bg-[var(--gold-soft)] text-[#1a1114] text-sm font-bold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
                 >
-                  <Calendar className="w-4 h-4 text-[#D4A843]" />
+                  <Calendar className="w-4 h-4" />
                   <span>Remplir le formulaire de réservation</span>
                 </button>
 
-                <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 text-center">
-                  <Lock className="w-3 h-3 text-[#9B6F14] shrink-0" />
-                  <span>Sans compte ni paiement en ligne · Confirmation par e-mail</span>
+                <p className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--muted)] text-center">
+                  <Lock className="w-3 h-3 text-[var(--gold-soft)] shrink-0" />
+                  <span>
+                    Sans compte ni paiement en ligne · Confirmation par e-mail
+                  </span>
                 </p>
               </div>
             </div>
@@ -235,71 +251,95 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Bandeau indicateurs clés */}
-      <section className="bg-[#F7F9FB] border-b border-slate-200 py-6 sm:py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-          <div className="space-y-1 bg-white sm:bg-transparent p-3.5 sm:p-0 rounded-xl sm:rounded-none border border-slate-200/80 sm:border-0">
-            <p className="font-mono text-xl sm:text-2xl font-bold text-[#091145] tabular-nums">
+      {/* Bandeau indicateurs clés façon frame sombre */}
+      <section className="bg-[var(--surface-1)] border-b border-[var(--hairline)] py-7 sm:py-9">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+          <div className="space-y-1">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--light)] tabular-nums">
               6 &amp; 5
             </p>
-            <p className="text-xs font-medium text-slate-600 leading-snug">
+            <p className="text-xs font-medium text-[var(--muted)] leading-snug">
               Savons sacrés et parfums rituels consacrés
             </p>
           </div>
-          <div className="space-y-1 bg-white sm:bg-transparent p-3.5 sm:p-0 rounded-xl sm:rounded-none border border-slate-200/80 sm:border-0">
-            <p className="font-mono text-xl sm:text-2xl font-bold text-[#091145] tabular-nums">
+          <div className="space-y-1">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--light)] tabular-nums">
               <NumberTicker value={20} />
             </p>
-            <p className="text-xs font-medium text-slate-600 leading-snug">
+            <p className="text-xs font-medium text-[var(--muted)] leading-snug">
               Médicaments traditionnels de la phytothérapie
             </p>
           </div>
-          <div className="space-y-1 bg-white sm:bg-transparent p-3.5 sm:p-0 rounded-xl sm:rounded-none border border-slate-200/80 sm:border-0">
-            <p className="font-mono text-xl sm:text-2xl font-bold text-[#091145] tabular-nums">
+          <div className="space-y-1">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--light)] tabular-nums">
               7j/7
             </p>
-            <p className="text-xs font-medium text-slate-600 leading-snug">
+            <p className="text-xs font-medium text-[var(--muted)] leading-snug">
               Consultations en ligne et au sanctuaire (07h–19h)
             </p>
           </div>
-          <div className="space-y-1 bg-white sm:bg-transparent p-3.5 sm:p-0 rounded-xl sm:rounded-none border border-slate-200/80 sm:border-0">
-            <p className="font-mono text-xl sm:text-2xl font-bold text-[#9B6F14] tabular-nums">
+          <div className="space-y-1">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--gold-soft)] tabular-nums">
               <NumberTicker value={100} suffix=" %" />
             </p>
-            <p className="text-xs font-medium text-slate-600 leading-snug">
+            <p className="text-xs font-medium text-[var(--muted)] leading-snug">
               Confidentialité et expédition sous pli neutre
             </p>
           </div>
         </div>
       </section>
 
+      {/* Manifeste éditorial signature inspiré du statement du site de référence */}
+      <section className="py-16 sm:py-24 bg-[var(--black)] border-b border-[var(--hairline)]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold-soft)]">
+            La Voie FAWABO
+          </p>
+          <p className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.2] text-[var(--grey-stmt)] text-balance">
+            Avant toute préparation,{' '}
+            <span className="text-[var(--light)] italic">
+              comprendre l’origine invisible
+            </span>{' '}
+            de votre blocage, prescrire avec{' '}
+            <span className="text-[var(--gold-soft)]">justesse et mesure</span>,
+            et vous accompagner jusqu’au{' '}
+            <span className="text-[var(--light)]">retour de la paix.</span>
+          </p>
+          <p className="text-sm text-[var(--muted)] max-w-xl mx-auto leading-relaxed">
+            Aucune promesse vague ni paiement automatisé en ligne : chaque
+            demande est examinée personnellement par Maître FAWABO dans le
+            secret absolu.
+          </p>
+        </div>
+      </section>
+
       {/* Répertoire complet des 6 pages dédiées */}
       <HomeSectionsDirectory onNavigatePage={onNavigatePage} />
 
-      {/* Bloc d'autorité bleu nuit (#091145) avec l'emblème officiel FAWABO */}
-      <section className="py-12 sm:py-16 bg-white border-t border-slate-200">
+      {/* Bloc d'autorité sombre avec l'emblème officiel FAWABO & 4 piliers Spotlight */}
+      <section className="py-14 sm:py-20 bg-[var(--black)] border-t border-[var(--hairline)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#091145] text-white rounded-2xl p-5 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center border border-[#D4A843]/25">
-            <div className="lg:col-span-5 aspect-[4/3] rounded-xl overflow-hidden bg-[#080F3E] border border-[#D4A843]/30 flex items-center justify-center">
+          <div className="orv-pillar-surface rounded-3xl p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 aspect-[4/3] rounded-2xl overflow-hidden bg-[#090708] border border-[var(--hairline-strong)] flex items-center justify-center p-2">
               <ResilientImage
                 src={IMG_LOGO}
                 alt="Emblème officiel FAWABO Spiritualiste"
                 title="FAWABO Spiritualiste"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain rounded-xl"
               />
             </div>
 
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#F3D37A]">
+            <div className="lg:col-span-7 space-y-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-soft)]">
                 Méthode &amp; Engagement du Maître
               </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-balance">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[var(--light)] leading-[1.08] text-balance">
                 <TextScramble
                   text="Un accompagnement structuré, du premier diagnostic jusqu’au résultat"
                   durationMs={950}
                 />
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
                 Chaque situation familiale, professionnelle ou de santé fait
                 l’objet d’une lecture claire avant toute prescription. Aucun
                 remède n’est proposé sans posologie, précaution ni suivi.
@@ -308,22 +348,22 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigatePage('consultation')}
-                  className="px-6 py-3.5 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors text-center cursor-pointer min-h-[46px]"
+                  className="px-7 py-3.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#f6efe4] text-sm font-semibold transition-colors text-center cursor-pointer min-h-[46px]"
                 >
                   Réserver une consultation
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigatePage('temoignages')}
-                  className="px-6 py-3.5 rounded-xl border border-slate-600 text-white text-sm font-semibold hover:border-[#F3D37A] hover:text-[#F3D37A] transition-colors text-center cursor-pointer min-h-[46px]"
+                  className="px-7 py-3.5 rounded-full border border-[var(--hairline-strong)] text-[var(--light)] text-sm font-medium hover:border-[var(--gold)] hover:bg-[var(--surface-2)] transition-colors text-center cursor-pointer min-h-[46px]"
                 >
                   Lire les témoignages
                 </button>
               </div>
             </div>
 
-            {/* 4 piliers sur fond sombre avec Spotlight Hover */}
-            <div className="lg:col-span-12 pt-4 border-t border-white/10">
+            {/* 4 piliers sur fond sombre avec Spotlight Hover or vieilli */}
+            <div className="lg:col-span-12 pt-6 border-t border-[var(--hairline)]">
               <SpotlightGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
                   {
@@ -349,15 +389,15 @@ export function HomePage({
                 ].map((pillar) => (
                   <SpotlightCard
                     key={pillar.num}
-                    className="bg-[#0B1659] border border-white/10 p-5"
+                    className="bg-[var(--surface-2)] border border-[var(--hairline)] rounded-2xl p-5"
                   >
-                    <p className="font-mono text-xs font-semibold text-[#F3D37A]">
+                    <p className="font-mono text-xs font-semibold text-[var(--gold-soft)] tabular-nums">
                       {pillar.num}
                     </p>
-                    <h3 className="text-base font-bold text-white mt-2">
+                    <h3 className="text-base font-semibold text-[var(--light)] mt-2">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed mt-1.5">
+                    <p className="text-xs text-[var(--muted)] leading-relaxed mt-1.5">
                       {pillar.text}
                     </p>
                   </SpotlightCard>

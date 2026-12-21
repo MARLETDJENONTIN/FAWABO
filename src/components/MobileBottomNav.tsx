@@ -25,7 +25,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Navigation rapide mobile"
-      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(9,17,69,0.06)]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--nav-bg)] backdrop-blur-md border-t border-[var(--hairline-strong)]"
     >
       <div className="grid grid-cols-5 h-14 max-w-md mx-auto">
         {MOBILE_TABS.map(({ pageId, label, Icon }) => {
@@ -37,18 +37,20 @@ export function MobileBottomNav({
               onClick={() => onNavigatePage(pageId)}
               aria-current={isCurrent ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                isCurrent ? 'text-[#091145]' : 'text-slate-500 active:text-[#091145]'
+                isCurrent
+                  ? 'text-[var(--gold-soft)]'
+                  : 'text-[var(--muted)] active:text-[var(--light)]'
               }`}
             >
               {isCurrent && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-[#D4A843]"
+                  className="absolute top-0 inset-x-3 h-[2px] rounded-b-full bg-[var(--accent)]"
                 />
               )}
               <Icon
                 className={`w-4 h-4 ${
-                  isCurrent ? 'text-[#9B6F14]' : 'text-slate-400'
+                  isCurrent ? 'text-[var(--gold-soft)]' : 'text-[var(--muted)]'
                 }`}
               />
               <span>{label}</span>

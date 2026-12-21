@@ -25,24 +25,24 @@ export class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F7F9FB] text-[#091145] flex items-center justify-center px-6 py-16">
-          <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 shadow-lg shadow-[#091145]/[0.05] p-8 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B6F14]">
+        <div className="min-h-screen bg-[var(--surface-2)] text-[var(--light)] flex items-center justify-center px-6 py-16">
+          <div className="max-w-lg w-full bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-lg shadow-black/30 p-8 space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
               Sanctuaire FAWABO · Interruption
             </p>
-            <h1 className="text-2xl font-bold text-[#091145]">
+            <h1 className="text-2xl font-bold text-[var(--light)]">
               Une erreur technique s’est produite
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[var(--muted)] leading-relaxed">
               L’opération n’a pas pu aboutir. Vous pouvez recharger la page ou vérifier votre connexion.
             </p>
-            <p className="text-xs font-mono text-slate-600 bg-[#F7F9FB] border border-slate-200 rounded-xl p-3 break-words">
+            <p className="text-xs font-mono text-[var(--muted)] bg-[var(--surface-2)] border border-[var(--hairline)] rounded-xl p-3 break-words">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-3 rounded-xl bg-[#D4A843] text-[#091145] text-sm font-semibold hover:bg-[#C2932B] transition-colors cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
             >
               Recharger le site
             </button>
