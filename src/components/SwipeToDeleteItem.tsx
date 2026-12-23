@@ -120,10 +120,10 @@ export function SwipeToDeleteItem({
       ref={containerRef}
       className={`relative overflow-hidden rounded-xl ${className}`}
     >
-      {/* Background rouge révélé lors du glisser vers la gauche */}
+      {/* Background violet profond révélé lors du glisser vers la gauche */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-red-600 text-white flex items-center justify-end pr-5 gap-2 rounded-xl transition-opacity duration-150"
+        className="absolute inset-0 bg-[#3B0764] text-white flex items-center justify-end pr-5 gap-2 rounded-xl transition-opacity duration-150"
         style={{ opacity: offsetX < -4 ? Math.max(0.25, revealProgress) : 0 }}
       >
         <Trash2 className="w-4 h-4 shrink-0" />

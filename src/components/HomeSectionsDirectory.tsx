@@ -71,9 +71,9 @@ const DIRECTORY_CARDS: {
     kicker: 'Séances Privées',
     title: 'Consultation & Prise de Rendez-vous',
     description:
-      'Détail des 5 formules d’entretien, choix du créneau horaire en ligne ou sur place, et demande par formulaire simple avec tarif convenu en privé.',
+      'Détail des 5 formules d’entretien, choix du créneau horaire (07h–19h) en ligne ou sur place, et demande simple avec tarif convenu en privé.',
     highlights: [
-      'Voyance, Amour, Guérison, Désenvoûtement & Ouverture d’affaires',
+      'Lecture du Fa, Amour, Guérison, Désenvoûtement & Ouverture d’affaires',
       'Aucun paiement en ligne · Honoraires discutés en privé avec le Maître',
       'Confirmation immédiate par e-mail avec référence de dossier',
     ],
@@ -112,18 +112,18 @@ export function HomeSectionsDirectory({
   return (
     <section
       id="sections"
-      className="py-14 sm:py-20 lg:py-24 bg-[var(--black)] text-[var(--light)]"
+      className="py-16 sm:py-24 bg-white text-[#3B0764]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--hairline)] pb-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#5B21B6]/15 pb-8">
           <div className="space-y-3 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-soft)]">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#5B21B6]">
               Domaines &amp; Spécialités
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[var(--light)] tracking-tight leading-[1.08]">
+            <h2 className="text-3xl sm:text-5xl font-semibold text-[#3B0764] tracking-tight leading-[1.08]">
               Chaque section dispose d’une page détaillée
             </h2>
-            <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4C1D95]/80 leading-relaxed">
               Consultez les compositions végétales, les protocoles précis et les
               durées de cure, puis échangez sur les honoraires en privé avec le
               Maître.
@@ -133,41 +133,41 @@ export function HomeSectionsDirectory({
           <button
             type="button"
             onClick={() => onNavigatePage('consultation')}
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#f6efe4] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center min-h-[44px]"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#5B21B6] hover:bg-[#4C1D95] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer text-center min-h-[44px]"
           >
-            Accès direct : Prendre Rendez-vous
+            Prendre Rendez-vous
           </button>
         </div>
 
-        {/* Index éditorial rapide façon lignes de services du site de référence */}
-        <div className="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+        {/* Index épuré à filets violets */}
+        <div className="divide-y divide-[#5B21B6]/15 border-y border-[#5B21B6]/15">
           {DIRECTORY_CARDS.map((card) => (
             <button
               key={`row-${card.pageId}`}
               type="button"
               onClick={() => onNavigatePage(card.pageId)}
-              className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group cursor-pointer transition-colors hover:bg-[var(--surface-1)]/70 px-2 sm:px-4"
+              className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group cursor-pointer transition-colors hover:bg-[#5B21B6]/[0.04] px-2 sm:px-4"
             >
               <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
-                <span className="font-mono text-xs font-semibold text-[var(--gold)] tabular-nums shrink-0">
+                <span className="font-mono text-xs font-semibold text-[#5B21B6] tabular-nums shrink-0">
                   {card.num}.
                 </span>
                 <div className="min-w-0">
-                  <span className="font-display text-xl sm:text-2xl font-semibold text-[var(--light)] group-hover:text-[var(--gold-soft)] transition-colors block truncate">
+                  <span className="text-lg sm:text-2xl font-semibold text-[#3B0764] group-hover:text-[#5B21B6] transition-colors block truncate">
                     {card.title}
                   </span>
-                  <span className="text-xs text-[var(--muted)] block truncate mt-0.5">
+                  <span className="text-xs text-[#4C1D95]/70 block truncate mt-0.5">
                     {card.kicker}
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-[var(--grey-stmt)] group-hover:text-[var(--gold-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+              <ArrowUpRight className="w-5 h-5 text-[#5B21B6]/60 group-hover:text-[#5B21B6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
             </button>
           ))}
         </div>
 
-        {/* Grille détaillée avec transition partagée sur les photos */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-2">
+        {/* Grille épurée des 6 sections */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {DIRECTORY_CARDS.map((card, index) => (
             <motion.article
               key={card.pageId}
@@ -179,14 +179,14 @@ export function HomeSectionsDirectory({
                 delay: Math.min(index, 8) * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] overflow-hidden flex flex-col justify-between transition-colors duration-200"
+              className="group bg-white rounded-2xl border border-[#5B21B6]/20 hover:border-[#5B21B6] overflow-hidden flex flex-col justify-between transition-colors duration-200"
             >
               <div>
                 {card.image && (
                   <button
                     type="button"
                     onClick={() => onNavigatePage(card.pageId)}
-                    className="block w-full aspect-[16/9] overflow-hidden bg-[var(--surface-2)] border-b border-[var(--hairline)] cursor-pointer"
+                    className="block w-full aspect-[16/9] overflow-hidden bg-[#5B21B6]/5 border-b border-[#5B21B6]/15 cursor-pointer"
                     aria-label={`Voir la section ${card.title}`}
                   >
                     <div
@@ -207,23 +207,23 @@ export function HomeSectionsDirectory({
 
                 <div className="p-5 sm:p-6 space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[var(--gold-soft)]">
+                    <span className="font-semibold text-[#5B21B6]">
                       {card.kicker}
                     </span>
-                    <span className="font-mono text-[var(--grey-stmt)] tabular-nums">
+                    <span className="font-mono text-[#5B21B6]/60 tabular-nums">
                       {card.num}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-semibold text-[var(--light)] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#3B0764] leading-snug">
                     {card.title}
                   </h3>
 
-                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  <p className="text-sm text-[#4C1D95]/80 leading-relaxed">
                     {card.description}
                   </p>
 
-                  <ul className="space-y-1.5 pt-3 border-t border-[var(--hairline)] text-xs text-[var(--muted)]">
+                  <ul className="space-y-1.5 pt-3 border-t border-[#5B21B6]/15 text-xs text-[#4C1D95]/75">
                     {card.highlights.map((h) => (
                       <li key={h} className="leading-relaxed">
                         · {h}
@@ -237,10 +237,10 @@ export function HomeSectionsDirectory({
                 <button
                   type="button"
                   onClick={() => onNavigatePage(card.pageId)}
-                  className="w-full inline-flex items-center justify-between px-4 py-3 rounded-full bg-[var(--surface-2)] border border-[var(--hairline)] text-xs font-semibold text-[var(--light)] hover:border-[var(--gold)] hover:text-[var(--gold-soft)] transition-colors cursor-pointer min-h-[44px]"
+                  className="w-full inline-flex items-center justify-between px-4 py-3 rounded-full bg-[#5B21B6] text-white text-xs font-semibold hover:bg-[#4C1D95] transition-colors cursor-pointer min-h-[44px]"
                 >
                   <span>Voir plus</span>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--gold-soft)]" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
             </motion.article>

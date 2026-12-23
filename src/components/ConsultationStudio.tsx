@@ -523,7 +523,7 @@ export function ConsultationStudio({
           {activeTab === 'reserver' && (
             <>
               {confirmedReceipt ? (
-                <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--gold)] shadow-xl shadow-black/30 p-5 sm:p-10 space-y-6 max-w-3xl mx-auto">
+                <div className="bg-[var(--surface-1)] rounded-2xl border border-[var(--gold)] shadow-xl shadow-[#5B21B6]/12 p-5 sm:p-10 space-y-6 max-w-3xl mx-auto">
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--hairline)] pb-6">
                     <div className="space-y-2">
                       <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--gold-soft)]">
@@ -651,7 +651,7 @@ export function ConsultationStudio({
                     <button
                       type="button"
                       onClick={() => setConfirmedReceipt(null)}
-                      className="px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto text-center"
+                      className="px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto text-center"
                     >
                       Nouvelle demande
                     </button>
@@ -819,7 +819,7 @@ export function ConsultationStudio({
                               placeholder="Ex. Kouassi Koffi"
                               className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                                 fieldErrors.name
-                                  ? 'border-[#cb4435] focus:border-red-600'
+                                  ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
                                   : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                               }`}
                             />
@@ -828,7 +828,7 @@ export function ConsultationStudio({
                             <p
                               role="alert"
                               aria-live="polite"
-                              className="text-xs text-red-700 dark:text-red-300 font-medium"
+                              className="text-xs text-[#3B0764] font-semibold"
                             >
                               {fieldErrors.name}
                             </p>
@@ -861,7 +861,7 @@ export function ConsultationStudio({
                               placeholder="+229 01 00 00 00 00"
                               className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                                 fieldErrors.phone
-                                  ? 'border-[#cb4435] focus:border-red-600'
+                                  ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
                                   : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                               }`}
                             />
@@ -870,7 +870,7 @@ export function ConsultationStudio({
                             <p
                               role="alert"
                               aria-live="polite"
-                              className="text-xs text-red-700 dark:text-red-300 font-medium"
+                              className="text-xs text-[#3B0764] font-semibold"
                             >
                               {fieldErrors.phone}
                             </p>
@@ -903,7 +903,7 @@ export function ConsultationStudio({
                               placeholder="nom@exemple.com"
                               className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                                 fieldErrors.email
-                                  ? 'border-[#cb4435] focus:border-red-600'
+                                  ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
                                   : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                               }`}
                             />
@@ -912,7 +912,7 @@ export function ConsultationStudio({
                             <p
                               role="alert"
                               aria-live="polite"
-                              className="text-xs text-red-700 dark:text-red-300 font-medium"
+                              className="text-xs text-[#3B0764] font-semibold"
                             >
                               {fieldErrors.email}
                             </p>
@@ -964,7 +964,7 @@ export function ConsultationStudio({
                             placeholder="Décrivez librement ce que vous traversez, vos attentes ou les préparations souhaitées..."
                             className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] placeholder:text-[var(--grey-stmt)] focus:bg-[var(--surface-1)] focus:outline-none ${
                               fieldErrors.notes
-                                ? 'border-[#cb4435] focus:border-red-600'
+                                ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
                                 : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                             }`}
                           />
@@ -973,7 +973,7 @@ export function ConsultationStudio({
                           <p
                             role="alert"
                             aria-live="polite"
-                            className="text-xs text-red-700 dark:text-red-300 font-medium"
+                            className="text-xs text-[#3B0764] font-semibold"
                           >
                             {fieldErrors.notes}
                           </p>
@@ -983,7 +983,7 @@ export function ConsultationStudio({
                   </div>
 
                   {/* Colonne droite : Récapitulatif & Envoi de la demande */}
-                  <div className="lg:col-span-5 bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-xl shadow-black/30 p-4 sm:p-8 space-y-6 lg:sticky lg:top-24">
+                  <div className="lg:col-span-5 bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-xl shadow-[#5B21B6]/12 p-4 sm:p-8 space-y-6 lg:sticky lg:top-24">
                     <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-4">
                       <div>
                         <h3 className="text-lg sm:text-xl font-bold text-[var(--light)]">
@@ -1049,7 +1049,7 @@ export function ConsultationStudio({
                                     <button
                                       type="button"
                                       onClick={() => onRemoveCartItem(item.id)}
-                                      className="text-[var(--muted)] hover:text-red-700 dark:text-red-300 font-semibold cursor-pointer shrink-0"
+                                      className="text-[var(--muted)] hover:text-[#3B0764] font-semibold cursor-pointer shrink-0"
                                     >
                                       Retirer
                                     </button>
@@ -1076,7 +1076,7 @@ export function ConsultationStudio({
                     {formError && (
                       <div
                         role="alert"
-                        className="p-3 rounded-xl bg-red-500/12 border border-[#cb4435]/30 text-xs text-red-700 dark:text-red-300 font-medium"
+                        className="p-3 rounded-xl bg-[#5B21B6]/8 border border-[#3B0764] text-xs text-[#3B0764] font-semibold"
                       >
                         {formError}
                       </div>
@@ -1085,7 +1085,7 @@ export function ConsultationStudio({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full min-h-[50px] py-3.5 px-5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-sm font-bold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer disabled:opacity-60"
+                      className="w-full min-h-[50px] py-3.5 px-5 rounded-xl bg-[var(--accent)] text-white text-sm font-bold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer disabled:opacity-60"
                     >
                       {submitting
                         ? 'Enregistrement et envoi...'

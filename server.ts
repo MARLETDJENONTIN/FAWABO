@@ -354,80 +354,80 @@ async function startServer(): Promise<void> {
 
       const safeRemediesHtml =
         selectedRemedies.length > 0
-          ? `<ul style="margin:8px 0 0;padding-left:18px;color:#091145;">${selectedRemedies
+          ? `<ul style="margin:8px 0 0;padding-left:18px;color:#3B0764;">${selectedRemedies
               .map((r) => `<li style="margin:4px 0;">${escapeHtml(r)}</li>`)
               .join('')}</ul>`
-          : '<p style="margin:6px 0 0;color:#475569;">Aucune préparation ajoutée.</p>';
+          : '<p style="margin:6px 0 0;color:#5B21B6;">Aucune préparation ajoutée.</p>';
 
       const clientHtml = `
-        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#F7F9FB;padding:28px 16px;color:#091145;">
-          <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
-            <div style="background:#091145;padding:24px 28px;border-bottom:3px solid #D4A843;">
-              <p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#F3D37A;font-weight:700;">Sanctuaire Spirituel · Maître FAWABO</p>
+        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#FFFFFF;padding:28px 16px;color:#3B0764;">
+          <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(91,33,182,0.22);border-radius:16px;overflow:hidden;">
+            <div style="background:#5B21B6;padding:24px 28px;border-bottom:2px solid #FFFFFF;">
+              <p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#FFFFFF;font-weight:700;">Sanctuaire Spirituel · Maître FAWABO</p>
               <h1 style="margin:8px 0 0;font-size:22px;color:#FFFFFF;font-weight:800;">Réception de votre demande de rendez-vous</h1>
             </div>
             <div style="padding:28px;">
-              <p style="margin:0 0 16px;font-size:15px;line-height:1.6;">Bonjour <strong>${escapeHtml(clientName)}</strong>,</p>
-              <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#334155;">
+              <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3B0764;">Bonjour <strong>${escapeHtml(clientName)}</strong>,</p>
+              <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#3B0764;">
                 Votre demande de consultation auprès de <strong>Maître FAWABO</strong> a bien été enregistrée et transmise. Voici le récapitulatif officiel de votre dossier :
               </p>
 
-              <div style="background:#F7F9FB;border:1px solid #E2E8F0;border-radius:12px;padding:18px;margin-bottom:18px;">
-                <p style="margin:0 0 8px;font-size:12px;color:#9B6F14;font-weight:700;text-transform:uppercase;">Récapitulatif de la demande</p>
-                <p style="margin:4px 0;font-size:14px;"><strong>Référence :</strong> ${escapeHtml(referenceCode)}</p>
-                <p style="margin:4px 0;font-size:14px;"><strong>Domaine :</strong> ${escapeHtml(consultLabel)}</p>
-                <p style="margin:4px 0;font-size:14px;"><strong>Date &amp; heure souhaitées :</strong> ${escapeHtml(appointmentDate)} à ${escapeHtml(timeSlot)} (GMT / UTC+1)</p>
-                <p style="margin:4px 0;font-size:14px;"><strong>Format :</strong> ${escapeHtml(modeLabel)}</p>
+              <div style="background:rgba(91,33,182,0.05);border:1px solid rgba(91,33,182,0.18);border-radius:12px;padding:18px;margin-bottom:18px;">
+                <p style="margin:0 0 8px;font-size:12px;color:#5B21B6;font-weight:700;text-transform:uppercase;">Récapitulatif de la demande</p>
+                <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Référence :</strong> ${escapeHtml(referenceCode)}</p>
+                <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Domaine :</strong> ${escapeHtml(consultLabel)}</p>
+                <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Date &amp; heure souhaitées :</strong> ${escapeHtml(appointmentDate)} à ${escapeHtml(timeSlot)} (GMT / UTC+1)</p>
+                <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Format :</strong> ${escapeHtml(modeLabel)}</p>
               </div>
 
-              <div style="background:#FBF5E6;border:1px solid #D4A843;border-radius:12px;padding:14px 16px;margin-bottom:18px;">
-                <p style="margin:0;font-size:13px;line-height:1.6;color:#091145;">
+              <div style="background:rgba(91,33,182,0.08);border:1px solid #5B21B6;border-radius:12px;padding:14px 16px;margin-bottom:18px;">
+                <p style="margin:0;font-size:13px;line-height:1.6;color:#3B0764;">
                   <strong>Tarif &amp; honoraires :</strong> Aucun règlement n’est requis à l’avance sur le site. Le tarif de votre accompagnement et des préparations souhaitées sera discuté directement en privé avec Maître FAWABO.
                 </p>
               </div>
 
               <div style="margin-bottom:20px;">
-                <p style="margin:0;font-size:12px;color:#9B6F14;font-weight:700;text-transform:uppercase;">Préparations mentionnées</p>
+                <p style="margin:0;font-size:12px;color:#5B21B6;font-weight:700;text-transform:uppercase;">Préparations mentionnées</p>
                 ${safeRemediesHtml}
               </div>
 
-              <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#475569;">
-                Pour échanger directement avant votre séance, répondez à ce message ou écrivez à <a href="mailto:${escapeHtml(smtp.adminEmail)}" style="color:#9B6F14;font-weight:600;">${escapeHtml(smtp.adminEmail)}</a>.
+              <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#3B0764;">
+                Pour échanger directement avant votre séance, répondez à ce message ou écrivez à <a href="mailto:${escapeHtml(smtp.adminEmail)}" style="color:#5B21B6;font-weight:600;">${escapeHtml(smtp.adminEmail)}</a>.
               </p>
-              <p style="margin:0;font-size:13px;color:#091145;font-weight:700;">Sanctuaire FAWABO — Confidentialité absolue garantie.</p>
+              <p style="margin:0;font-size:13px;color:#3B0764;font-weight:700;">Sanctuaire FAWABO — Confidentialité absolue garantie.</p>
             </div>
           </div>
         </div>
       `;
 
       const adminHtml = `
-        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#F7F9FB;padding:28px 16px;color:#091145;">
-          <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
-            <div style="background:#091145;padding:22px 28px;border-bottom:3px solid #D4A843;">
-              <p style="margin:0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#F3D37A;font-weight:700;">Nouvelle Demande par Formulaire</p>
+        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;background:#FFFFFF;padding:28px 16px;color:#3B0764;">
+          <div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(91,33,182,0.22);border-radius:16px;overflow:hidden;">
+            <div style="background:#5B21B6;padding:22px 28px;border-bottom:2px solid #FFFFFF;">
+              <p style="margin:0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#FFFFFF;font-weight:700;">Nouvelle Demande par Formulaire</p>
               <h1 style="margin:8px 0 0;font-size:20px;color:#FFFFFF;font-weight:800;">Demande de consultation — ${escapeHtml(clientName)}</h1>
             </div>
             <div style="padding:26px 28px;">
-              <div style="background:#FBF5E6;border:1px solid #D4A843;border-radius:12px;padding:16px;margin-bottom:18px;">
-                <p style="margin:0;font-size:14px;"><strong>Référence :</strong> ${escapeHtml(referenceCode)}</p>
-                <p style="margin:6px 0 0;font-size:13px;color:#8C6210;">Tarif à convenir directement en privé avec le client.</p>
+              <div style="background:rgba(91,33,182,0.08);border:1px solid #5B21B6;border-radius:12px;padding:16px;margin-bottom:18px;">
+                <p style="margin:0;font-size:14px;color:#3B0764;"><strong>Référence :</strong> ${escapeHtml(referenceCode)}</p>
+                <p style="margin:6px 0 0;font-size:13px;color:#5B21B6;">Tarif à convenir directement en privé avec le client.</p>
               </div>
 
-              <h2 style="margin:0 0 10px;font-size:14px;color:#9B6F14;text-transform:uppercase;">Coordonnées du client</h2>
-              <p style="margin:4px 0;font-size:14px;"><strong>Nom :</strong> ${escapeHtml(clientName)}</p>
-              <p style="margin:4px 0;font-size:14px;"><strong>Email :</strong> <a href="mailto:${escapeHtml(clientEmail)}" style="color:#091145;">${escapeHtml(clientEmail)}</a></p>
-              <p style="margin:4px 0;font-size:14px;"><strong>Téléphone / WhatsApp :</strong> ${escapeHtml(clientPhone)}</p>
-              ${birthDate ? `<p style="margin:4px 0;font-size:14px;"><strong>Date de naissance :</strong> ${escapeHtml(birthDate)}</p>` : ''}
+              <h2 style="margin:0 0 10px;font-size:14px;color:#5B21B6;text-transform:uppercase;">Coordonnées du client</h2>
+              <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Nom :</strong> ${escapeHtml(clientName)}</p>
+              <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Email :</strong> <a href="mailto:${escapeHtml(clientEmail)}" style="color:#5B21B6;">${escapeHtml(clientEmail)}</a></p>
+              <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Téléphone / WhatsApp :</strong> ${escapeHtml(clientPhone)}</p>
+              ${birthDate ? `<p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Date de naissance :</strong> ${escapeHtml(birthDate)}</p>` : ''}
 
-              <h2 style="margin:20px 0 10px;font-size:14px;color:#9B6F14;text-transform:uppercase;">Détails de la séance souhaitée</h2>
-              <p style="margin:4px 0;font-size:14px;"><strong>Domaine :</strong> ${escapeHtml(consultLabel)}</p>
-              <p style="margin:4px 0;font-size:14px;"><strong>Format :</strong> ${escapeHtml(modeLabel)}</p>
-              <p style="margin:4px 0;font-size:14px;"><strong>Créneau :</strong> ${escapeHtml(appointmentDate)} à ${escapeHtml(timeSlot)}</p>
+              <h2 style="margin:20px 0 10px;font-size:14px;color:#5B21B6;text-transform:uppercase;">Détails de la séance souhaitée</h2>
+              <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Domaine :</strong> ${escapeHtml(consultLabel)}</p>
+              <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Format :</strong> ${escapeHtml(modeLabel)}</p>
+              <p style="margin:4px 0;font-size:14px;color:#3B0764;"><strong>Créneau :</strong> ${escapeHtml(appointmentDate)} à ${escapeHtml(timeSlot)}</p>
 
-              <h2 style="margin:20px 0 8px;font-size:14px;color:#9B6F14;text-transform:uppercase;">Exposé de la situation</h2>
-              <div style="background:#F7F9FB;border:1px solid #E2E8F0;border-radius:10px;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(situationNotes)}</div>
+              <h2 style="margin:20px 0 8px;font-size:14px;color:#5B21B6;text-transform:uppercase;">Exposé de la situation</h2>
+              <div style="background:rgba(91,33,182,0.05);border:1px solid rgba(91,33,182,0.18);border-radius:10px;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#3B0764;">${escapeHtml(situationNotes)}</div>
 
-              <h2 style="margin:20px 0 8px;font-size:14px;color:#9B6F14;text-transform:uppercase;">Préparations &amp; Remèdes demandés</h2>
+              <h2 style="margin:20px 0 8px;font-size:14px;color:#5B21B6;text-transform:uppercase;">Préparations &amp; Remèdes demandés</h2>
               ${safeRemediesHtml}
             </div>
           </div>
@@ -802,19 +802,19 @@ ${SSR_PAGES.map(
     const listItems = page.highlights
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join('');
-    return `<div data-ssr-fallback="true" style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;color:#f6efe4;background:#090708;">
-  <header style="margin-bottom:32px;border-bottom:1px solid rgba(200,154,77,0.35);padding-bottom:16px;">
-    <strong>FAWABO Spiritualiste</strong>
+    return `<div data-ssr-fallback="true" style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#FFFFFF;background:#5B21B6;">
+  <header style="margin-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:16px;">
+    <strong>FAWABO® Spiritualiste</strong>
     <nav aria-label="Navigation principale" style="margin-top:8px;">${navLinks}</nav>
   </header>
   <main>
     <h1 style="font-size:32px;margin:0 0 16px;">${escapeHtml(page.h1)}</h1>
     <p style="font-size:16px;line-height:1.6;margin:0 0 20px;">${escapeHtml(page.intro)}</p>
     <ul style="line-height:1.8;padding-left:20px;margin:0 0 24px;">${listItems}</ul>
-    <p><a href="/consultation" style="color:#e2bd78;">Prendre rendez-vous en ligne (7j/7 · 07h00 — 19h00)</a></p>
+    <p><a href="/consultation" style="color:#FFFFFF;text-decoration:underline;">Prendre rendez-vous en ligne (7j/7 · 07h00 — 19h00)</a></p>
   </main>
-  <footer style="margin-top:40px;font-size:13px;color:#b8a59c;">
-    Contact : <a href="mailto:contact@fawabo.com" style="color:#e2bd78;">contact@fawabo.com</a> · Consultations 7j/7 de 07h00 à 19h00
+  <footer style="margin-top:40px;font-size:13px;color:rgba(255,255,255,0.85);">
+    Contact : <a href="mailto:contact@fawabo.com" style="color:#FFFFFF;text-decoration:underline;">contact@fawabo.com</a> · Consultations 7j/7 de 07h00 à 19h00
   </footer>
 </div>`;
   };

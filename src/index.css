@@ -1,51 +1,36 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Design System inspiré de la direction éditoriale sombre/ivoire, bordeaux & or vieilli */
-:root,
-html[data-theme="dark"] {
-  --black: #090708;
-  --hero-bg: #0b080a;
-  --surface-1: #140f12;
-  --surface-2: #1d1418;
-  --surface-3: #271a20;
-  --light: #f6efe4;
-  --grey-stmt: #8e7c76;
-  --muted: #b8a59c;
-  --accent: #b3382b;
-  --accent-hover: #cb4435;
-  --gold: #c89a4d;
-  --gold-soft: #e2bd78;
-  --hairline: rgba(246, 239, 228, 0.14);
-  --hairline-strong: rgba(200, 154, 77, 0.36);
-  --nav-bg: rgba(26, 18, 22, 0.88);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  color-scheme: dark;
-}
+/* Système strictement bicolore : Blanc (#FFFFFF) & Violet (#5B21B6 / #4C1D95 / #3B0764) */
+:root {
+  --white: #ffffff;
+  --violet: #5b21b6;
+  --violet-deep: #4c1d95;
+  --violet-ink: #3b0764;
 
-html[data-theme="light"] {
-  --black: #fbf9f6;
-  --hero-bg: #fbf9f6;
+  /* Mapping sémantique sur l'ensemble des composants */
+  --black: #ffffff;
+  --hero-bg: #5b21b6;
   --surface-1: #ffffff;
-  --surface-2: #f4eee6;
-  --surface-3: #efe5d8;
-  --light: #1a1215;
-  --grey-stmt: #8c7b74;
-  --muted: #5a494d;
-  --accent: #a63429;
-  --accent-hover: #be3f32;
-  --gold: #a8792c;
-  --gold-soft: #8f631f;
-  --hairline: rgba(26, 18, 21, 0.12);
-  --hairline-strong: rgba(168, 121, 44, 0.36);
-  --nav-bg: rgba(255, 255, 255, 0.9);
+  --surface-2: rgba(91, 33, 182, 0.05);
+  --surface-3: rgba(91, 33, 182, 0.11);
+  --light: #3b0764;
+  --grey-stmt: rgba(76, 29, 149, 0.48);
+  --muted: rgba(76, 29, 149, 0.74);
+  --accent: #5b21b6;
+  --accent-hover: #4c1d95;
+  --gold: #5b21b6;
+  --gold-soft: #5b21b6;
+  --hairline: rgba(91, 33, 182, 0.14);
+  --hairline-strong: rgba(91, 33, 182, 0.34);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
@@ -58,102 +43,84 @@ html[data-theme="light"] {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: var(--light);
-    background-color: var(--black);
+    color: var(--violet-ink);
+    background-color: var(--white);
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    color: var(--light);
-    background-color: var(--black);
+    color: var(--violet-ink);
+    background-color: var(--white);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body ::selection {
-    background-color: rgba(200, 154, 77, 0.28);
-    color: var(--light);
+    background-color: var(--violet);
+    color: var(--white);
   }
 
   h1,
-  h2 {
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
   }
 
-  h3,
-  h4 {
-    font-family: var(--font-sans);
-  }
-
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--violet);
     outline-offset: 2px;
   }
 }
 
-/* Surfaces et ambiances signature */
+/* Surfaces inspirées du minimalisme suisse de marlet-two.vercel.app en blanc & violet */
 .orv-hero-ambient {
-  background:
-    radial-gradient(70% 80% at 50% 42%, rgba(166, 52, 41, 0.18) 0%, rgba(9, 7, 8, 0) 70%),
-    var(--hero-bg);
+  background-color: var(--violet);
+  color: var(--white);
 }
 
-html[data-theme="light"] .orv-hero-ambient {
-  background:
-    radial-gradient(72% 82% at 50% 40%, rgba(166, 52, 41, 0.09) 0%, rgba(255, 255, 255, 0) 70%),
-    var(--hero-bg);
+.marlet-surface-violet {
+  background-color: var(--violet);
+  color: var(--white);
 }
 
-.orv-hero-photo-mask {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12% 88%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12% 88%, transparent 100%);
+.marlet-surface-white {
+  background-color: var(--white);
+  color: var(--violet-ink);
+}
+
+.orv-pillar-surface {
+  background-color: var(--violet);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.orv-pillar-surface-warm {
+  background-color: var(--white);
+  color: var(--violet-ink);
+  border: 1px solid var(--hairline-strong);
 }
 
 .orv-nav-shell {
   background: var(--nav-bg);
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
-html[data-theme="light"] .orv-nav-shell {
-  box-shadow: 0 6px 22px rgba(26, 18, 21, 0.08);
+/* Curseur clignotant signature du hero minimaliste */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
-.orv-pillar-surface {
-  background: linear-gradient(155deg, rgba(43, 24, 29, 0.92) 0%, rgba(20, 13, 16, 0.98) 100%);
-  border: 1px solid var(--hairline-strong);
-}
-
-html[data-theme="light"] .orv-pillar-surface {
-  background: linear-gradient(155deg, #ffffff 0%, #f7ede2 100%);
-  border-color: rgba(168, 121, 44, 0.3);
-}
-
-.orv-pillar-surface-warm {
-  background: linear-gradient(155deg, rgba(28, 22, 20, 0.94) 0%, rgba(16, 13, 14, 0.98) 100%);
-  border: 1px solid var(--hairline-strong);
-}
-
-html[data-theme="light"] .orv-pillar-surface-warm {
-  background: linear-gradient(155deg, #ffffff 0%, #f2ece4 100%);
-  border-color: rgba(168, 121, 44, 0.3);
-}
-
-/* Transition douce lors du changement de thème */
-html.is-theme-switching,
-html.is-theme-switching body,
-html.is-theme-switching header,
-html.is-theme-switching section,
-html.is-theme-switching footer,
-html.is-theme-switching article,
-html.is-theme-switching nav {
-  transition:
-    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+.animate-blink {
+  animation: 1s step-end infinite blink;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -163,6 +130,24 @@ html.is-theme-switching nav {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Barre de défilement minimaliste blanc & violet */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(91, 33, 182, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 33, 182, 0.65);
 }
 
 /* 1. Shared element transition (View Transitions API, ~0.45s) */
@@ -245,7 +230,7 @@ html.is-theme-switching nav {
   min-height: 0;
 }
 
-/* 9. Spotlight hover (desktop souris uniquement, or vieilli et reflets chauds) */
+/* 9. Spotlight hover (desktop souris uniquement, strictement blanc & violet) */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -265,24 +250,22 @@ html.is-theme-switching nav {
     transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Lumière douce interne */
   .spotlight-card::before {
     z-index: 0;
     background: radial-gradient(
       340px circle at var(--x) var(--y),
-      rgba(200, 154, 77, 0.16),
+      rgba(255, 255, 255, 0.16),
       transparent 65%
     );
   }
 
-  /* Lumière sur la bordure (même pour les cartes voisines) */
   .spotlight-card::after {
     z-index: 2;
     padding: 1.5px;
     background: radial-gradient(
       260px circle at var(--x) var(--y),
-      rgba(226, 189, 120, 0.9),
-      rgba(200, 154, 77, 0.25) 45%,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0.28) 45%,
       transparent 72%
     );
     -webkit-mask:
@@ -308,7 +291,8 @@ html.is-theme-switching nav {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-shake-error,
-  .copy-check-path {
+  .copy-check-path,
+  .animate-blink {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }

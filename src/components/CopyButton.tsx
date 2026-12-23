@@ -98,7 +98,7 @@ export function CopyButton({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="w-4 h-4 absolute inset-0 text-emerald-600"
+            className="w-4 h-4 absolute inset-0 text-current"
           >
             <path className="copy-check-path" d="M5 13l4 4L19 7" />
           </svg>

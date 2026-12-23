@@ -34,45 +34,40 @@ export function Footer({
   };
 
   return (
-    <footer className="bg-[var(--surface-1)] text-[var(--muted)] pt-14 pb-24 md:pt-16 md:pb-12 border-t border-[var(--hairline-strong)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-[var(--hairline)]">
+    <footer className="bg-[#5B21B6] text-white pt-16 pb-24 md:pt-20 md:pb-12 border-t border-white/15">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+        <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/20">
           <div className="md:col-span-5 space-y-4">
             <a
               href={getPagePath('accueil')}
               onClick={(e) => handleLink(e, 'accueil')}
-              className="inline-flex items-center gap-3.5 group"
+              className="inline-flex items-center gap-3.5"
             >
               <img
                 src={IMG_LOGO}
                 alt="Emblème FAWABO Spiritualiste"
-                className="w-12 h-12 rounded-full object-cover border border-[var(--hairline-strong)]"
+                className="w-11 h-11 rounded-full object-cover border border-white/30"
               />
-              <div>
-                <span className="font-display font-bold text-3xl tracking-wide text-[var(--light)] block leading-none">
-                  FAWABO
-                </span>
-                <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--gold-soft)] font-semibold">
-                  Spiritualiste
-                </span>
-              </div>
+              <span className="font-display font-bold text-3xl tracking-tight text-white">
+                FAWABO<sup className="text-xs font-medium ml-0.5">®</sup>
+              </span>
             </a>
-            <p className="text-sm text-[var(--muted)] leading-relaxed max-w-md">
-              FAWABO unit le <strong className="text-[var(--light)] font-medium">Fa</strong>{' '}
+            <p className="text-sm text-white/85 leading-relaxed max-w-md">
+              FAWABO unit le <strong className="font-semibold text-white">Fa</strong>{' '}
               (16 signes majeurs répartis sur 256 signes associés pour lire le
               passé, le présent et le futur) et le{' '}
-              <strong className="text-[var(--light)] font-medium">BO</strong>{' '}
+              <strong className="font-semibold text-white">BO</strong>{' '}
               (piment de Guinée, plantes et signes de Fa) pour renforcer
               l’efficacité des médicaments traditionnels.
             </p>
-            <p className="text-xs font-mono text-[var(--gold-soft)] tabular-nums">
+            <p className="text-xs font-mono text-white/90 tabular-nums">
               Consultations 7j/7 · 07h00 — 19h00 · Tarif convenu en privé
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
-              Pages du Sanctuaire
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/75">
+              Pages
             </p>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_PAGES.map((pageId) => (
@@ -80,7 +75,7 @@ export function Footer({
                   <a
                     href={getPagePath(pageId)}
                     onClick={(e) => handleLink(e, pageId)}
-                    className="text-[var(--muted)] hover:text-[var(--gold-soft)] transition-colors"
+                    className="text-white/90 hover:underline underline-offset-4 transition-opacity"
                   >
                     {PAGE_CONFIG[pageId].navLabel}
                   </a>
@@ -89,17 +84,17 @@ export function Footer({
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
-              Confidentialité &amp; Accompagnement
+          <div className="md:col-span-4 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/75">
+              Contact &amp; Rendez-vous
             </p>
-            <p className="text-sm text-[var(--muted)] leading-relaxed">
+            <p className="text-sm text-white/85 leading-relaxed">
               Toutes les consultations sont strictement confidentielles. Les
               préparations traditionnelles sont expédiées sous pli neutre et
               sécurisé.
             </p>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="font-mono text-xs text-[var(--light)]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-xs text-white">
                 contact@fawabo.com
               </span>
               <CopyButton
@@ -107,31 +102,29 @@ export function Footer({
                 label="Copier"
                 copiedLabel="Copié"
                 showText
-                className="px-3 py-1.5 rounded-full border border-[var(--hairline-strong)] text-[11px] font-semibold text-[var(--gold-soft)] hover:border-[var(--gold)] hover:bg-[var(--surface-2)]"
+                className="px-3 py-1.5 rounded-full border border-white/35 text-[11px] font-semibold text-white hover:bg-white/15"
               />
             </div>
             <button
               type="button"
               onClick={() => onNavigatePage('consultation')}
-              className="mt-2 px-6 py-2.5 rounded-full bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+              className="mt-1 px-6 py-3 rounded-full bg-white text-[#5B21B6] text-xs font-semibold hover:bg-white/90 transition-colors cursor-pointer"
             >
               Prendre rendez-vous en ligne
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted)]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
           <p>© {new Date().getFullYear()} Sanctuaire FAWABO. Tous droits réservés.</p>
 
           <div className="flex flex-wrap items-center gap-3">
-            {adminNotice && (
-              <span className="text-[var(--gold-soft)]">{adminNotice}</span>
-            )}
+            {adminNotice && <span className="text-white font-medium">{adminNotice}</span>}
             {isAdmin ? (
               <button
                 type="button"
                 onClick={onAdminLogout}
-                className="text-[var(--gold-soft)] hover:text-[var(--light)] underline-offset-4 hover:underline transition-colors cursor-pointer"
+                className="text-white hover:underline underline-offset-4 cursor-pointer"
               >
                 Déconnexion admin
               </button>
@@ -140,7 +133,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={onAdminLogin}
-                  className="text-[var(--muted)] hover:text-[var(--gold-soft)] underline-offset-4 hover:underline transition-colors cursor-pointer"
+                  className="text-white/85 hover:text-white underline-offset-4 hover:underline cursor-pointer"
                 >
                   Accès Maître
                 </button>

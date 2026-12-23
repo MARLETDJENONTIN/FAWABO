@@ -26,7 +26,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[var(--surface-2)] text-[var(--light)] flex items-center justify-center px-6 py-16">
-          <div className="max-w-lg w-full bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-lg shadow-black/30 p-8 space-y-5">
+          <div className="max-w-lg w-full bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-lg shadow-[#5B21B6]/10 p-8 space-y-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
               Sanctuaire FAWABO · Interruption
             </p>
@@ -42,7 +42,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-3 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
             >
               Recharger le site
             </button>

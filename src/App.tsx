@@ -19,7 +19,6 @@ import { PharmacopeePage } from './components/PharmacopeePage';
 import { SavonsParfumsPage } from './components/SavonsParfumsPage';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { ThemeToggle } from './components/ThemeToggle';
 import {
   auth,
   isAdminUser,
@@ -282,8 +281,6 @@ export default function App() {
             onNavigatePage={handleNavigatePage}
           />
 
-          <ThemeToggle />
-
           <Toaster
             position="bottom-right"
             expand={false}
@@ -292,11 +289,11 @@ export default function App() {
             toastOptions={{
               classNames: {
                 toast:
-                  'bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] shadow-2xl rounded-2xl font-sans',
-                title: 'text-sm font-bold text-[var(--light)]',
-                description: 'text-xs text-[var(--muted)]',
-                success: 'border-[var(--gold)]',
-                error: 'border-[#cb4435]',
+                  'bg-white text-[#3B0764] border border-[#5B21B6]/30 shadow-xl shadow-[#5B21B6]/15 rounded-2xl font-sans',
+                title: 'text-sm font-bold text-[#3B0764]',
+                description: 'text-xs text-[#5B21B6]',
+                success: 'border-[#5B21B6]',
+                error: 'border-[#3B0764]',
               },
             }}
           />

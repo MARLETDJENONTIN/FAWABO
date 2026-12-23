@@ -138,7 +138,7 @@ export function LoveSanctuarySection({
               <button
                 type="button"
                 onClick={onSelectLoveConsultation}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs sm:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors text-center cursor-pointer min-h-[46px]"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors text-center cursor-pointer min-h-[46px]"
               >
                 Demander une étude amoureuse
               </button>
@@ -168,7 +168,7 @@ export function LoveSanctuarySection({
               return (
                 <article
                   key={item.id}
-                  className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-black/30 p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all"
+                  className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-[#5B21B6]/10 p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs">
@@ -238,7 +238,7 @@ export function LoveSanctuarySection({
                       className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[44px] ${
                         inCart
                           ? 'bg-[var(--accent)]/15 text-[var(--gold-soft)] border border-[var(--gold)]'
-                          : 'bg-[var(--accent)] text-[#f6efe4] hover:bg-[var(--accent-hover)]'
+                          : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
                       }`}
                     >
                       {inCart ? (
@@ -297,7 +297,7 @@ export function LoveSanctuarySection({
         </div>
       </section>
 
-      {/* Déroulement en 4 étapes (cartes bordeaux/or contrastées) + FAQ */}
+      {/* Déroulement en 4 étapes (cartes violettes à reflet blanc) + FAQ */}
       <section className="py-14 lg:py-16 bg-[var(--surface-1)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="space-y-6">
@@ -314,16 +314,16 @@ export function LoveSanctuarySection({
               {LOVE_STEPS.map((st) => (
                 <SpotlightCard
                   key={st.step}
-                  className="bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] border border-[var(--hairline)] p-6 flex flex-col justify-between gap-4"
+                  className="bg-[#5B21B6] text-white border border-[#5B21B6] p-6 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">
-                    <p className="font-mono text-sm font-semibold text-[var(--gold-soft)]">
+                    <p className="font-mono text-sm font-semibold text-white/80">
                       {st.step}
                     </p>
-                    <h3 className="text-lg font-bold leading-snug">
+                    <h3 className="text-lg font-bold leading-snug text-white">
                       {st.title}
                     </h3>
-                    <p className="text-xs text-[var(--muted)] leading-relaxed">
+                    <p className="text-xs text-white/85 leading-relaxed">
                       {st.detail}
                     </p>
                   </div>

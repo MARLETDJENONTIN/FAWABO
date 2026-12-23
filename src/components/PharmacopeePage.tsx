@@ -190,7 +190,7 @@ export function PharmacopeePage({
                   setSearch('');
                   setGroupFilter('all');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer"
               >
                 Afficher les 20 remèdes
               </button>
@@ -221,7 +221,7 @@ export function PharmacopeePage({
                       delay: Math.min(idx, 8) * 0.06,
                       ease: EASE_OUT,
                     }}
-                    className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-black/30 p-5 sm:p-7 flex flex-col justify-between gap-5 transition-all duration-200"
+                    className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-[#5B21B6]/10 p-5 sm:p-7 flex flex-col justify-between gap-5 transition-all duration-200"
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
@@ -311,7 +311,7 @@ export function PharmacopeePage({
                           className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${
                             inCart
                               ? 'bg-[var(--accent)]/15 text-[var(--gold-soft)] border border-[var(--gold)]'
-                              : 'bg-[var(--accent)] text-[#f6efe4] hover:bg-[var(--accent-hover)]'
+                              : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
                           }`}
                         >
                           {inCart ? (
@@ -351,7 +351,7 @@ export function PharmacopeePage({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDetailItem(null)}
-            className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-50 bg-[#3B0764]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="pharma-modal-title"
@@ -446,7 +446,7 @@ export function PharmacopeePage({
                     onAddToCart(detailItem);
                     setDetailItem(null);
                   }}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] text-center cursor-pointer min-h-[44px]"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] text-center cursor-pointer min-h-[44px]"
                 >
                   Ajouter à ma sélection
                 </button>

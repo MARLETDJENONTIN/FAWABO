@@ -229,7 +229,7 @@ export function BlogSection({
               <button
                 type="button"
                 onClick={() => setShowComposer((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto"
               >
                 <PenLine className="w-4 h-4" />
                 <span>
@@ -348,7 +348,7 @@ export function BlogSection({
               </div>
 
               {publishError && (
-                <p className="text-xs text-red-700 dark:text-red-300">{publishError}</p>
+                <p className="text-xs text-[#3B0764] font-semibold">{publishError}</p>
               )}
 
               <button
@@ -424,7 +424,7 @@ export function BlogSection({
                 <button
                   type="button"
                   onClick={() => openPostWithTransition(featuredPost)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors w-full sm:w-fit cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors w-full sm:w-fit cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Lire l’article complet</span>
@@ -448,7 +448,7 @@ export function BlogSection({
                     ease: EASE_OUT,
                   }}
                 >
-                  <article className="group bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-black/30 overflow-hidden h-full flex flex-col transition-all duration-200">
+                  <article className="group bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-[#5B21B6]/10 overflow-hidden h-full flex flex-col transition-all duration-200">
                     {post.imageUrl && (
                       <button
                         type="button"
@@ -526,7 +526,7 @@ export function BlogSection({
         {readingPost && (
           <div
             onClick={closePostWithTransition}
-            className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-50 bg-[#3B0764]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="blog-modal-title"
@@ -619,7 +619,7 @@ export function BlogSection({
                       closePostWithTransition();
                       onBookClick();
                     }}
-                    className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-[#f6efe4] text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer text-center"
+                    className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer text-center"
                   >
                     Consulter Maître FAWABO
                   </button>
