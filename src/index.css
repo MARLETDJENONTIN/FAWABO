@@ -7,29 +7,30 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Système strictement bicolore : Blanc (#FFFFFF) & Violet (#5B21B6 / #4C1D95 / #3B0764) */
+/* Système strictement bicolore style Hostinger : Blanc (#FFFFFF) & Violet (#673DE6 / #5025D1 / #2F1C6A) */
 :root {
   --white: #ffffff;
-  --violet: #5b21b6;
-  --violet-deep: #4c1d95;
-  --violet-ink: #3b0764;
+  --violet: #673de6;
+  --violet-deep: #5025d1;
+  --violet-ink: #2f1c6a;
+  --violet-midnight: #1f1346;
 
-  /* Mapping sémantique sur l'ensemble des composants */
+  /* Mapping sémantique unifié sur l'ensemble des composants */
   --black: #ffffff;
-  --hero-bg: #5b21b6;
+  --hero-bg: #ffffff;
   --surface-1: #ffffff;
-  --surface-2: rgba(91, 33, 182, 0.05);
-  --surface-3: rgba(91, 33, 182, 0.11);
-  --light: #3b0764;
-  --grey-stmt: rgba(76, 29, 149, 0.48);
-  --muted: rgba(76, 29, 149, 0.74);
-  --accent: #5b21b6;
-  --accent-hover: #4c1d95;
-  --gold: #5b21b6;
-  --gold-soft: #5b21b6;
-  --hairline: rgba(91, 33, 182, 0.14);
-  --hairline-strong: rgba(91, 33, 182, 0.34);
-  --nav-bg: rgba(255, 255, 255, 0.94);
+  --surface-2: rgba(103, 61, 230, 0.04);
+  --surface-3: rgba(103, 61, 230, 0.1);
+  --light: #2f1c6a;
+  --grey-stmt: rgba(47, 28, 106, 0.5);
+  --muted: rgba(47, 28, 106, 0.76);
+  --accent: #673de6;
+  --accent-hover: #5025d1;
+  --gold: #673de6;
+  --gold-soft: #673de6;
+  --hairline: rgba(103, 61, 230, 0.15);
+  --hairline-strong: rgba(103, 61, 230, 0.36);
+  --nav-bg: rgba(255, 255, 255, 0.96);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
@@ -73,26 +74,15 @@
   }
 }
 
-/* Surfaces inspirées du minimalisme suisse de marlet-two.vercel.app en blanc & violet */
 .orv-hero-ambient {
-  background-color: var(--violet);
-  color: var(--white);
-}
-
-.marlet-surface-violet {
-  background-color: var(--violet);
-  color: var(--white);
-}
-
-.marlet-surface-white {
   background-color: var(--white);
   color: var(--violet-ink);
 }
 
 .orv-pillar-surface {
-  background-color: var(--violet);
+  background-color: var(--violet-ink);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .orv-pillar-surface-warm {
@@ -108,7 +98,6 @@
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Curseur clignotant signature du hero minimaliste */
 @keyframes blink {
   0%,
   100% {
@@ -132,7 +121,7 @@
   scrollbar-width: none;
 }
 
-/* Barre de défilement minimaliste blanc & violet */
+/* Barre de défilement blanc & violet Hostinger */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -142,12 +131,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(91, 33, 182, 0.35);
+  background: rgba(103, 61, 230, 0.35);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(91, 33, 182, 0.65);
+  background: rgba(103, 61, 230, 0.65);
 }
 
 /* 1. Shared element transition (View Transitions API, ~0.45s) */
@@ -162,7 +151,7 @@
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 2. Shake on error (3 allers-retours décroissants : 8, 6, 4, 2 px en 0.42s) */
+/* 2. Shake on error */
 @keyframes shake-error {
   0%,
   100% {
@@ -198,7 +187,7 @@
   animation: shake-error 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-/* 3. Icon morph checkmark draw (stroke-dasharray / stroke-dashoffset) */
+/* 3. Icon morph checkmark draw */
 @keyframes draw-check {
   from {
     stroke-dashoffset: 24;
@@ -214,7 +203,7 @@
   animation: draw-check 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* 6. Animated accordion (grid-template-rows 0fr -> 1fr, ~0.3s) */
+/* 6. Animated accordion */
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -264,8 +253,8 @@
     padding: 1.5px;
     background: radial-gradient(
       260px circle at var(--x) var(--y),
-      rgba(255, 255, 255, 0.92),
-      rgba(255, 255, 255, 0.28) 45%,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.25) 45%,
       transparent 72%
     );
     -webkit-mask:

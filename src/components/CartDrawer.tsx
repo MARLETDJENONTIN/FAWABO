@@ -34,7 +34,7 @@ export function CartDrawer({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#3B0764]/50 backdrop-blur-sm flex justify-end"
+          className="fixed inset-0 z-50 bg-[#2F1C6A]/50 backdrop-blur-sm flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-labelledby="cart-drawer-title"
@@ -63,7 +63,7 @@ export function CartDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer la sélection"
-                className="w-10 h-10 rounded-xl border border-[var(--hairline)] text-[var(--light)] flex items-center justify-center hover:border-[var(--gold)] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-lg border border-[#673DE6]/20 text-[#2F1C6A] flex items-center justify-center hover:border-[#673DE6] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -109,7 +109,7 @@ export function CartDrawer({
                               type="button"
                               onClick={() => onRemoveItem(item.id)}
                               aria-label={`Supprimer ${item.name}`}
-                              className="text-[var(--grey-stmt)] hover:text-[#3B0764] p-1 cursor-pointer"
+                              className="text-[var(--grey-stmt)] hover:text-[#2F1C6A] p-1 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -178,7 +178,7 @@ export function CartDrawer({
                   onClose();
                   onProceedToBooking();
                 }}
-                className="w-full py-3.5 px-5 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer min-h-[48px]"
+                className="w-full py-3.5 px-6 rounded-lg bg-[#673DE6] text-white text-sm font-medium hover:bg-[#2F1C6A] transition-colors cursor-pointer min-h-[48px]"
               >
                 {items.length > 0
                   ? 'Joindre à ma demande de rendez-vous'

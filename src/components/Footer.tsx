@@ -11,15 +11,14 @@ interface FooterProps {
   adminNotice?: string | null;
 }
 
-const FOOTER_PAGES: PageId[] = [
-  'accueil',
+const DOMAIN_LINKS: PageId[] = [
   'savons-parfums',
   'pharmacopee',
   'amour',
   'consultation',
-  'temoignages',
-  'blog',
 ];
+
+const INFO_LINKS: PageId[] = ['accueil', 'temoignages', 'blog'];
 
 export function Footer({
   onNavigatePage,
@@ -34,48 +33,49 @@ export function Footer({
   };
 
   return (
-    <footer className="bg-[#5B21B6] text-white pt-16 pb-24 md:pt-20 md:pb-12 border-t border-white/15">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-        <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/20">
-          <div className="md:col-span-5 space-y-4">
+    <footer className="bg-[#2F1C6A] text-white pt-16 pb-24 md:pt-16 md:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          {/* Colonne marque */}
+          <div className="lg:col-span-4 space-y-4">
             <a
               href={getPagePath('accueil')}
               onClick={(e) => handleLink(e, 'accueil')}
-              className="inline-flex items-center gap-3.5"
+              className="inline-flex items-center gap-3"
             >
               <img
                 src={IMG_LOGO}
                 alt="Emblème FAWABO Spiritualiste"
-                className="w-11 h-11 rounded-full object-cover border border-white/30"
+                className="w-10 h-10 rounded-lg bg-white p-0.5 object-contain"
               />
-              <span className="font-display font-bold text-3xl tracking-tight text-white">
-                FAWABO<sup className="text-xs font-medium ml-0.5">®</sup>
+              <span className="font-display font-extrabold text-2xl tracking-tight text-white">
+                FAWABO
               </span>
             </a>
-            <p className="text-sm text-white/85 leading-relaxed max-w-md">
-              FAWABO unit le <strong className="font-semibold text-white">Fa</strong>{' '}
-              (16 signes majeurs répartis sur 256 signes associés pour lire le
-              passé, le présent et le futur) et le{' '}
-              <strong className="font-semibold text-white">BO</strong>{' '}
-              (piment de Guinée, plantes et signes de Fa) pour renforcer
-              l’efficacité des médicaments traditionnels.
+            <p className="text-sm text-white/75 leading-relaxed">
+              FAWABO unit le <strong className="text-white">Fa</strong> (16
+              signes majeurs, 256 signes associés) et le{' '}
+              <strong className="text-white">BO</strong> (piment de Guinée,
+              plantes et signes de Fa) pour renforcer les médicaments
+              traditionnels.
             </p>
-            <p className="text-xs font-mono text-white/90 tabular-nums">
-              Consultations 7j/7 · 07h00 — 19h00 · Tarif convenu en privé
+            <p className="text-xs font-mono text-white/80 tabular-nums">
+              Consultations 7j/7 · 07h00 — 19h00
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/75">
-              Pages
+          {/* Colonne Services */}
+          <div className="lg:col-span-3 space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-white">
+              Spécialités
             </p>
-            <ul className="space-y-2.5 text-sm">
-              {FOOTER_PAGES.map((pageId) => (
+            <ul className="space-y-2.5 text-sm text-white/75">
+              {DOMAIN_LINKS.map((pageId) => (
                 <li key={pageId}>
                   <a
                     href={getPagePath(pageId)}
                     onClick={(e) => handleLink(e, pageId)}
-                    className="text-white/90 hover:underline underline-offset-4 transition-opacity"
+                    className="hover:text-white transition-colors"
                   >
                     {PAGE_CONFIG[pageId].navLabel}
                   </a>
@@ -84,42 +84,61 @@ export function Footer({
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/75">
+          {/* Colonne Sanctuaire */}
+          <div className="lg:col-span-2 space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-white">
+              Sanctuaire
+            </p>
+            <ul className="space-y-2.5 text-sm text-white/75">
+              {INFO_LINKS.map((pageId) => (
+                <li key={pageId}>
+                  <a
+                    href={getPagePath(pageId)}
+                    onClick={(e) => handleLink(e, pageId)}
+                    className="hover:text-white transition-colors"
+                  >
+                    {PAGE_CONFIG[pageId].navLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Colonne Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-white">
               Contact &amp; Rendez-vous
             </p>
-            <p className="text-sm text-white/85 leading-relaxed">
-              Toutes les consultations sont strictement confidentielles. Les
-              préparations traditionnelles sont expédiées sous pli neutre et
-              sécurisé.
-            </p>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs text-white">
+            <div className="space-y-2">
+              <p className="font-mono text-xs text-white/90">
                 contact@fawabo.com
-              </span>
+              </p>
               <CopyButton
                 text="contact@fawabo.com"
-                label="Copier"
+                label="Copier l’e-mail"
                 copiedLabel="Copié"
                 showText
-                className="px-3 py-1.5 rounded-full border border-white/35 text-[11px] font-semibold text-white hover:bg-white/15"
+                className="px-3.5 py-2 rounded-lg border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
               />
             </div>
             <button
               type="button"
               onClick={() => onNavigatePage('consultation')}
-              className="mt-1 px-6 py-3 rounded-full bg-white text-[#5B21B6] text-xs font-semibold hover:bg-white/90 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 rounded-lg bg-[#673DE6] hover:bg-[#5025D1] text-white text-xs font-bold transition-colors cursor-pointer"
             >
-              Prendre rendez-vous en ligne
+              Prendre rendez-vous
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <p>© {new Date().getFullYear()} Sanctuaire FAWABO. Tous droits réservés.</p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {adminNotice && <span className="text-white font-medium">{adminNotice}</span>}
+          <div className="flex flex-wrap items-center gap-4">
+            <span>Tarif discuté en privé · Confidentialité absolue</span>
+            {adminNotice && (
+              <span className="text-white font-semibold">{adminNotice}</span>
+            )}
             {isAdmin ? (
               <button
                 type="button"
@@ -133,7 +152,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={onAdminLogin}
-                  className="text-white/85 hover:text-white underline-offset-4 hover:underline cursor-pointer"
+                  className="text-white/80 hover:text-white hover:underline underline-offset-4 cursor-pointer"
                 >
                   Accès Maître
                 </button>

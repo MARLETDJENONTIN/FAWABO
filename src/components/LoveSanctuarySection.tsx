@@ -138,7 +138,7 @@ export function LoveSanctuarySection({
               <button
                 type="button"
                 onClick={onSelectLoveConsultation}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors text-center cursor-pointer min-h-[46px]"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#673DE6] text-white text-xs sm:text-sm font-medium hover:bg-[#2F1C6A] transition-colors text-center cursor-pointer min-h-[44px]"
               >
                 Demander une étude amoureuse
               </button>
@@ -168,7 +168,7 @@ export function LoveSanctuarySection({
               return (
                 <article
                   key={item.id}
-                  className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-[#5B21B6]/10 p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all"
+                  className="bg-[#673DE6]/[0.02] rounded-xl border border-[#673DE6]/15 hover:border-[#673DE6] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs">
@@ -235,10 +235,10 @@ export function LoveSanctuarySection({
                     <button
                       type="button"
                       onClick={() => onAddToCart(item)}
-                      className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[44px] ${
+                      className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${
                         inCart
-                          ? 'bg-[var(--accent)]/15 text-[var(--gold-soft)] border border-[var(--gold)]'
-                          : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
+                          ? 'bg-[#673DE6]/10 text-[#673DE6] border border-[#673DE6]'
+                          : 'bg-[#673DE6] text-white hover:bg-[#2F1C6A]'
                       }`}
                     >
                       {inCart ? (
@@ -285,7 +285,7 @@ export function LoveSanctuarySection({
                 <button
                   type="button"
                   onClick={() => onAddToCart(marriagePerfume)}
-                  className="px-5 py-3 rounded-xl bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] text-xs font-semibold hover:bg-[var(--surface-3)] transition-colors cursor-pointer min-h-[44px]"
+                  className="px-5 py-2.5 rounded-lg bg-white text-[#673DE6] border border-[#673DE6]/25 text-xs font-medium hover:bg-[#673DE6] hover:text-white transition-colors cursor-pointer min-h-[42px]"
                 >
                   {cartIds.has(marriagePerfume.id)
                     ? 'Ajouté ✓'
@@ -310,17 +310,17 @@ export function LoveSanctuarySection({
               </h2>
             </div>
 
-            <SpotlightGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <SpotlightGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {LOVE_STEPS.map((st) => (
                 <SpotlightCard
                   key={st.step}
-                  className="bg-[#5B21B6] text-white border border-[#5B21B6] p-6 flex flex-col justify-between gap-4"
+                  className="bg-[#673DE6] text-white border border-[#673DE6] rounded-xl p-5 flex flex-col justify-between gap-3"
                 >
-                  <div className="space-y-2.5">
-                    <p className="font-mono text-sm font-semibold text-white/80">
-                      {st.step}
+                  <div className="space-y-2">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-white/75">
+                      Étape {st.step}
                     </p>
-                    <h3 className="text-lg font-bold leading-snug text-white">
+                    <h3 className="text-base font-medium leading-snug text-white">
                       {st.title}
                     </h3>
                     <p className="text-xs text-white/85 leading-relaxed">

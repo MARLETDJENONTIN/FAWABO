@@ -289,11 +289,11 @@ export default function App() {
             toastOptions={{
               classNames: {
                 toast:
-                  'bg-white text-[#3B0764] border border-[#5B21B6]/30 shadow-xl shadow-[#5B21B6]/15 rounded-2xl font-sans',
-                title: 'text-sm font-bold text-[#3B0764]',
-                description: 'text-xs text-[#5B21B6]',
-                success: 'border-[#5B21B6]',
-                error: 'border-[#3B0764]',
+                  'bg-white text-[#2F1C6A] border border-[#673DE6]/30 shadow-xl shadow-[#673DE6]/15 rounded-2xl font-sans',
+                title: 'text-sm font-bold text-[#2F1C6A]',
+                description: 'text-xs text-[#673DE6]',
+                success: 'border-[#673DE6]',
+                error: 'border-[#2F1C6A]',
               },
             }}
           />

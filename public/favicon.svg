@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FAWABO">
-  <rect width="64" height="64" rx="16" fill="#5B21B6" />
+  <rect width="64" height="64" rx="16" fill="#673DE6" />
   <circle cx="32" cy="32" r="23" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
   <circle cx="32" cy="32" r="19.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="1.5 2.5" />
   <path d="M32 42 L32 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />

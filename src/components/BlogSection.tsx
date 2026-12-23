@@ -229,7 +229,7 @@ export function BlogSection({
               <button
                 type="button"
                 onClick={() => setShowComposer((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#673DE6] text-white text-xs font-medium hover:bg-[#2F1C6A] cursor-pointer w-full sm:w-auto"
               >
                 <PenLine className="w-4 h-4" />
                 <span>
@@ -348,13 +348,13 @@ export function BlogSection({
               </div>
 
               {publishError && (
-                <p className="text-xs text-[#3B0764] font-semibold">{publishError}</p>
+                <p className="text-xs text-[#2F1C6A] font-semibold">{publishError}</p>
               )}
 
               <button
                 type="submit"
                 disabled={publishing}
-                className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] text-xs font-semibold hover:bg-[var(--surface-3)] cursor-pointer disabled:opacity-50"
+                className="w-full sm:w-auto px-6 py-2.5 min-h-[42px] rounded-lg bg-white text-[#673DE6] border border-[#673DE6]/25 text-xs font-medium hover:bg-[#673DE6] hover:text-white cursor-pointer disabled:opacity-50"
               >
                 {publishing ? 'Publication...' : 'Publier dans le blog'}
               </button>
@@ -424,7 +424,7 @@ export function BlogSection({
                 <button
                   type="button"
                   onClick={() => openPostWithTransition(featuredPost)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors w-full sm:w-fit cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-lg bg-[#673DE6] text-white text-xs font-medium hover:bg-[#2F1C6A] transition-colors w-full sm:w-fit cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Lire l’article complet</span>
@@ -448,7 +448,7 @@ export function BlogSection({
                     ease: EASE_OUT,
                   }}
                 >
-                  <article className="group bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-[#5B21B6]/10 overflow-hidden h-full flex flex-col transition-all duration-200">
+                  <article className="group bg-[#673DE6]/[0.02] rounded-xl border border-[#673DE6]/15 hover:border-[#673DE6] overflow-hidden h-full flex flex-col transition-colors duration-200">
                     {post.imageUrl && (
                       <button
                         type="button"
@@ -526,7 +526,7 @@ export function BlogSection({
         {readingPost && (
           <div
             onClick={closePostWithTransition}
-            className="fixed inset-0 z-50 bg-[#3B0764]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-50 bg-[#2F1C6A]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="blog-modal-title"
@@ -611,7 +611,7 @@ export function BlogSection({
                     label="Copier le lien"
                     copiedLabel="Copié"
                     showText
-                    className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[var(--surface-1)] border border-[var(--hairline)] text-xs font-semibold text-[var(--light)] hover:border-[var(--gold)]"
+                    className="px-4 py-2 min-h-[40px] rounded-lg bg-white border border-[#673DE6]/25 text-xs font-medium text-[#673DE6] hover:border-[#673DE6]"
                   />
                   <button
                     type="button"
@@ -619,7 +619,7 @@ export function BlogSection({
                       closePostWithTransition();
                       onBookClick();
                     }}
-                    className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] cursor-pointer text-center"
+                    className="w-full sm:w-auto px-6 py-2.5 min-h-[42px] rounded-lg bg-[#673DE6] text-white text-xs font-medium hover:bg-[#2F1C6A] cursor-pointer text-center"
                   >
                     Consulter Maître FAWABO
                   </button>

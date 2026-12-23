@@ -223,7 +223,7 @@ export function TestimonialsSection({
             <button
               type="button"
               onClick={() => setShowForm((prev) => !prev)}
-              className="px-5 py-3 min-h-[44px] rounded-xl bg-[var(--accent)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer w-full sm:w-auto text-center"
+              className="px-6 py-2.5 min-h-[42px] rounded-lg bg-[#673DE6] text-white text-xs font-medium hover:bg-[#2F1C6A] transition-colors whitespace-nowrap shrink-0 cursor-pointer w-full sm:w-auto text-center"
             >
               {showForm ? 'Fermer le formulaire' : 'Partager votre témoignage'}
             </button>
@@ -266,13 +266,13 @@ export function TestimonialsSection({
                       placeholder="Ex. Aminata B."
                       className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                         fieldErrors.authorName
-                          ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
+                          ? 'border-[#2F1C6A] ring-1 ring-[#2F1C6A]'
                           : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                       }`}
                     />
                   </div>
                   {fieldErrors.authorName && (
-                    <p role="alert" aria-live="polite" className="text-xs text-[#3B0764] font-semibold">
+                    <p role="alert" aria-live="polite" className="text-xs text-[#2F1C6A] font-semibold">
                       {fieldErrors.authorName}
                     </p>
                   )}
@@ -304,13 +304,13 @@ export function TestimonialsSection({
                       placeholder="Ex. Lomé, Togo"
                       className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                         fieldErrors.city
-                          ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
+                          ? 'border-[#2F1C6A] ring-1 ring-[#2F1C6A]'
                           : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                       }`}
                     />
                   </div>
                   {fieldErrors.city && (
-                    <p role="alert" aria-live="polite" className="text-xs text-[#3B0764] font-semibold">
+                    <p role="alert" aria-live="polite" className="text-xs text-[#2F1C6A] font-semibold">
                       {fieldErrors.city}
                     </p>
                   )}
@@ -371,13 +371,13 @@ export function TestimonialsSection({
                     placeholder="Expliquez brièvement la difficulté que vous rencontriez..."
                     className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                       fieldErrors.beforeSituation
-                        ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
+                        ? 'border-[#2F1C6A] ring-1 ring-[#2F1C6A]'
                         : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                     }`}
                   />
                 </div>
                 {fieldErrors.beforeSituation && (
-                  <p role="alert" aria-live="polite" className="text-xs text-[#3B0764] font-semibold">
+                  <p role="alert" aria-live="polite" className="text-xs text-[#2F1C6A] font-semibold">
                     {fieldErrors.beforeSituation}
                   </p>
                 )}
@@ -409,13 +409,13 @@ export function TestimonialsSection({
                     placeholder="Décrivez les améliorations obtenues..."
                     className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border text-base sm:text-sm text-[var(--light)] focus:bg-[var(--surface-1)] focus:outline-none ${
                       fieldErrors.outcome
-                        ? 'border-[#3B0764] ring-1 ring-[#3B0764]'
+                        ? 'border-[#2F1C6A] ring-1 ring-[#2F1C6A]'
                         : 'border-[var(--hairline)] focus:border-[var(--gold)]'
                     }`}
                   />
                 </div>
                 {fieldErrors.outcome && (
-                  <p role="alert" aria-live="polite" className="text-xs text-[#3B0764] font-semibold">
+                  <p role="alert" aria-live="polite" className="text-xs text-[#2F1C6A] font-semibold">
                     {fieldErrors.outcome}
                   </p>
                 )}
@@ -448,7 +448,7 @@ export function TestimonialsSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-[var(--surface-2)] text-[var(--light)] border border-[var(--hairline-strong)] text-xs font-semibold hover:bg-[var(--surface-3)] cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-6 py-2.5 min-h-[42px] rounded-lg bg-white text-[#673DE6] border border-[#673DE6]/25 text-xs font-medium hover:bg-[#673DE6] hover:text-white cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? 'Publication...' : 'Publier le témoignage'}
                 </button>
@@ -487,7 +487,7 @@ export function TestimonialsSection({
                   ease: EASE_OUT,
                 }}
               >
-                <article className="bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:shadow-lg hover:shadow-[#5B21B6]/10 p-5 sm:p-7 h-full flex flex-col justify-between gap-5 sm:gap-6 transition-all">
+                <article className="bg-[#673DE6]/[0.02] rounded-xl border border-[#673DE6]/15 hover:border-[#673DE6] p-5 sm:p-7 h-full flex flex-col justify-between gap-5 sm:gap-6 transition-colors">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
