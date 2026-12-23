@@ -521,6 +521,161 @@ async function startServer(): Promise<void> {
     },
   );
 
+  const OG_ASSET_PATH = '/assets/aistudio/fawabo-logo-v2-fond-bleu_34011339.png';
+
+  interface SsrPageMeta {
+    path: string;
+    label: string;
+    title: string;
+    description: string;
+    h1: string;
+    intro: string;
+    highlights: string[];
+    priority: string;
+    changefreq: string;
+  }
+
+  const SSR_PAGES: SsrPageMeta[] = [
+    {
+      path: '/',
+      label: 'Accueil',
+      title: 'FAWABO — Fa, BO, Sanctuaire Spirituel & Phytothérapie',
+      description:
+        'FAWABO unit le Fa (16 signes majeurs, 256 signes associés) et le BO (piment de Guinée, plantes) pour vos consultations privées et remèdes traditionnels.',
+      h1: 'Consultations spirituelles, phytothérapie traditionnelle et rituels d’harmonie',
+      intro:
+        'FAWABO est la composition de deux mots : « Fa », système divinatoire de 16 signes majeurs répartis sur 256 signes associés lisant le passé, le présent et le futur, et « BO », association du piment de Guinée, des plantes et de signes de Fa appelant les esprits pour renforcer les médicaments traditionnels.',
+      highlights: [
+        '6 savons sacrés et 5 parfums rituels consacrés',
+        '20 médicaments traditionnels de la phytothérapie',
+        'Consultations privées 7j/7 de 07h00 à 19h00',
+        'Plan sentimental : Retour d’affection & Unions éternelles',
+      ],
+      priority: '1.0',
+      changefreq: 'weekly',
+    },
+    {
+      path: '/savons-parfums',
+      label: 'Savons & Parfums',
+      title: 'Savons Sacrés & Parfums Rituels — FAWABO',
+      description:
+        'Découvrez 6 savons sacrés et 5 parfums rituels consacrés par Maître FAWABO pour la chance, l’ouverture d’affaires, le mariage et la protection nocturne.',
+      h1: 'Savons Sacrés & Parfums Rituels',
+      intro:
+        'Six savons médicinaux et cinq élixirs parfumés préparés sous prières et macérations végétales pour l’ouverture, la chance, le mariage, la dominance et la protection nocturne.',
+      highlights: [
+        'Savon d’attirance de bien, chance, mauvais rêve et fausses promesses',
+        'Savon contre hommes et femmes de nuit (esprits mauvais)',
+        'Parfums ouverture d’affaires, vente, mariage facile, défense et dominance',
+      ],
+      priority: '0.9',
+      changefreq: 'weekly',
+    },
+    {
+      path: '/phytotherapie',
+      label: 'Phytothérapie',
+      title: 'Phytothérapie & 20 Remèdes Traditionnels — FAWABO',
+      description:
+        'Explorez les 20 médicaments traditionnels FAWABO renforcés par le BO : fertilité, vitalité, protection des lieux, désenvoûtement et équilibre naturel.',
+      h1: 'Les 20 Médicaments Traditionnels',
+      intro:
+        'Racines, écorces, baumes et décoctions de la lignée FAWABO renforcés par le BO (piment de Guinée, plantes et signes de Fa) pour un accompagnement complet.',
+      highlights: [
+        'Fertilité, fibrome et kyste, règles douloureuses, perte blanche, azoospermies',
+        'Diabète, prostate, hémorroïdes, maux de ventre et de tête, abcès, plaie',
+        'Protection des lieux, désenvoûtement, sorcellerie, épilepsie et paralysie',
+      ],
+      priority: '0.9',
+      changefreq: 'weekly',
+    },
+    {
+      path: '/plan-sentimental',
+      label: 'Plan Sentimental',
+      title: 'Plan Sentimental & Retour d’Affection — FAWABO',
+      description:
+        'Accompagnement sentimental confidentiel avec Maître FAWABO : retour d’affection, réconciliation du couple et unions éternelles durables.',
+      h1: 'Retour d’Affection & Unions Éternelles',
+      intro:
+        'Travaux affectifs conduits avec discrétion absolue : pacification des cœurs, levée des interférences extérieures, retour de l’être aimé et scellement durable du foyer.',
+      highlights: [
+        'Retour d’affection et réconciliation sincère',
+        'Unions éternelles et scellement protecteur du foyer',
+        'Confidentialité absolue et suivi discret sur 7 à 14 jours',
+      ],
+      priority: '0.9',
+      changefreq: 'weekly',
+    },
+    {
+      path: '/consultation',
+      label: 'Consultation',
+      title: 'Prendre Rendez-vous Privé (07h–19h) — FAWABO',
+      description:
+        'Réservez votre consultation du Fa et bilan spirituel privé avec Maître FAWABO (7j/7 de 07h à 19h). Sans compte ni paiement en ligne.',
+      h1: 'Prendre Rendez-vous avec Maître FAWABO',
+      intro:
+        'Consultations 7j/7 de 07h00 à 19h00 (en ligne ou au sanctuaire) via notre formulaire confidentiel. Sans inscription ni paiement en ligne : les modalités et le tarif sont convenus en privé.',
+      highlights: [
+        'Consultation par le Fa (16 signes majeurs / 256 signes associés)',
+        'Créneaux disponibles : 07:00, 09:00, 11:00, 14:00, 16:00, 18:00',
+        'Confirmation immédiate par e-mail via contact@fawabo.com',
+      ],
+      priority: '0.8',
+      changefreq: 'monthly',
+    },
+    {
+      path: '/temoignages',
+      label: 'Témoignages',
+      title: 'Témoignages & Retours Vérifiés — FAWABO',
+      description:
+        'Lisez les témoignages vérifiés de consultants accompagnés par Maître FAWABO en plan sentimental, protection, chance et phytothérapie traditionnelle.',
+      h1: 'Témoignages & Parcours Transformés',
+      intro:
+        'Situations initiales, accompagnement spirituel ou cures traditionnelles suivies, et résultats concrets constatés par les consultants.',
+      highlights: [
+        'Retours vérifiés en plan sentimental, chance, protection et phytothérapie',
+        'Partage direct de témoignages après accompagnement',
+      ],
+      priority: '0.7',
+      changefreq: 'weekly',
+    },
+    {
+      path: '/blog',
+      label: 'Blog & Rituels',
+      title: 'Blog Spirituel & Guides de Rituels — FAWABO',
+      description:
+        'Consultez les enseignements de Maître FAWABO : lecture du Fa, rituels de purification, usage des savons sacrés, protection nocturne et phytothérapie.',
+      h1: 'Le Journal Spirituel de Maître FAWABO',
+      intro:
+        'Protocoles de bains rituels, interprétation des attaques nocturnes, secrets des plantes médicinales et guides pratiques de purification.',
+      highlights: [
+        'Rituel de purification lunaire et usage des savons sacrés',
+        'Reconnaître les attaques nocturnes et protéger le foyer',
+        'Retour d’affection et harmonie durable du couple',
+      ],
+      priority: '0.8',
+      changefreq: 'weekly',
+    },
+  ];
+
+  const SSR_PAGE_BY_PATH = new Map<string, SsrPageMeta>(
+    SSR_PAGES.map((p) => [p.path, p]),
+  );
+
+  // Redirections HTTP 301 permanentes pour URLs historiques ou variantes
+  const REDIRECT_301_MAP = new Map<string, string>([
+    ['/index.html', '/'],
+    ['/accueil', '/'],
+    ['/home', '/'],
+    ['/pharmacopee', '/phytotherapie'],
+    ['/remedes', '/phytotherapie'],
+    ['/amour', '/plan-sentimental'],
+    ['/cote-amour', '/plan-sentimental'],
+    ['/rendez-vous', '/consultation'],
+    ['/rdv', '/consultation'],
+    ['/savons', '/savons-parfums'],
+    ['/parfums', '/savons-parfums'],
+  ]);
+
   const resolveBaseUrl = (req: Request): string => {
     const envUrl = process.env.APP_URL?.trim();
     if (envUrl && /^https?:\/\//i.test(envUrl)) {
@@ -537,6 +692,78 @@ async function startServer(): Promise<void> {
     if (!rawHost || !/^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost)) return '';
     return `${proto}://${rawHost}`.replace(/\/+$/, '');
   };
+
+  // Middleware de redirection 301 (domaine canonique www -> non-www si APP_URL défini, alias, slash final)
+  app.use((req: Request, res: Response, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+
+    const reqPath = req.path || '/';
+    if (
+      reqPath.startsWith('/api/') ||
+      reqPath.startsWith('/assets/') ||
+      reqPath.startsWith('/@') ||
+      reqPath.startsWith('/src/') ||
+      reqPath.startsWith('/node_modules/') ||
+      reqPath === '/robots.txt' ||
+      reqPath === '/sitemap.xml' ||
+      reqPath === '/favicon.svg' ||
+      reqPath === '/site.webmanifest'
+    ) {
+      next();
+      return;
+    }
+
+    // 1. Canonicalisation d'hôte (www. <-> non-www.) si APP_URL est défini
+    const envUrl = process.env.APP_URL?.trim();
+    if (envUrl && /^https?:\/\//i.test(envUrl)) {
+      try {
+        const canonicalHost = new URL(envUrl).host.toLowerCase();
+        const incomingHost = String(req.headers['x-forwarded-host'] || req.get('host') || '')
+          .split(',')[0]
+          .trim()
+          .toLowerCase();
+        if (
+          incomingHost &&
+          incomingHost !== canonicalHost &&
+          (incomingHost === `www.${canonicalHost}` ||
+            `www.${incomingHost}` === canonicalHost)
+        ) {
+          res.redirect(301, `${envUrl.replace(/\/+$/, '')}${req.originalUrl}`);
+          return;
+        }
+      } catch {
+        // Ignorer une APP_URL invalide
+      }
+    }
+
+    // 2. Suppression du slash final (/phytotherapie/ -> /phytotherapie)
+    const lowerPath = reqPath.toLowerCase();
+    const querySuffix = req.originalUrl.includes('?')
+      ? req.originalUrl.slice(req.originalUrl.indexOf('?'))
+      : '';
+    if (reqPath.length > 1 && reqPath.endsWith('/')) {
+      const trimmed = lowerPath.replace(/\/+$/, '') || '/';
+      const mapped = REDIRECT_301_MAP.get(trimmed) ?? trimmed;
+      res.redirect(301, `${mapped}${querySuffix}`);
+      return;
+    }
+
+    // 3. Alias historiques -> URL canonique 301
+    const aliasTarget = REDIRECT_301_MAP.get(lowerPath);
+    if (aliasTarget) {
+      res.redirect(301, `${aliasTarget}${querySuffix}`);
+      return;
+    }
+
+    next();
+  });
+
+  app.get('/favicon.ico', (_req: Request, res: Response) => {
+    res.redirect(301, '/favicon.svg');
+  });
 
   app.get('/robots.txt', (req: Request, res: Response) => {
     const baseUrl = resolveBaseUrl(req);
@@ -556,23 +783,136 @@ async function startServer(): Promise<void> {
     const lastmod = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${baseUrl}/</loc>
+${SSR_PAGES.map(
+  (page) => `  <url>
+    <loc>${escapeHtml(`${baseUrl}${page.path}`)}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`,
+).join('\n')}
 </urlset>`;
     res.type('application/xml; charset=utf-8').send(xml);
   });
+
+  const buildSsrBodyHtml = (page: SsrPageMeta): string => {
+    const navLinks = SSR_PAGES.map(
+      (p) => `<a href="${escapeHtml(p.path)}">${escapeHtml(p.label)}</a>`,
+    ).join(' · ');
+    const listItems = page.highlights
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join('');
+    return `<div data-ssr-fallback="true" style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;color:#f6efe4;background:#090708;">
+  <header style="margin-bottom:32px;border-bottom:1px solid rgba(200,154,77,0.35);padding-bottom:16px;">
+    <strong>FAWABO Spiritualiste</strong>
+    <nav aria-label="Navigation principale" style="margin-top:8px;">${navLinks}</nav>
+  </header>
+  <main>
+    <h1 style="font-size:32px;margin:0 0 16px;">${escapeHtml(page.h1)}</h1>
+    <p style="font-size:16px;line-height:1.6;margin:0 0 20px;">${escapeHtml(page.intro)}</p>
+    <ul style="line-height:1.8;padding-left:20px;margin:0 0 24px;">${listItems}</ul>
+    <p><a href="/consultation" style="color:#e2bd78;">Prendre rendez-vous en ligne (7j/7 · 07h00 — 19h00)</a></p>
+  </main>
+  <footer style="margin-top:40px;font-size:13px;color:#b8a59c;">
+    Contact : <a href="mailto:contact@fawabo.com" style="color:#e2bd78;">contact@fawabo.com</a> · Consultations 7j/7 de 07h00 à 19h00
+  </footer>
+</div>`;
+  };
+
+  const injectSsrMeta = (
+    templateHtml: string,
+    page: SsrPageMeta,
+    baseUrl: string,
+    isNotFound: boolean,
+  ): string => {
+    const canonicalUrl = baseUrl ? `${baseUrl}${page.path}` : page.path;
+    const absoluteLogo = baseUrl ? `${baseUrl}${OG_ASSET_PATH}` : OG_ASSET_PATH;
+    const safeTitle = escapeHtml(page.title);
+    const safeDesc = escapeHtml(page.description);
+    const safeCanonical = escapeHtml(canonicalUrl);
+    const safeLogo = escapeHtml(absoluteLogo);
+    const robotsValue = isNotFound
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+    let html = templateHtml
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+      .replace(
+        /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="description" content="${safeDesc}" />`,
+      )
+      .replace(
+        /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="robots" content="${robotsValue}" />`,
+      )
+      .replace(
+        /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:title" content="${safeTitle}" />`,
+      )
+      .replace(
+        /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:description" content="${safeDesc}" />`,
+      )
+      .replace(
+        /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="twitter:title" content="${safeTitle}" />`,
+      )
+      .replace(
+        /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="twitter:description" content="${safeDesc}" />`,
+      )
+      .replaceAll(`content="${OG_ASSET_PATH}"`, `content="${safeLogo}"`)
+      .replaceAll(`"logo": "${OG_ASSET_PATH}"`, `"logo": "${safeLogo}"`)
+      .replace(
+        '"serviceUrl": "/consultation"',
+        `"serviceUrl": "${escapeHtml(baseUrl ? `${baseUrl}/consultation` : '/consultation')}"`,
+      );
+
+    // Injecter canonical & og:url uniques par page
+    if (!/rel="canonical"/i.test(html)) {
+      html = html.replace(
+        '</head>',
+        `  <link rel="canonical" href="${safeCanonical}" />\n  <meta property="og:url" content="${safeCanonical}" />\n</head>`,
+      );
+    }
+
+    // Pré-rendu sémantique SSR dans <div id="root">...</div>
+    html = html.replace(
+      '<div id="root"></div>',
+      `<div id="root">${buildSsrBodyHtml(page)}</div>`,
+    );
+
+    return html;
+  };
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+
+    app.get('*', async (req: Request, res: Response, next) => {
+      try {
+        const cleanPath = (req.path || '/').replace(/\/+$/, '').toLowerCase() || '/';
+        const matchedPage = SSR_PAGE_BY_PATH.get(cleanPath);
+        const isNotFound = !matchedPage;
+        const page = matchedPage ?? SSR_PAGES[0];
+        const rawTemplate = fs.readFileSync(
+          path.resolve(__dirname, 'index.html'),
+          'utf8',
+        );
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+        const html = injectSsrMeta(transformed, page, resolveBaseUrl(req), isNotFound);
+        res
+          .status(isNotFound ? 404 : 200)
+          .type('text/html; charset=utf-8')
+          .send(html);
+      } catch (err) {
+        next(err);
+      }
+    });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     const indexHtmlPath = path.join(distDir, 'index.html');
@@ -589,27 +929,15 @@ async function startServer(): Promise<void> {
         res.sendFile(indexHtmlPath);
         return;
       }
-      const baseUrl = resolveBaseUrl(req);
-      let html = cachedHtml;
-      if (baseUrl) {
-        const ogAssetPath = '/assets/aistudio/fawabo-logo-v2-fond-bleu_34011339.png';
-        const canonical = `${baseUrl}/`;
-        const absoluteLogo = `${baseUrl}${ogAssetPath}`;
-        html = html
-          .replaceAll(
-            `content="${ogAssetPath}"`,
-            `content="${absoluteLogo}"`,
-          )
-          .replaceAll(
-            `"logo": "${ogAssetPath}"`,
-            `"logo": "${absoluteLogo}"`,
-          )
-          .replace(
-            '</head>',
-            `  <link rel="canonical" href="${canonical}" />\n  <meta property="og:url" content="${canonical}" />\n</head>`,
-          );
-      }
-      res.type('text/html; charset=utf-8').send(html);
+      const cleanPath = (req.path || '/').replace(/\/+$/, '').toLowerCase() || '/';
+      const matchedPage = SSR_PAGE_BY_PATH.get(cleanPath);
+      const isNotFound = !matchedPage;
+      const page = matchedPage ?? SSR_PAGES[0];
+      const html = injectSsrMeta(cachedHtml, page, resolveBaseUrl(req), isNotFound);
+      res
+        .status(isNotFound ? 404 : 200)
+        .type('text/html; charset=utf-8')
+        .send(html);
     });
   }
 

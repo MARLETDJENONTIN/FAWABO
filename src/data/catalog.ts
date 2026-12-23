@@ -122,11 +122,11 @@ export const CONSULTATION_OPTIONS: {
     label: 'Voyance & Lecture Spirituelle',
     duration: '45 min',
     summary:
-      'Consultation complète par les cauris et lecture astrale pour éclairer votre chemin et déceler les blocages invisibles.',
+      'Consultation complète par le Fa (16 signes majeurs répartis sur 256 signes associés) pour lire le passé, le présent et le futur et déceler les blocages invisibles.',
     stepsIncluded: [
-      'Lecture des signes actuels et blocages sur les 12 derniers mois',
+      'Lecture du Fa (passé, présent et futur) selon vos signes associés',
       'Identification des influences familiales, professionnelles ou occultes',
-      'Orientation précise des bains, parfums ou prières adaptés',
+      'Orientation vers les préparations, plantes et travaux BO adaptés',
     ],
     toPrepare: 'Votre nom complet, date de naissance et 3 questions prioritaires.',
   },

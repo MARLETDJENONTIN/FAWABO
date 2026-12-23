@@ -26,32 +26,28 @@ import {
   signInWithGoogle,
   signOutUser,
 } from './lib/firebase';
-import { applyPageSeo } from './lib/seo';
+import {
+  applyPageSeo,
+  getPagePath,
+  resolvePageFromLegacyHash,
+  resolvePageFromPath,
+} from './lib/seo';
 import { runViewTransition } from './lib/viewTransition';
 import type { CartItem, ConsultationType, PageId, RemedyItem } from './types';
 
-const VALID_PAGES: PageId[] = [
-  'accueil',
-  'savons-parfums',
-  'pharmacopee',
-  'amour',
-  'consultation',
-  'temoignages',
-  'blog',
-];
-
-function getPageFromHash(): PageId {
-  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if ((VALID_PAGES as string[]).includes(raw)) {
-    return raw as PageId;
+function getInitialPage(): PageId {
+  if (typeof window === 'undefined') return 'accueil';
+  const fromHash = resolvePageFromLegacyHash(window.location.hash);
+  if (fromHash) {
+    return fromHash;
   }
-  return 'accueil';
+  return resolvePageFromPath(window.location.pathname);
 }
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [activePage, setActivePage] = useState<PageId>(() => getPageFromHash());
+  const [activePage, setActivePage] = useState<PageId>(() => getInitialPage());
 
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -60,13 +56,21 @@ export default function App() {
   const [adminNotice, setAdminNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const next = getPageFromHash();
+    // Migration douce d'anciennes URLs à hash (#/page) vers des URLs propres
+    const fromHash = resolvePageFromLegacyHash(window.location.hash);
+    if (fromHash) {
+      const cleanPath = getPagePath(fromHash);
+      window.history.replaceState(null, '', cleanPath);
+      setActivePage(fromHash);
+    }
+
+    const onPopState = () => {
+      const next = resolvePageFromPath(window.location.pathname);
       setActivePage(next);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
@@ -86,9 +90,9 @@ export default function App() {
       setActivePage(page);
       setCartOpen(false);
     });
-    const nextHash = `#/${page}`;
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
+    const nextPath = getPagePath(page);
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);

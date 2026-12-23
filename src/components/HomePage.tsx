@@ -289,27 +289,130 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Manifeste éditorial signature inspiré du statement du site de référence */}
+      {/* Manifeste éditorial & signification de FAWABO (FA + BO) */}
       <section className="py-16 sm:py-24 bg-[var(--black)] border-b border-[var(--hairline)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold-soft)]">
-            La Voie FAWABO
-          </p>
-          <p className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.2] text-[var(--grey-stmt)] text-balance">
-            Avant toute préparation,{' '}
-            <span className="text-[var(--light)] italic">
-              comprendre l’origine invisible
-            </span>{' '}
-            de votre blocage, prescrire avec{' '}
-            <span className="text-[var(--gold-soft)]">justesse et mesure</span>,
-            et vous accompagner jusqu’au{' '}
-            <span className="text-[var(--light)]">retour de la paix.</span>
-          </p>
-          <p className="text-sm text-[var(--muted)] max-w-xl mx-auto leading-relaxed">
-            Aucune promesse vague ni paiement automatisé en ligne : chaque
-            demande est examinée personnellement par Maître FAWABO dans le
-            secret absolu.
-          </p>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+          <div className="max-w-4xl mx-auto text-center space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold-soft)]">
+              Origine &amp; Signification · FAWABO
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[var(--light)] leading-[1.12] text-balance">
+              <TextScramble
+                text="Deux mots sacrés unis dans une même tradition"
+                durationMs={950}
+              />
+            </h2>
+            <p className="font-display text-2xl sm:text-3xl font-medium leading-[1.3] text-[var(--grey-stmt)] text-balance">
+              FAWABO est la composition de deux savoirs complémentaires :{' '}
+              <span className="text-[var(--gold-soft)] italic">« Fa »</span>,
+              qui éclaire le passé, le présent et le futur, et{' '}
+              <span className="text-[var(--light)] italic">« BO »</span>, qui
+              renforce la puissance des médicaments traditionnels.
+            </p>
+          </div>
+
+          {/* 2 grandes cartes piliers FA & BO façon orv-themes-pillars */}
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+            <article className="orv-pillar-surface rounded-2xl p-6 sm:p-9 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-soft)]">
+                    01. Système Divinatoire
+                  </span>
+                  <span className="font-mono text-xs text-[var(--muted)] tabular-nums">
+                    Passé · Présent · Futur
+                  </span>
+                </div>
+                <h3 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--light)] tracking-wide">
+                  FA
+                </h3>
+                <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                  Un système divinatoire ancestral composé de{' '}
+                  <strong className="text-[var(--light)] font-semibold">
+                    16 signes majeurs
+                  </strong>{' '}
+                  répartis sur{' '}
+                  <strong className="text-[var(--light)] font-semibold">
+                    256 signes associés
+                  </strong>
+                  , capable de parler avec clarté du passé, du présent et du
+                  futur.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 pt-5 border-t border-[var(--hairline)]">
+                <div>
+                  <p className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--gold-soft)] tabular-nums">
+                    <NumberTicker value={16} />
+                  </p>
+                  <p className="text-xs text-[var(--muted)] mt-1">
+                    Signes majeurs du Fa
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-2xl sm:text-3xl font-semibold text-[var(--light)] tabular-nums">
+                    <NumberTicker value={256} />
+                  </p>
+                  <p className="text-xs text-[var(--muted)] mt-1">
+                    Signes associés
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article className="orv-pillar-surface-warm rounded-2xl p-6 sm:p-9 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-soft)]">
+                    02. Alliance Sacrée
+                  </span>
+                  <span className="font-mono text-xs text-[var(--muted)]">
+                    Force des remèdes
+                  </span>
+                </div>
+                <h3 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--light)] tracking-wide">
+                  BO
+                </h3>
+                <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                  L’association d’ingrédients consacrés comme le{' '}
+                  <strong className="text-[var(--light)] font-semibold">
+                    piment de Guinée
+                  </strong>
+                  , les{' '}
+                  <strong className="text-[var(--light)] font-semibold">
+                    plantes
+                  </strong>{' '}
+                  et{' '}
+                  <strong className="text-[var(--light)] font-semibold">
+                    quelques signes de Fa
+                  </strong>{' '}
+                  afin d’appeler les esprits pour rendre plus efficaces les
+                  médicaments traditionnels.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 pt-5 border-t border-[var(--hairline)] text-xs">
+                <div className="space-y-1">
+                  <p className="font-semibold text-[var(--gold-soft)]">
+                    Piment de Guinée
+                  </p>
+                  <p className="text-[var(--muted)]">Ingrédient clé</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="font-semibold text-[var(--gold-soft)]">
+                    Plantes
+                  </p>
+                  <p className="text-[var(--muted)]">Phytothérapie</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="font-semibold text-[var(--gold-soft)]">
+                    Signes de Fa
+                  </p>
+                  <p className="text-[var(--muted)]">Appel des esprits</p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 

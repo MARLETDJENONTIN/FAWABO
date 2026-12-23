@@ -1,4 +1,5 @@
 import { IMG_LOGO, PAGE_CONFIG } from '../data/catalog';
+import { getPagePath } from '../lib/seo';
 import type { PageId } from '../types';
 import { CopyButton } from './CopyButton';
 
@@ -38,7 +39,7 @@ export function Footer({
         <div className="grid md:grid-cols-12 gap-8 pb-10 border-b border-[var(--hairline)]">
           <div className="md:col-span-5 space-y-4">
             <a
-              href="#/accueil"
+              href={getPagePath('accueil')}
               onClick={(e) => handleLink(e, 'accueil')}
               className="inline-flex items-center gap-3.5 group"
             >
@@ -57,9 +58,12 @@ export function Footer({
               </div>
             </a>
             <p className="text-sm text-[var(--muted)] leading-relaxed max-w-md">
-              Sanctuaire spirituel et phytothérapie traditionnelle. Consultations
-              individuelles en ligne ou sur place, savons et parfums rituels,
-              remèdes ancestraux et travaux d’harmonie affective.
+              FAWABO unit le <strong className="text-[var(--light)] font-medium">Fa</strong>{' '}
+              (16 signes majeurs répartis sur 256 signes associés pour lire le
+              passé, le présent et le futur) et le{' '}
+              <strong className="text-[var(--light)] font-medium">BO</strong>{' '}
+              (piment de Guinée, plantes et signes de Fa) pour renforcer
+              l’efficacité des médicaments traditionnels.
             </p>
             <p className="text-xs font-mono text-[var(--gold-soft)] tabular-nums">
               Consultations 7j/7 · 07h00 — 19h00 · Tarif convenu en privé
@@ -74,7 +78,7 @@ export function Footer({
               {FOOTER_PAGES.map((pageId) => (
                 <li key={pageId}>
                   <a
-                    href={`#/${pageId}`}
+                    href={getPagePath(pageId)}
                     onClick={(e) => handleLink(e, pageId)}
                     className="text-[var(--muted)] hover:text-[var(--gold-soft)] transition-colors"
                   >
