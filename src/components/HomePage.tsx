@@ -23,6 +23,11 @@ import { NumberTicker } from './NumberTicker';
 import { ResilientImage } from './ResilientImage';
 import { SpotlightCard, SpotlightGrid } from './SpotlightGrid';
 import { TextScramble } from './TextScramble';
+import {
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_URL,
+  WhatsAppIcon,
+} from './WhatsAppButton';
 
 interface HomePageProps {
   onNavigatePage: (page: PageId) => void;
@@ -623,13 +628,24 @@ export function HomePage({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onStartConsultation('voyance')}
-            className="px-8 py-4 rounded-lg bg-white text-[#673DE6] text-sm sm:text-base font-extrabold hover:bg-white/92 transition-colors shadow-lg cursor-pointer shrink-0 w-full md:w-auto"
-          >
-            Prendre rendez-vous
-          </button>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg border-2 border-white text-white text-sm font-bold hover:bg-white/12 transition-colors whitespace-nowrap"
+            >
+              <WhatsAppIcon className="w-4 h-4 shrink-0" />
+              <span>{WHATSAPP_NUMBER_DISPLAY}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => onStartConsultation('voyance')}
+              className="px-8 py-4 rounded-lg bg-white text-[#673DE6] text-sm sm:text-base font-extrabold hover:bg-white/92 transition-colors shadow-lg cursor-pointer whitespace-nowrap"
+            >
+              Prendre rendez-vous
+            </button>
+          </div>
         </div>
       </section>
     </div>

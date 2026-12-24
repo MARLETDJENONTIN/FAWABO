@@ -2,6 +2,11 @@ import { IMG_LOGO, PAGE_CONFIG } from '../data/catalog';
 import { getPagePath } from '../lib/seo';
 import type { PageId } from '../types';
 import { CopyButton } from './CopyButton';
+import {
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_URL,
+  WhatsAppIcon,
+} from './WhatsAppButton';
 
 interface FooterProps {
   onNavigatePage: (page: PageId) => void;
@@ -109,17 +114,35 @@ export function Footer({
             <p className="text-xs font-bold uppercase tracking-wider text-white">
               Contact &amp; Rendez-vous
             </p>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs text-white hover:underline underline-offset-4"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>{WHATSAPP_NUMBER_DISPLAY}</span>
+              </a>
               <p className="font-mono text-xs text-white/90">
                 contact@fawabo.com
               </p>
-              <CopyButton
-                text="contact@fawabo.com"
-                label="Copier l’e-mail"
-                copiedLabel="Copié"
-                showText
-                className="px-3.5 py-2 rounded-lg border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
-              />
+              <div className="flex flex-wrap gap-2">
+                <CopyButton
+                  text={WHATSAPP_NUMBER_DISPLAY}
+                  label="Copier le n°"
+                  copiedLabel="Copié"
+                  showText
+                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
+                />
+                <CopyButton
+                  text="contact@fawabo.com"
+                  label="Copier l’e-mail"
+                  copiedLabel="Copié"
+                  showText
+                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
+                />
+              </div>
             </div>
             <button
               type="button"

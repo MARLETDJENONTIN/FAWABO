@@ -40,6 +40,11 @@ import { AnimatedAccordion } from './AnimatedAccordion';
 import { CopyButton } from './CopyButton';
 import { PageBottomNav, PageIntro } from './PageIntro';
 import { SwipeToDeleteItem } from './SwipeToDeleteItem';
+import {
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_URL,
+  WhatsAppIcon,
+} from './WhatsAppButton';
 
 interface ConsultationStudioProps {
   user: User | null;
@@ -1091,6 +1096,16 @@ export function ConsultationStudio({
                         ? 'Enregistrement et envoi...'
                         : 'Envoyer ma demande de rendez-vous'}
                     </button>
+
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full min-h-[44px] py-2.5 px-5 rounded-lg border border-[#673DE6]/35 text-[#673DE6] text-xs sm:text-sm font-bold hover:bg-[#673DE6]/6 transition-colors inline-flex items-center justify-center gap-2"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                      <span>Écrire sur WhatsApp : {WHATSAPP_NUMBER_DISPLAY}</span>
+                    </a>
 
                     <p className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--muted)] text-center">
                       <Lock className="w-3 h-3 text-[var(--gold-soft)] shrink-0" />

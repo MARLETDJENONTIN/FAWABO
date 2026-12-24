@@ -19,6 +19,7 @@ import { PharmacopeePage } from './components/PharmacopeePage';
 import { SavonsParfumsPage } from './components/SavonsParfumsPage';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import {
   auth,
   isAdminUser,
@@ -281,8 +282,10 @@ export default function App() {
             onNavigatePage={handleNavigatePage}
           />
 
+          <WhatsAppButton />
+
           <Toaster
-            position="bottom-right"
+            position="bottom-left"
             expand={false}
             visibleToasts={4}
             duration={4000}

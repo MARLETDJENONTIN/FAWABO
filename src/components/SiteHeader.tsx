@@ -3,6 +3,11 @@ import { useEffect, useState } from 'react';
 import { IMG_LOGO, PAGE_CONFIG } from '../data/catalog';
 import type { PageId } from '../types';
 import { NumberTicker } from './NumberTicker';
+import {
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_URL,
+  WhatsAppIcon,
+} from './WhatsAppButton';
 
 interface SiteHeaderProps {
   activePage: PageId;
@@ -53,14 +58,23 @@ export function SiteHeader({
     <>
       {/* Bandeau d'annonce style Hostinger */}
       <div className="bg-[#2F1C6A] text-white px-4 py-2 text-center text-xs font-medium">
-        <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
           <span>Consultations 7j/7 de 07h00 à 19h00</span>
           <span aria-hidden="true" className="text-white/45">·</span>
-          <span className="text-white/90">Tarif discuté en privé avec Maître FAWABO</span>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-mono font-semibold text-white hover:underline underline-offset-2"
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+            <span>{WHATSAPP_NUMBER_DISPLAY}</span>
+          </a>
+          <span aria-hidden="true" className="hidden sm:inline text-white/45">·</span>
           <button
             type="button"
             onClick={() => go('consultation')}
-            className="underline underline-offset-2 font-semibold text-white hover:opacity-80 cursor-pointer ml-1"
+            className="hidden sm:inline underline underline-offset-2 font-semibold text-white hover:opacity-80 cursor-pointer"
           >
             Réserver
           </button>
@@ -205,6 +219,15 @@ export function SiteHeader({
               <Calendar className="w-4 h-4" />
               <span>Prendre rendez-vous</span>
             </button>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 px-5 rounded-lg border-2 border-[#673DE6] text-[#673DE6] text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-[#673DE6]/6 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4 shrink-0" />
+              <span>WhatsApp : {WHATSAPP_NUMBER_DISPLAY}</span>
+            </a>
             <p className="text-xs font-mono text-[#2F1C6A]/65 text-center">
               7j/7 · 07h00 — 19h00 · contact@fawabo.com
             </p>

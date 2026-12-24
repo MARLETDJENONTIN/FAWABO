@@ -392,7 +392,7 @@ async function startServer(): Promise<void> {
               </div>
 
               <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#2F1C6A;">
-                Pour échanger directement avant votre séance, répondez à ce message ou écrivez à <a href="mailto:${escapeHtml(smtp.adminEmail)}" style="color:#673DE6;font-weight:600;">${escapeHtml(smtp.adminEmail)}</a>.
+                Pour échanger directement avant votre séance, répondez à ce message, écrivez à <a href="mailto:${escapeHtml(smtp.adminEmail)}" style="color:#673DE6;font-weight:600;">${escapeHtml(smtp.adminEmail)}</a> ou sur WhatsApp au <a href="https://wa.me/22968139747" style="color:#673DE6;font-weight:600;">+229 68 13 97 47</a>.
               </p>
               <p style="margin:0;font-size:13px;color:#2F1C6A;font-weight:700;">Sanctuaire FAWABO — Confidentialité absolue garantie.</p>
             </div>
@@ -814,7 +814,7 @@ ${SSR_PAGES.map(
     <p><a href="/consultation" style="color:#FFFFFF;text-decoration:underline;">Prendre rendez-vous en ligne (7j/7 · 07h00 — 19h00)</a></p>
   </main>
   <footer style="margin-top:40px;font-size:13px;color:rgba(255,255,255,0.85);">
-    Contact : <a href="mailto:contact@fawabo.com" style="color:#FFFFFF;text-decoration:underline;">contact@fawabo.com</a> · Consultations 7j/7 de 07h00 à 19h00
+    Contact : <a href="mailto:contact@fawabo.com" style="color:#FFFFFF;text-decoration:underline;">contact@fawabo.com</a> · WhatsApp : <a href="https://wa.me/22968139747" style="color:#FFFFFF;text-decoration:underline;">+229 68 13 97 47</a> · Consultations 7j/7 de 07h00 à 19h00
   </footer>
 </div>`;
   };
