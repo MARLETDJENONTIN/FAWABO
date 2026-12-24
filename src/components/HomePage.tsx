@@ -264,7 +264,7 @@ export function HomePage({
                   </div>
                   <div>
                     <h3 className="text-xl font-extrabold text-[#2F1C6A]">
-                      Consultation du Fa &amp; BO
+                      Consultation du FA et rituel accompagnateur
                     </h3>
                     <p className="text-xs text-[#2F1C6A]/70 mt-1">
                       Diagnostic complet passé, présent et futur
@@ -281,7 +281,7 @@ export function HomePage({
                   <ul className="space-y-2.5 text-sm text-[#2F1C6A]">
                     {[
                       'Lecture des 16 signes majeurs & 256 associés',
-                      'Prescription BO personnalisée (plantes + Fa)',
+                      'Prescription des rituels personnalisés',
                       'Amour, affaires, protection & désenvoûtement',
                       'Confirmation immédiate par e-mail avec dossier',
                       'Suivi discret jusqu’au résultat souhaité',
