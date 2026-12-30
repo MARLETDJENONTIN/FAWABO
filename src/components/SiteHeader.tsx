@@ -27,13 +27,18 @@ const CENTER_LINKS: { pageId: PageId; label: string }[] = [
 
 const ALL_PAGES: PageId[] = [
   'accueil',
+  'methode',
+  'fa-bo',
   'boutique',
+  'coffrets',
   'savons-parfums',
   'pharmacopee',
   'amour',
   'consultation',
   'temoignages',
   'blog',
+  'faq',
+  'contact',
 ];
 
 export function SiteHeader({

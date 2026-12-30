@@ -18,13 +18,21 @@ interface FooterProps {
 
 const DOMAIN_LINKS: PageId[] = [
   'boutique',
+  'coffrets',
   'savons-parfums',
   'pharmacopee',
   'amour',
-  'consultation',
+  'fa-bo',
 ];
 
-const INFO_LINKS: PageId[] = ['accueil', 'temoignages', 'blog'];
+const INFO_LINKS: PageId[] = [
+  'accueil',
+  'methode',
+  'temoignages',
+  'blog',
+  'faq',
+  'contact',
+];
 
 export function Footer({
   onNavigatePage,
@@ -39,23 +47,23 @@ export function Footer({
   };
 
   return (
-    <footer className="bg-ak-obsidian text-white/75 pt-16 pb-24 md:pb-12 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+    <footer className="bg-ak-obsidian text-white/75 pt-12 sm:pt-16 pb-36 md:pb-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-8 sm:space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-8 sm:pb-10 border-b border-white/10">
           {/* Colonne marque */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-3.5 text-center sm:text-left">
             <a
               href={getPagePath('accueil')}
               onClick={(e) => handleLink(e, 'accueil')}
-              className="inline-flex items-center gap-3"
+              className="inline-flex items-center gap-3 justify-center sm:justify-start"
             >
               <img
                 src={IMG_LOGO}
                 alt="Logo FAWABO"
                 referrerPolicy="no-referrer"
-                className="w-10 h-10 rounded-lg object-cover border border-ak-red/40"
+                className="w-10 h-10 rounded-lg object-cover border border-white/25 shrink-0"
               />
-              <div className="flex flex-col">
+              <div className="flex flex-col text-left">
                 <span className="font-display font-black text-xl tracking-tight text-white leading-none uppercase">
                   FA<span className="text-[#C4B5FD]">WABO</span>
                 </span>
@@ -64,7 +72,7 @@ export function Footer({
                 </span>
               </div>
             </a>
-            <p className="text-sm text-white/70 leading-relaxed">
+            <p className="text-sm text-white/70 leading-relaxed max-w-md mx-auto sm:mx-0">
               FAWABO unit le <strong className="text-white">Fa</strong> (16
               signes majeurs, 256 signes associés) et le{' '}
               <strong className="text-white">BO</strong> (piment de Guinée,
@@ -76,49 +84,50 @@ export function Footer({
             </p>
           </div>
 
-          {/* Colonne Services */}
-          <div className="lg:col-span-3 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
-              Spécialités
-            </p>
-            <ul className="space-y-2.5 text-sm text-white/75">
-              {DOMAIN_LINKS.map((pageId) => (
-                <li key={pageId}>
-                  <a
-                    href={getPagePath(pageId)}
-                    onClick={(e) => handleLink(e, pageId)}
-                    className="hover:text-white transition-colors"
-                  >
-                    {PAGE_CONFIG[pageId].navLabel}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Navigation 2 colonnes côte à côte sur mobile */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-6 sm:gap-8 pt-2 lg:pt-0">
+            <div className="space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
+                Spécialités
+              </p>
+              <ul className="space-y-2.5 text-sm text-white/75">
+                {DOMAIN_LINKS.map((pageId) => (
+                  <li key={pageId}>
+                    <a
+                      href={getPagePath(pageId)}
+                      onClick={(e) => handleLink(e, pageId)}
+                      className="inline-block py-0.5 hover:text-white transition-colors"
+                    >
+                      {PAGE_CONFIG[pageId].navLabel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Colonne Sanctuaire */}
-          <div className="lg:col-span-2 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
-              Sanctuaire
-            </p>
-            <ul className="space-y-2.5 text-sm text-white/75">
-              {INFO_LINKS.map((pageId) => (
-                <li key={pageId}>
-                  <a
-                    href={getPagePath(pageId)}
-                    onClick={(e) => handleLink(e, pageId)}
-                    className="hover:text-white transition-colors"
-                  >
-                    {PAGE_CONFIG[pageId].navLabel}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
+                Sanctuaire
+              </p>
+              <ul className="space-y-2.5 text-sm text-white/75">
+                {INFO_LINKS.map((pageId) => (
+                  <li key={pageId}>
+                    <a
+                      href={getPagePath(pageId)}
+                      onClick={(e) => handleLink(e, pageId)}
+                      className="inline-block py-0.5 hover:text-white transition-colors"
+                    >
+                      {PAGE_CONFIG[pageId].navLabel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Colonne Contact */}
-          <div className="lg:col-span-3 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
+          <div className="lg:col-span-3 space-y-4 rounded-xl bg-white/5 border border-white/10 p-5 lg:bg-transparent lg:border-0 lg:p-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
               Contact &amp; Rendez-vous
             </p>
             <div className="space-y-2.5">
@@ -126,28 +135,28 @@ export function Footer({
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs text-white hover:text-[#22C55E] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-sm font-bold text-white hover:text-[#22C55E] transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#22C55E] shrink-0" />
                 <span>{WHATSAPP_NUMBER_DISPLAY}</span>
               </a>
-              <p className="font-mono text-xs text-white/80">
+              <p className="font-mono text-xs text-white/80 break-all">
                 contact@fawabo.com
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1">
                 <CopyButton
                   text={WHATSAPP_NUMBER_DISPLAY}
-                  label="Copier le n°"
+                  label="Copier n°"
                   copiedLabel="Copié"
                   showText
-                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:border-[#C4B5FD] hover:text-[#C4B5FD]"
+                  className="justify-center px-3 py-2 rounded-lg border border-white/25 text-xs font-semibold text-white hover:border-[#C4B5FD] hover:text-[#C4B5FD]"
                 />
                 <CopyButton
                   text="contact@fawabo.com"
-                  label="Copier l’e-mail"
+                  label="Copier e-mail"
                   copiedLabel="Copié"
                   showText
-                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:border-[#C4B5FD] hover:text-[#C4B5FD]"
+                  className="justify-center px-3 py-2 rounded-lg border border-white/25 text-xs font-semibold text-white hover:border-[#C4B5FD] hover:text-[#C4B5FD]"
                 />
               </div>
             </div>
@@ -161,21 +170,14 @@ export function Footer({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-3">
-            <img
-              src={IMG_LOGO}
-              alt="Logo FAWABO"
-              referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-lg object-cover border border-white/25"
-            />
-            <span className="font-bold text-white">
-              © 2027 FAWABO — www.fawabo.com
-            </span>
-          </div>
+        {/* Barre légale épurée sans doublon sur mobile */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-center sm:text-left">
+          <span className="font-bold text-white">
+            © 2027 FAWABO — www.fawabo.com
+          </span>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4">
-            <span className="font-mono text-white/70 tabular-nums">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2">
+            <span className="hidden sm:inline font-mono text-white/65 tabular-nums">
               {WHATSAPP_NUMBER_DISPLAY} · contact@fawabo.com
             </span>
             {adminNotice && (

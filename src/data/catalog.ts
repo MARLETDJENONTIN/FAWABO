@@ -104,6 +104,51 @@ export const PAGE_CONFIG: Record<
     subtitle:
       'Protocoles de bains rituels, interprétation des attaques nocturnes, secrets des plantes médicinales et guides pratiques de purification.',
   },
+  methode: {
+    id: 'methode',
+    navLabel: 'Comment ça marche',
+    shortLabel: '5 Étapes',
+    kicker: 'Méthode & Accompagnement',
+    title: 'De la Prise de Contact au Rituel',
+    subtitle:
+      'Un parcours structuré en 5 étapes claires et confidentielles avec Maître FAWABO, sans compte ni paiement en ligne.',
+  },
+  coffrets: {
+    id: 'coffrets',
+    navLabel: 'Coffrets Rituels',
+    shortLabel: 'Coffrets',
+    kicker: 'Synergies Complètes (03)',
+    title: 'Nos Coffrets Rituels Prêts à l’Emploi',
+    subtitle:
+      'Trois associations consacrées selon la tradition du Fa et du BO pour la purification, la défense nocturne et l’harmonie du couple.',
+  },
+  'fa-bo': {
+    id: 'fa-bo',
+    navLabel: 'Le Fa & le BO',
+    shortLabel: 'Fa & BO',
+    kicker: 'Tradition Divinatoire & Phytothérapie',
+    title: 'Le Fa (16 & 256 Signes) & La Science du BO',
+    subtitle:
+      'Découvrez les deux piliers indissociables du Sanctuaire FAWABO : la lecture sacrée du destin et la force des plantes renforcées.',
+  },
+  faq: {
+    id: 'faq',
+    navLabel: 'Questions Fréquentes',
+    shortLabel: 'FAQ',
+    kicker: 'Centre d’Aide & Réponses',
+    title: 'Vos Questions, Nos Réponses',
+    subtitle:
+      'Retrouvez toutes les réponses claires sur les consultations du Fa, la confidentialité, les horaires, les tarifs privés et les préparations.',
+  },
+  contact: {
+    id: 'contact',
+    navLabel: 'Contact & Horaires',
+    shortLabel: 'Contact',
+    kicker: 'Ligne Directe Sanctuaire',
+    title: 'Échangez avec Maître FAWABO',
+    subtitle:
+      'Disponible 7j/7 de 07h00 à 19h00, en ligne via WhatsApp ou par e-mail, ainsi qu’en présentiel au sanctuaire.',
+  },
 };
 
 export const CATEGORY_LABELS: Record<RemedyCategory, string> = {

@@ -11,22 +11,36 @@ export const DEFAULT_OG_IMAGE_PATH =
 
 export const PAGE_PATHS: Record<PageId, string> = {
   accueil: '/',
+  methode: '/comment-ca-marche',
   boutique: '/boutique',
+  coffrets: '/coffrets-rituels',
+  'fa-bo': '/fa-et-bo',
   'savons-parfums': '/savons-parfums',
   pharmacopee: '/phytotherapie',
   amour: '/plan-sentimental',
   consultation: '/consultation',
   temoignages: '/temoignages',
   blog: '/blog',
+  faq: '/faq',
+  contact: '/contact',
 };
 
 const PATH_TO_PAGE: Record<string, PageId> = {
   '/': 'accueil',
   '/accueil': 'accueil',
+  '/comment-ca-marche': 'methode',
+  '/methode': 'methode',
+  '/etapes': 'methode',
   '/boutique': 'boutique',
   '/shop': 'boutique',
   '/produits': 'boutique',
   '/catalogue': 'boutique',
+  '/coffrets-rituels': 'coffrets',
+  '/coffrets': 'coffrets',
+  '/fa-et-bo': 'fa-bo',
+  '/fa-bo': 'fa-bo',
+  '/fa': 'fa-bo',
+  '/bo': 'fa-bo',
   '/savons-parfums': 'savons-parfums',
   '/savons': 'savons-parfums',
   '/parfums': 'savons-parfums',
@@ -41,6 +55,10 @@ const PATH_TO_PAGE: Record<string, PageId> = {
   '/rdv': 'consultation',
   '/temoignages': 'temoignages',
   '/blog': 'blog',
+  '/faq': 'faq',
+  '/questions': 'faq',
+  '/contact': 'contact',
+  '/horaires': 'contact',
 };
 
 export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
@@ -50,11 +68,29 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
     description:
       'FAWABO unit le Fa (16 signes majeurs, 256 signes associés) et le BO (piment de Guinée, plantes) pour vos consultations privées et remèdes traditionnels.',
   },
+  methode: {
+    path: '/comment-ca-marche',
+    title: 'Comment ça marche — 5 Étapes & Suivi Discret | FAWABO',
+    description:
+      'Découvrez les 5 étapes de votre accompagnement avec Maître FAWABO : échange privé, lecture du Fa, prescription BO, accord en privé et suivi discret.',
+  },
   boutique: {
     path: '/boutique',
     title: 'Boutique Officielle FAWABO — Savons, Parfums & Remèdes',
     description:
       'Commandez les savons sacrés, parfums rituels, coffrets consacrés et 20 médicaments traditionnels FAWABO. Expédition discrète et commande privée sur WhatsApp.',
+  },
+  coffrets: {
+    path: '/coffrets-rituels',
+    title: 'Les 3 Coffrets Rituels Prêts à l’Emploi — FAWABO',
+    description:
+      'Explorez nos 3 coffrets rituels consacrés : Purification & Chance, Protection & Défense, Harmonie & Union. Contenu détaillé, rituel d’usage et commande privée.',
+  },
+  'fa-bo': {
+    path: '/fa-et-bo',
+    title: 'Le Fa (16 & 256 Signes) & La Science du BO — FAWABO',
+    description:
+      'Comprenez comment Maître FAWABO unit le Fa (16 signes majeurs, 256 signes associés) et le BO (piment de Guinée, plantes sacrées) pour éclairer et renforcer chaque remède.',
   },
   'savons-parfums': {
     path: '/savons-parfums',
@@ -91,6 +127,18 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
     title: 'Blog Spirituel & Guides de Rituels — FAWABO',
     description:
       'Consultez les enseignements de Maître FAWABO : lecture du Fa, rituels de purification, usage des savons sacrés, protection nocturne et phytothérapie.',
+  },
+  faq: {
+    path: '/faq',
+    title: 'Questions Fréquentes (FAQ) — Sanctuaire FAWABO',
+    description:
+      'Toutes les réponses sur le Fa, le BO, la confidentialité, les horaires 7j/7, les tarifs discutés en privé et l’utilisation de nos préparations.',
+  },
+  contact: {
+    path: '/contact',
+    title: 'Contact Direct, Horaires & Sanctuaire — FAWABO',
+    description:
+      'Contactez Maître FAWABO 7j/7 de 07h00 à 19h00 sur WhatsApp (+229 68 13 97 47) ou par e-mail (contact@fawabo.com). Consultations en ligne ou au sanctuaire.',
   },
 };
 

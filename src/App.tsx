@@ -18,6 +18,13 @@ import { LoveSanctuarySection } from './components/LoveSanctuarySection';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { PharmacopeePage } from './components/PharmacopeePage';
 import { SavonsParfumsPage } from './components/SavonsParfumsPage';
+import {
+  CoffretsDetailPage,
+  ContactDetailPage,
+  FaBoDetailPage,
+  FaqDetailPage,
+  MethodeDetailPage,
+} from './components/SectionDetailPages';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { WhatsAppButton } from './components/WhatsAppButton';
@@ -268,6 +275,43 @@ export default function App() {
                 user={user}
                 onNavigatePage={handleNavigatePage}
                 onBookClick={() => handleBookConsultation()}
+              />
+            )}
+
+            {activePage === 'methode' && (
+              <MethodeDetailPage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
+              />
+            )}
+
+            {activePage === 'coffrets' && (
+              <CoffretsDetailPage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
+                onAddToCart={handleAddToCart}
+                cartIds={cartIds}
+              />
+            )}
+
+            {activePage === 'fa-bo' && (
+              <FaBoDetailPage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
+              />
+            )}
+
+            {activePage === 'faq' && (
+              <FaqDetailPage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
+              />
+            )}
+
+            {activePage === 'contact' && (
+              <ContactDetailPage
+                onNavigatePage={handleNavigatePage}
+                onStartConsultation={handleBookConsultation}
               />
             )}
           </main>

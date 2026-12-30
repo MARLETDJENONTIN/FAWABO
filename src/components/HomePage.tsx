@@ -70,7 +70,7 @@ const SERVICES = [
     tag: '256 Signes',
     title: 'Consultation du Fa',
     text: 'Lecture du passé, du présent et du futur à travers les 16 signes majeurs et 256 associés.',
-    page: 'consultation' as PageId,
+    page: 'fa-bo' as PageId,
   },
   {
     tag: 'Pharmacopée BO',
@@ -100,7 +100,7 @@ const SERVICES = [
     tag: '7j/7',
     title: 'Suivi & Discrétion',
     text: 'Consultations de 07h00 à 19h00, en ligne ou au sanctuaire, tarifs en privé.',
-    page: 'consultation' as PageId,
+    page: 'methode' as PageId,
   },
 ];
 
@@ -350,8 +350,13 @@ export function HomePage({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {STEPS.map(({ num, title, text, Icon }) => (
-              <div key={num} className="ak-card p-6 flex flex-col gap-3.5">
-                <div className="flex items-center justify-between">
+              <button
+                key={num}
+                type="button"
+                onClick={() => onNavigatePage('methode')}
+                className="ak-card p-6 flex flex-col gap-3.5 text-left cursor-pointer group"
+              >
+                <div className="flex items-center justify-between w-full">
                   <div className="w-10 h-10 rounded-lg bg-[var(--red-bg)] border border-[var(--red-border)] flex items-center justify-center">
                     <Icon className="w-5 h-5 text-ak-red shrink-0" aria-hidden="true" />
                   </div>
@@ -359,30 +364,30 @@ export function HomePage({
                     {num}
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-base text-[var(--text)]">
+                <h3 className="font-display font-bold text-base text-[var(--text)] group-hover:text-ak-red transition-colors">
                   {title}
                 </h3>
                 <p className="text-xs text-[var(--text-2)] leading-relaxed">
                   {text}
                 </p>
-              </div>
+              </button>
             ))}
           </div>
 
           <div className="flex flex-wrap gap-3.5">
             <button
               type="button"
-              onClick={() => onStartConsultation('voyance')}
+              onClick={() => onNavigatePage('methode')}
               className="btn-primary"
             >
-              <span>Prendre rendez-vous →</span>
+              <span>Voir le détail des 5 étapes →</span>
             </button>
             <button
               type="button"
-              onClick={() => onNavigatePage('boutique')}
+              onClick={() => onStartConsultation('voyance')}
               className="btn-ghost"
             >
-              <span>Voir le catalogue</span>
+              <span>Prendre rendez-vous</span>
             </button>
           </div>
         </div>
@@ -490,17 +495,17 @@ export function HomePage({
             <div className="flex flex-wrap gap-3.5 pt-2">
               <button
                 type="button"
-                onClick={() => onAddToCart(COFFRET_FEATURED)}
+                onClick={() => onNavigatePage('coffrets')}
                 className="btn-primary"
               >
-                + Sélectionner un coffret
+                Découvrir les 3 coffrets →
               </button>
               <button
                 type="button"
-                onClick={() => onStartConsultation('voyance')}
+                onClick={() => onAddToCart(COFFRET_FEATURED)}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border-[1.5px] border-white/30 text-white hover:bg-white hover:text-[#1B0F3A] text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer"
               >
-                Demander conseil
+                + Sélectionner un coffret
               </button>
             </div>
           </div>
@@ -521,11 +526,20 @@ export function HomePage({
         className="py-20 sm:py-24 bg-[var(--bg)] border-b border-[var(--border)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-10">
-          <div className="space-y-2.5">
-            <span className="section-eyebrow">Nos Services</span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text)] leading-[1.06]">
-              Ce que nous faisons pour vous
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2.5">
+              <span className="section-eyebrow">Nos Services</span>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text)] leading-[1.06]">
+                Ce que nous faisons pour vous
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigatePage('fa-bo')}
+              className="btn-outline shrink-0"
+            >
+              Comprendre le Fa &amp; le BO →
+            </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -557,11 +571,20 @@ export function HomePage({
         className="py-20 sm:py-24 bg-[var(--bg-card)] border-b border-[var(--border)]"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
-          <div className="space-y-2.5">
-            <span className="section-eyebrow">FAQ</span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text)] leading-[1.06]">
-              Vos questions, nos réponses
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2.5">
+              <span className="section-eyebrow">FAQ</span>
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text)] leading-[1.06]">
+                Vos questions, nos réponses
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigatePage('faq')}
+              className="btn-outline shrink-0"
+            >
+              Toutes les questions →
+            </button>
           </div>
           <AnimatedAccordion
             defaultOpenIndex={0}
@@ -606,6 +629,13 @@ export function HomePage({
               >
                 <Mail className="w-4 h-4 shrink-0" />
                 <span>Formulaire privé</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigatePage('contact')}
+                className="btn-outline"
+              >
+                <span>Page Contact →</span>
               </button>
             </div>
           </div>

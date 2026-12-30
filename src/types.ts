@@ -1,12 +1,17 @@
 export type PageId =
   | 'accueil'
+  | 'methode'
   | 'boutique'
+  | 'coffrets'
+  | 'fa-bo'
   | 'savons-parfums'
   | 'pharmacopee'
   | 'amour'
   | 'consultation'
   | 'temoignages'
-  | 'blog';
+  | 'blog'
+  | 'faq'
+  | 'contact';
 
 export type RemedyCategory = 'savons' | 'parfums' | 'medicaments' | 'amour';
 

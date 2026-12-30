@@ -77,7 +77,7 @@ export function WhatsAppButton({ onNavigatePage }: WhatsAppButtonProps) {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => handleQuickNav('consultation')}
+                onClick={() => handleQuickNav('contact')}
                 className="px-3 py-1.5 rounded-lg bg-[var(--bg-card2)] border border-[var(--border)] text-[var(--text)] text-[11px] font-bold hover:border-ak-red hover:text-ak-red transition-colors cursor-pointer"
               >
                 Horaires
