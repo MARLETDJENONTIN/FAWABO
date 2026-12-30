@@ -8,6 +8,7 @@ import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Toaster, toast } from 'sonner';
 import { BlogSection } from './components/BlogSection';
+import { BoutiquePage } from './components/BoutiquePage';
 import { CartDrawer } from './components/CartDrawer';
 import { ConsultationStudio } from './components/ConsultationStudio';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -203,6 +204,16 @@ export default function App() {
               <HomePage
                 onNavigatePage={handleNavigatePage}
                 onStartConsultation={handleBookConsultation}
+              />
+            )}
+
+            {activePage === 'boutique' && (
+              <BoutiquePage
+                onNavigatePage={handleNavigatePage}
+                onAddToCart={handleAddToCart}
+                onOpenCart={() => setCartOpen(true)}
+                cartIds={cartIds}
+                cartCount={cartCount}
               />
             )}
 

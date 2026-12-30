@@ -555,6 +555,23 @@ async function startServer(): Promise<void> {
       changefreq: 'weekly',
     },
     {
+      path: '/boutique',
+      label: 'Boutique',
+      title: 'Boutique Officielle FAWABO — Savons, Parfums & Remèdes',
+      description:
+        'Commandez les savons sacrés, parfums rituels, coffrets consacrés et 20 médicaments traditionnels FAWABO. Expédition discrète et commande privée sur WhatsApp.',
+      h1: 'Espace Boutique FAWABO',
+      intro:
+        'Découvrez tous nos savons sacrés, parfums rituels, coffrets consacrés et 20 médicaments traditionnels renforcés par le BO. Commande confidentielle sur WhatsApp (+229 68 13 97 47) ou par rendez-vous.',
+      highlights: [
+        'Coffrets rituels prêts à l’emploi : Purification, Protection et Harmonie',
+        '6 savons sacrés, 5 parfums rituels & 20 médicaments traditionnels',
+        'Expédition discrète sous pli neutre avec notice écrite',
+      ],
+      priority: '0.95',
+      changefreq: 'weekly',
+    },
+    {
       path: '/savons-parfums',
       label: 'Savons & Parfums',
       title: 'Savons Sacrés & Parfums Rituels — FAWABO',
@@ -674,6 +691,9 @@ async function startServer(): Promise<void> {
     ['/rdv', '/consultation'],
     ['/savons', '/savons-parfums'],
     ['/parfums', '/savons-parfums'],
+    ['/shop', '/boutique'],
+    ['/produits', '/boutique'],
+    ['/catalogue', '/boutique'],
   ]);
 
   const resolveBaseUrl = (req: Request): string => {

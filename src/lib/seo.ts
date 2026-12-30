@@ -11,6 +11,7 @@ export const DEFAULT_OG_IMAGE_PATH =
 
 export const PAGE_PATHS: Record<PageId, string> = {
   accueil: '/',
+  boutique: '/boutique',
   'savons-parfums': '/savons-parfums',
   pharmacopee: '/phytotherapie',
   amour: '/plan-sentimental',
@@ -22,6 +23,10 @@ export const PAGE_PATHS: Record<PageId, string> = {
 const PATH_TO_PAGE: Record<string, PageId> = {
   '/': 'accueil',
   '/accueil': 'accueil',
+  '/boutique': 'boutique',
+  '/shop': 'boutique',
+  '/produits': 'boutique',
+  '/catalogue': 'boutique',
   '/savons-parfums': 'savons-parfums',
   '/savons': 'savons-parfums',
   '/parfums': 'savons-parfums',
@@ -44,6 +49,12 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
     title: 'FAWABO — Fa, BO, Sanctuaire Spirituel & Phytothérapie',
     description:
       'FAWABO unit le Fa (16 signes majeurs, 256 signes associés) et le BO (piment de Guinée, plantes) pour vos consultations privées et remèdes traditionnels.',
+  },
+  boutique: {
+    path: '/boutique',
+    title: 'Boutique Officielle FAWABO — Savons, Parfums & Remèdes',
+    description:
+      'Commandez les savons sacrés, parfums rituels, coffrets consacrés et 20 médicaments traditionnels FAWABO. Expédition discrète et commande privée sur WhatsApp.',
   },
   'savons-parfums': {
     path: '/savons-parfums',

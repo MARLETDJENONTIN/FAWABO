@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import {
   IMG_AMOUR,
   IMG_BLOG,
+  IMG_BOUTIQUE_BANNER,
   IMG_PARFUMS,
   IMG_REMEDES,
   IMG_SAVONS,
@@ -23,6 +24,20 @@ const DIRECTORY_CARDS: {
   highlights: string[];
   image?: string;
 }[] = [
+  {
+    pageId: 'boutique',
+    num: '00',
+    kicker: 'Boutique Officielle',
+    title: 'Espace Boutique FAWABO',
+    description:
+      'Commandez en un clic nos coffrets rituels, savons sacrés, parfums consacrés et 20 médicaments traditionnels via WhatsApp ou rendez-vous.',
+    highlights: [
+      '3 coffrets rituels complets prêts à l’emploi',
+      'Catalogue filtrable de toutes les préparations FAWABO',
+      'Expédition discrète sous pli neutre · Tarif en privé',
+    ],
+    image: IMG_BOUTIQUE_BANNER,
+  },
   {
     pageId: 'savons-parfums',
     num: '01',

@@ -17,6 +17,9 @@ export const IMG_PARFUMS = '/src/assets/images/parfums_rituels_flacons_179731490
 export const IMG_REMEDES = '/src/assets/images/remedes_traditionnels_apothecary_1797314907818.jpg';
 export const IMG_AMOUR = '/src/assets/images/amour_rituel_union_1797314904651.jpg';
 export const IMG_BLOG = '/src/assets/images/blog_rituel_purification_1797314905795.jpg';
+export const IMG_BOUTIQUE_BANNER = '/src/assets/images/boutique_fawabo_banner_1798612799696.jpg';
+export const IMG_BOUTIQUE_COFFRET = '/src/assets/images/boutique_coffret_rituel_1798612800426.jpg';
+export const IMG_BOUTIQUE_ELIXIR = '/src/assets/images/boutique_elixir_protection_1798612800816.jpg';
 
 export const PAGE_CONFIG: Record<
   PageId,
@@ -37,6 +40,15 @@ export const PAGE_CONFIG: Record<
     title: 'FAWABO — Tradition Vivante',
     subtitle:
       'Voyance sacrée, savons et parfums consacrés, phytothérapie traditionnelle et rituels d’harmonie affective.',
+  },
+  boutique: {
+    id: 'boutique',
+    navLabel: 'Boutique',
+    shortLabel: 'Boutique',
+    kicker: 'Boutique Officielle du Sanctuaire',
+    title: 'Espace Boutique FAWABO',
+    subtitle:
+      'Retrouvez l’ensemble de nos savons sacrés, parfums rituels, coffrets consacrés et 20 médicaments traditionnels renforcés par le BO. Commande confidentielle via WhatsApp ou rendez-vous.',
   },
   'savons-parfums': {
     id: 'savons-parfums',

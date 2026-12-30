@@ -111,10 +111,10 @@ export function HomePage({
 
               <button
                 type="button"
-                onClick={() => onNavigatePage('pharmacopee')}
+                onClick={() => onNavigatePage('boutique')}
                 className="px-7 py-4 rounded-lg border border-[#2F1C6A]/25 text-[#2F1C6A] text-sm sm:text-base font-bold hover:border-[#673DE6] hover:text-[#673DE6] transition-colors text-center cursor-pointer min-h-[52px]"
               >
-                Voir les 20 remèdes
+                Explorer la boutique
               </button>
             </div>
 

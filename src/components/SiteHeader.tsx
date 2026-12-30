@@ -17,6 +17,7 @@ interface SiteHeaderProps {
 }
 
 const CENTER_LINKS: PageId[] = [
+  'boutique',
   'savons-parfums',
   'pharmacopee',
   'amour',
@@ -26,6 +27,7 @@ const CENTER_LINKS: PageId[] = [
 
 const ALL_PAGES: PageId[] = [
   'accueil',
+  'boutique',
   'savons-parfums',
   'pharmacopee',
   'amour',

@@ -17,6 +17,7 @@ interface FooterProps {
 }
 
 const DOMAIN_LINKS: PageId[] = [
+  'boutique',
   'savons-parfums',
   'pharmacopee',
   'amour',

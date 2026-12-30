@@ -1,5 +1,6 @@
 export type PageId =
   | 'accueil'
+  | 'boutique'
   | 'savons-parfums'
   | 'pharmacopee'
   | 'amour'

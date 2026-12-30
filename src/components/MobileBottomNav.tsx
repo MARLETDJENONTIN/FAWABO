@@ -1,4 +1,4 @@
-import { Calendar, Heart, Home, Leaf, Sparkles } from 'lucide-react';
+import { Calendar, Heart, Home, Leaf, ShoppingBag } from 'lucide-react';
 import type { PageId } from '../types';
 
 interface MobileBottomNavProps {
@@ -12,7 +12,7 @@ const MOBILE_TABS: {
   Icon: typeof Home;
 }[] = [
   { pageId: 'accueil', label: 'Accueil', Icon: Home },
-  { pageId: 'savons-parfums', label: 'Savons', Icon: Sparkles },
+  { pageId: 'boutique', label: 'Boutique', Icon: ShoppingBag },
   { pageId: 'pharmacopee', label: 'Remèdes', Icon: Leaf },
   { pageId: 'amour', label: 'Amour', Icon: Heart },
   { pageId: 'consultation', label: 'RDV', Icon: Calendar },

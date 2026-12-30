@@ -172,18 +172,34 @@ export function CartDrawer({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onProceedToBooking();
-                }}
-                className="w-full py-3.5 px-6 rounded-lg bg-[#673DE6] text-white text-sm font-medium hover:bg-[#2F1C6A] transition-colors cursor-pointer min-h-[48px]"
-              >
-                {items.length > 0
-                  ? 'Joindre à ma demande de rendez-vous'
-                  : 'Prendre rendez-vous'}
-              </button>
+              <div className="space-y-2.5">
+                {items.length > 0 && (
+                  <a
+                    href={`https://wa.me/22968139747?text=${encodeURIComponent(
+                      `Bonjour Maître FAWABO, je souhaite commander depuis la boutique :\n${items
+                        .map((i) => `- ${i.name} (×${i.quantity})`)
+                        .join('\n')}\nMerci de m'indiquer le tarif et les modalités d'envoi.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3.5 px-6 rounded-lg bg-[#2F1C6A] text-white text-sm font-bold hover:bg-[#5025D1] transition-colors inline-flex items-center justify-center gap-2 min-h-[48px]"
+                  >
+                    <span>Commander sur WhatsApp</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onProceedToBooking();
+                  }}
+                  className="w-full py-3.5 px-6 rounded-lg bg-[#673DE6] text-white text-sm font-medium hover:bg-[#2F1C6A] transition-colors cursor-pointer min-h-[48px]"
+                >
+                  {items.length > 0
+                    ? 'Joindre à ma demande de rendez-vous'
+                    : 'Prendre rendez-vous'}
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>
