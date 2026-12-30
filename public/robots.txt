@@ -11,4 +11,4 @@ Disallow: /api/
 User-agent: Googlebot-Image
 Allow: /
 
-Sitemap: https://fawabo.com/sitemap.xml
+Sitemap: https://www.fawabo.com/sitemap.xml

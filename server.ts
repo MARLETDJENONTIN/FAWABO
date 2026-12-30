@@ -766,7 +766,7 @@ async function startServer(): Promise<void> {
   });
 
   app.get('/robots.txt', (req: Request, res: Response) => {
-    const baseUrl = resolveBaseUrl(req) || 'https://fawabo.com';
+    const baseUrl = resolveBaseUrl(req) || 'https://www.fawabo.com';
     const lines = [
       'User-agent: *',
       'Allow: /',
@@ -788,7 +788,7 @@ async function startServer(): Promise<void> {
   });
 
   app.get('/sitemap.xml', (req: Request, res: Response) => {
-    const baseUrl = resolveBaseUrl(req) || 'https://fawabo.com';
+    const baseUrl = resolveBaseUrl(req) || 'https://www.fawabo.com';
     const lastmod = new Date().toISOString().slice(0, 10);
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -881,11 +881,28 @@ ${SSR_PAGES.map(
         `"serviceUrl": "${escapeHtml(baseUrl ? `${baseUrl}/consultation` : '/consultation')}"`,
       );
 
-    // Injecter canonical & og:url uniques par page
-    if (!/rel="canonical"/i.test(html)) {
+    // Remplacer ou injecter canonical & og:url uniques par page
+    if (/rel="canonical"/i.test(html)) {
+      html = html.replace(
+        /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+        `<link rel="canonical" href="${safeCanonical}" />`,
+      );
+    } else {
       html = html.replace(
         '</head>',
-        `  <link rel="canonical" href="${safeCanonical}" />\n  <meta property="og:url" content="${safeCanonical}" />\n</head>`,
+        `  <link rel="canonical" href="${safeCanonical}" />\n</head>`,
+      );
+    }
+
+    if (/property="og:url"/i.test(html)) {
+      html = html.replace(
+        /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+        `<meta property="og:url" content="${safeCanonical}" />`,
+      );
+    } else {
+      html = html.replace(
+        '</head>',
+        `  <meta property="og:url" content="${safeCanonical}" />\n</head>`,
       );
     }
 
