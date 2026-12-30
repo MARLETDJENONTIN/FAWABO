@@ -1,5 +1,14 @@
 User-agent: *
 Allow: /
+Allow: /assets/
 Disallow: /api/
 
-Sitemap: /sitemap.xml
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://fawabo.com/sitemap.xml

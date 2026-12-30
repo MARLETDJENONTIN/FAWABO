@@ -372,7 +372,7 @@ async function startServer(): Promise<void> {
                 Votre demande de consultation auprès de <strong>Maître FAWABO</strong> a bien été enregistrée et transmise. Voici le récapitulatif officiel de votre dossier :
               </p>
 
-              <div style="background:rgba(103,61,230,0.05);border:1px solid rgba(103,61,230,0.18);border-radius:12px;padding:18px;margin-bottom:18px;">
+              <div style="background:rgba(103, 61, 230, 0.05);border:1px solid rgba(103, 61, 230, 0.18);border-radius:12px;padding:18px;margin-bottom:18px;">
                 <p style="margin:0 0 8px;font-size:12px;color:#673DE6;font-weight:700;text-transform:uppercase;">Récapitulatif de la demande</p>
                 <p style="margin:4px 0;font-size:14px;color:#2F1C6A;"><strong>Référence :</strong> ${escapeHtml(referenceCode)}</p>
                 <p style="margin:4px 0;font-size:14px;color:#2F1C6A;"><strong>Domaine :</strong> ${escapeHtml(consultLabel)}</p>
@@ -380,7 +380,7 @@ async function startServer(): Promise<void> {
                 <p style="margin:4px 0;font-size:14px;color:#2F1C6A;"><strong>Format :</strong> ${escapeHtml(modeLabel)}</p>
               </div>
 
-              <div style="background:rgba(103,61,230,0.08);border:1px solid #673DE6;border-radius:12px;padding:14px 16px;margin-bottom:18px;">
+              <div style="background:rgba(103, 61, 230, 0.08);border:1px solid #673DE6;border-radius:12px;padding:14px 16px;margin-bottom:18px;">
                 <p style="margin:0;font-size:13px;line-height:1.6;color:#2F1C6A;">
                   <strong>Tarif &amp; honoraires :</strong> Aucun règlement n’est requis à l’avance sur le site. Le tarif de votre accompagnement et des préparations souhaitées sera discuté directement en privé avec Maître FAWABO.
                 </p>
@@ -408,7 +408,7 @@ async function startServer(): Promise<void> {
               <h1 style="margin:8px 0 0;font-size:20px;color:#FFFFFF;font-weight:800;">Demande de consultation — ${escapeHtml(clientName)}</h1>
             </div>
             <div style="padding:26px 28px;">
-              <div style="background:rgba(103,61,230,0.08);border:1px solid #673DE6;border-radius:12px;padding:16px;margin-bottom:18px;">
+              <div style="background:rgba(103, 61, 230, 0.08);border:1px solid #673DE6;border-radius:12px;padding:16px;margin-bottom:18px;">
                 <p style="margin:0;font-size:14px;color:#2F1C6A;"><strong>Référence :</strong> ${escapeHtml(referenceCode)}</p>
                 <p style="margin:6px 0 0;font-size:13px;color:#673DE6;">Tarif à convenir directement en privé avec le client.</p>
               </div>
@@ -425,7 +425,7 @@ async function startServer(): Promise<void> {
               <p style="margin:4px 0;font-size:14px;color:#2F1C6A;"><strong>Créneau :</strong> ${escapeHtml(appointmentDate)} à ${escapeHtml(timeSlot)}</p>
 
               <h2 style="margin:20px 0 8px;font-size:14px;color:#673DE6;text-transform:uppercase;">Exposé de la situation</h2>
-              <div style="background:rgba(103,61,230,0.05);border:1px solid rgba(103,61,230,0.18);border-radius:10px;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#2F1C6A;">${escapeHtml(situationNotes)}</div>
+              <div style="background:rgba(103, 61, 230, 0.05);border:1px solid rgba(103, 61, 230, 0.18);border-radius:10px;padding:14px;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#2F1C6A;">${escapeHtml(situationNotes)}</div>
 
               <h2 style="margin:20px 0 8px;font-size:14px;color:#673DE6;text-transform:uppercase;">Préparations &amp; Remèdes demandés</h2>
               ${safeRemediesHtml}
@@ -766,13 +766,22 @@ async function startServer(): Promise<void> {
   });
 
   app.get('/robots.txt', (req: Request, res: Response) => {
-    const baseUrl = resolveBaseUrl(req);
+    const baseUrl = resolveBaseUrl(req) || 'https://fawabo.com';
     const lines = [
       'User-agent: *',
       'Allow: /',
+      'Allow: /assets/',
       'Disallow: /api/',
       '',
-      `Sitemap: ${baseUrl ? `${baseUrl}/sitemap.xml` : '/sitemap.xml'}`,
+      'User-agent: Googlebot',
+      'Allow: /',
+      'Allow: /assets/',
+      'Disallow: /api/',
+      '',
+      'User-agent: Googlebot-Image',
+      'Allow: /',
+      '',
+      `Sitemap: ${baseUrl}/sitemap.xml`,
       '',
     ];
     res.type('text/plain; charset=utf-8').send(lines.join('\n'));
@@ -802,19 +811,19 @@ ${SSR_PAGES.map(
     const listItems = page.highlights
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join('');
-    return `<div data-ssr-fallback="true" style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#FFFFFF;background:#673DE6;">
-  <header style="margin-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:16px;">
-    <strong>FAWABO Spiritualiste</strong>
+    return `<div data-ssr-fallback="true" style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#2F1C6A;background:#FFFFFF;">
+  <header style="margin-bottom:32px;border-bottom:1px solid #673DE6;padding-bottom:16px;">
+    <strong style="color:#2F1C6A;">FAWABO Spiritualiste</strong>
     <nav aria-label="Navigation principale" style="margin-top:8px;">${navLinks}</nav>
   </header>
   <main>
-    <h1 style="font-size:32px;margin:0 0 16px;">${escapeHtml(page.h1)}</h1>
-    <p style="font-size:16px;line-height:1.6;margin:0 0 20px;">${escapeHtml(page.intro)}</p>
-    <ul style="line-height:1.8;padding-left:20px;margin:0 0 24px;">${listItems}</ul>
-    <p><a href="/consultation" style="color:#FFFFFF;text-decoration:underline;">Prendre rendez-vous en ligne (7j/7 · 07h00 — 19h00)</a></p>
+    <h1 style="font-size:32px;margin:0 0 16px;color:#2F1C6A;">${escapeHtml(page.h1)}</h1>
+    <p style="font-size:16px;line-height:1.6;margin:0 0 20px;color:#2F1C6A;">${escapeHtml(page.intro)}</p>
+    <ul style="line-height:1.8;padding-left:20px;margin:0 0 24px;color:#2F1C6A;">${listItems}</ul>
+    <p><a href="/consultation" style="color:#673DE6;font-weight:600;text-decoration:underline;">Prendre rendez-vous en ligne (7j/7 · 07h00 — 19h00)</a></p>
   </main>
-  <footer style="margin-top:40px;font-size:13px;color:rgba(255,255,255,0.85);">
-    Contact : <a href="mailto:contact@fawabo.com" style="color:#FFFFFF;text-decoration:underline;">contact@fawabo.com</a> · WhatsApp : <a href="https://wa.me/22968139747" style="color:#FFFFFF;text-decoration:underline;">+229 68 13 97 47</a> · Consultations 7j/7 de 07h00 à 19h00
+  <footer style="margin-top:40px;padding-top:16px;border-top:1px solid #673DE6;font-size:13px;color:#5025D1;">
+    Contact : <a href="mailto:contact@fawabo.com" style="color:#2F1C6A;text-decoration:underline;">contact@fawabo.com</a> · WhatsApp : <a href="https://wa.me/22968139747" style="color:#673DE6;text-decoration:underline;">+229 68 13 97 47</a> · Consultations 7j/7 de 07h00 à 19h00
   </footer>
 </div>`;
   };
@@ -844,6 +853,10 @@ ${SSR_PAGES.map(
       .replace(
         /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
         `<meta name="robots" content="${robotsValue}" />`,
+      )
+      .replace(
+        /<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/i,
+        `<meta name="googlebot" content="${robotsValue}" />`,
       )
       .replace(
         /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
@@ -907,6 +920,12 @@ ${SSR_PAGES.map(
         const html = injectSsrMeta(transformed, page, resolveBaseUrl(req), isNotFound);
         res
           .status(isNotFound ? 404 : 200)
+          .set(
+            'X-Robots-Tag',
+            isNotFound
+              ? 'noindex, follow'
+              : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+          )
           .type('text/html; charset=utf-8')
           .send(html);
       } catch (err) {
@@ -936,6 +955,12 @@ ${SSR_PAGES.map(
       const html = injectSsrMeta(cachedHtml, page, resolveBaseUrl(req), isNotFound);
       res
         .status(isNotFound ? 404 : 200)
+        .set(
+          'X-Robots-Tag',
+          isNotFound
+            ? 'noindex, follow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+        )
         .type('text/html; charset=utf-8')
         .send(html);
     });
