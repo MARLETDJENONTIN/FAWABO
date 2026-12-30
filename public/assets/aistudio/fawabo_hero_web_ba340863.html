@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAWABO SPIRITUALISTE — Animation Hero Web</title>
+  <style>
+    /* =====================================================================
+       FAWABO SPIRITUALISTE — Hero Web Interactif (Zéro dépendance externe)
+       Modifiez simplement les variables ci-dessous pour changer les couleurs.
+       ===================================================================== */
+    :root {
+      --fw-bg-deep: #12061e;
+      --fw-bg-mid: #2b0f47;
+      --fw-bg-core: #4c1d73;
+      --fw-aura-1: 147, 51, 234;
+      --fw-aura-2: 192, 132, 252;
+      --fw-aura-3: 109, 40, 217;
+      --fw-ink: #ffffff;
+      --fw-ink-soft: #f1e6ff;
+      --fw-spark: 242, 228, 255;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--fw-bg-deep);
+      color: var(--fw-ink);
+      font-family: "Cinzel", "Trajan Pro", "Didot", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Conteneur principal intégrable dans n'importe quelle section Hero */
+    .fawabo-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, var(--fw-bg-core) 0%, var(--fw-bg-mid) 40%, var(--fw-bg-deep) 100%);
+      perspective: 1100px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Canvas nébuleuse + constellations + comètes + particules */
+    .fawabo-fx {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Voile de vignette cinématographique */
+    .fawabo-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 44%, transparent 32%, rgba(10, 3, 18, 0.52) 78%, rgba(7, 2, 14, 0.86) 100%);
+    }
+
+    /* Grain subtil pour un rendu luxueux anti-banding */
+    .fawabo-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* Scène parallaxe 3D centrée */
+    .fawabo-stage {
+      position: relative;
+      z-index: 3;
+      width: min(94vw, 820px);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out;
+    }
+
+    .fawabo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .fw-title {
+      font-family: "Cinzel", "Trajan Pro", "Didot", "Bodoni MT", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 600;
+      fill: url(#fw-logo-grad);
+    }
+
+    .fw-sub {
+      font-family: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 400;
+      fill: url(#fw-logo-grad);
+    }
+
+    /* Discrets contrôles d'aperçu en bas à droite (supprimables en prod) */
+    .fawabo-controls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(18, 6, 30, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .fawabo-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .fawabo-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .fw-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .fw-swatch:hover { transform: scale(1.15); }
+    .fw-swatch.active {
+      border-color: #fff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Petite indication discrète sous le logo */
+    .fawabo-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(241, 230, 255, 0.48);
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    @media (max-width: 640px) {
+      .fawabo-stage { width: 96vw; }
+      .fawabo-hint { bottom: 68px; font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fawabo-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="fawabo-hero" id="hero" aria-label="Animation du logo FAWABO SPIRITUALISTE">
+    <canvas class="fawabo-fx" id="fx-canvas"></canvas>
+    <div class="fawabo-vignette"></div>
+    <div class="fawabo-grain"></div>
+
+    <div class="fawabo-stage" id="stage">
+      <svg class="fawabo-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo animé FAWABO SPIRITUALISTE">
+        <defs>
+          <!-- Dégradé principal lumineux du logo -->
+          <linearGradient id="fw-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" id="lg0" />
+            <stop offset="50%" stop-color="#f3e8ff" id="lg1" />
+            <stop offset="100%" stop-color="#ffffff" id="lg2" />
+          </linearGradient>
+
+          <!-- Lignes de séparation fondues -->
+          <linearGradient id="fw-line-l" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" id="ll0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" id="ll1" />
+          </linearGradient>
+          <linearGradient id="fw-line-r" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" id="lr0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" id="lr1" />
+          </linearGradient>
+
+          <!-- Halo lumineux doux et profond -->
+          <filter id="fw-glow-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4.5" result="b1" />
+            <feMerge>
+              <feMergeNode in="b1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="fw-glow-lux" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="8" result="b1" />
+            <feGaussianBlur stdDeviation="2.5" result="b2" />
+            <feMerge>
+              <feMergeNode in="b1" />
+              <feMergeNode in="b2" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="fw-text-blur" x="-20%" y="-40%" width="140%" height="180%">
+            <feGaussianBlur id="fw-title-blur" stdDeviation="0" />
+          </filter>
+
+          <!-- Balayage spéculaire liquide diagonal -->
+          <linearGradient id="fw-sheen-g" x1="0%" y1="0%" x2="100%" y2="12%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="44%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="56%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <mask id="fw-sheen-mask">
+            <rect id="fw-sheen-rect" x="-360" y="-40" width="320" height="680" fill="url(#fw-sheen-g)" transform="skewX(-19)" />
+          </mask>
+        </defs>
+
+        <!-- 1. Géométrie sacrée rotative en arrière-plan de l'emblème -->
+        <g id="sacred-halo" transform="translate(400, 192)" opacity="0">
+          <!-- Orbites célestes fines -->
+          <circle r="212" fill="none" stroke="url(#fw-logo-grad)" stroke-width="0.65" stroke-dasharray="2 9" opacity="0.34" />
+          <circle r="192" fill="none" stroke="url(#fw-logo-grad)" stroke-width="0.55" stroke-dasharray="40 20 5 20" opacity="0.28" />
+          <g id="sacred-petals" opacity="0.22"></g>
+          <g id="sacred-ticks" opacity="0.32"></g>
+        </g>
+
+        <!-- 2. Anneaux d'énergie (shockwaves d'intro et de clic) -->
+        <g id="pulse-layer" transform="translate(400, 192)"></g>
+
+        <!-- 3. Emblème officiel : double anneau agrandi + 72 perles -->
+        <g id="seal-group">
+          <circle id="outer-ring" cx="400" cy="192" r="166" fill="none" stroke="url(#fw-logo-grad)"
+            stroke-width="5.2" stroke-linecap="round" transform="rotate(-90 400 192)" filter="url(#fw-glow-soft)" />
+          <circle id="inner-ring" cx="400" cy="192" r="148" fill="none" stroke="url(#fw-logo-grad)"
+            stroke-width="2.1" stroke-linecap="round" transform="rotate(-90 400 192)" />
+
+          <!-- Traînées lumineuses des comètes -->
+          <circle id="comet-outer-tail" cx="400" cy="192" r="166" fill="none" stroke="#ffffff"
+            stroke-width="7.5" stroke-linecap="round" transform="rotate(-90 400 192)" opacity="0" filter="url(#fw-glow-lux)" />
+          <circle id="comet-inner-tail" cx="400" cy="192" r="148" fill="none" stroke="#ffffff"
+            stroke-width="4.8" stroke-linecap="round" transform="rotate(-90 400 192)" opacity="0" filter="url(#fw-glow-lux)" />
+
+          <!-- Têtes de comètes -->
+          <circle id="spark-outer" cx="400" cy="26" r="5.6" fill="#ffffff" filter="url(#fw-glow-lux)" opacity="0" />
+          <circle id="spark-inner" cx="400" cy="44" r="4.2" fill="#ffffff" filter="url(#fw-glow-lux)" opacity="0" />
+
+          <!-- 72 perles lumineuses -->
+          <g id="dots-layer"></g>
+        </g>
+
+        <!-- 4. Arbre sacré agrandi et centré (tronc, racines, branches, feuilles) -->
+        <g id="tree-group" transform="translate(400, 219) scale(1.34)" filter="url(#fw-glow-soft)">
+          <!-- Graine lumineuse d'éveil -->
+          <circle id="tree-seed" cx="0" cy="-6" r="6" fill="#ffffff" filter="url(#fw-glow-lux)" opacity="0" />
+
+          <!-- Racines -->
+          <g id="tree-roots" fill="none" stroke="url(#fw-logo-grad)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -2.5 34 L -20 48 L -36 50" stroke-width="3.6" />
+            <path d="M 2.5 34 L 20 48 L 36 50" stroke-width="3.6" />
+            <path d="M -1.5 38 L -14 59 L -22 68" stroke-width="3.2" />
+            <path d="M 1.5 38 L 14 59 L 22 68" stroke-width="3.2" />
+            <path d="M -2.5 43 L -8 65" stroke-width="2.9" />
+            <path d="M 2.5 43 L 8 65" stroke-width="2.9" />
+          </g>
+
+          <!-- Tronc -->
+          <path id="tree-trunk" fill="url(#fw-logo-grad)"
+            d="M -6.2 38 C -5.4 20, -4.0 6, -3.7 -14 C -4.0 -26, -5.0 -35, -6.5 -42 L 6.5 -42 C 5.0 -35, 4.0 -26, 3.7 -14 C 4.0 6, 5.4 20, 6.2 38 Z" />
+
+          <!-- Branches symétriques -->
+          <g id="tree-branches" fill="none" stroke="url(#fw-logo-grad)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -1.5 -18 L -28 -36 L -48 -44 L -64 -45" stroke-width="4.2" />
+            <path d="M 1.5 -18 L 28 -36 L 48 -44 L 64 -45" stroke-width="4.2" />
+            <path d="M -1.5 -28 L -20 -48 L -34 -65 L -48 -73" stroke-width="3.6" />
+            <path d="M 1.5 -28 L 20 -48 L 34 -65 L 48 -73" stroke-width="3.6" />
+            <path d="M -1.2 -36 L -12 -60 L -20 -79" stroke-width="3.2" />
+            <path d="M 1.2 -36 L 12 -60 L 20 -79" stroke-width="3.2" />
+            <path d="M 0 -38 L 0 -76" stroke-width="3.1" />
+            <path d="M -28 -36 L -39 -57 L -54 -62" stroke-width="2.7" />
+            <path d="M 28 -36 L 39 -57 L 54 -62" stroke-width="2.7" />
+            <path d="M -20 -48 L -31 -49" stroke-width="2.4" />
+            <path d="M 20 -48 L 31 -49" stroke-width="2.4" />
+            <path d="M -12 -60 L -24 -70" stroke-width="2.5" />
+            <path d="M 12 -60 L 24 -70" stroke-width="2.5" />
+            <path d="M 0 -56 L -10 -70" stroke-width="2.4" />
+            <path d="M 0 -56 L 10 -70" stroke-width="2.4" />
+            <path d="M -48 -44 L -55 -58" stroke-width="2.3" />
+            <path d="M 48 -44 L 55 -58" stroke-width="2.3" />
+          </g>
+
+          <!-- Feuillage en amande -->
+          <g id="tree-leaves" fill="url(#fw-logo-grad)"></g>
+        </g>
+
+        <!-- 5. Typographie : FAWABO -->
+        <g id="fawabo-group" opacity="0" filter="url(#fw-text-blur)">
+          <text id="fawabo-text" x="400" y="462" text-anchor="middle" font-size="86" letter-spacing="0.28em"
+            class="fw-title" filter="url(#fw-glow-soft)">FAWABO</text>
+        </g>
+
+        <!-- 6. Lignes de séparation + losange étoilé -->
+        <line id="line-left" x1="380" y1="496" x2="380" y2="496" stroke="url(#fw-line-l)" stroke-width="1.5" />
+        <line id="line-right" x1="420" y1="496" x2="420" y2="496" stroke="url(#fw-line-r)" stroke-width="1.5" />
+
+        <g id="diamond-group" transform="translate(400, 496) scale(0)" opacity="0" filter="url(#fw-glow-lux)">
+          <polygon points="0,-8.5 6.8,0 0,8.5 -6.8,0" fill="url(#fw-logo-grad)" />
+        </g>
+
+        <!-- Flare anamorphique du losange -->
+        <g id="diamond-flare" transform="translate(400, 496)" opacity="0" filter="url(#fw-glow-soft)">
+          <ellipse cx="0" cy="0" rx="88" ry="1.8" fill="#ffffff" />
+          <ellipse cx="0" cy="0" rx="1.8" ry="38" fill="#ffffff" />
+        </g>
+
+        <!-- 7. Sous-titre : SPIRITUALISTE -->
+        <g id="sub-group" opacity="0">
+          <text id="sub-text" x="400" y="548" text-anchor="middle" font-size="24" letter-spacing="0.46em"
+            class="fw-sub">SPIRITUALISTE</text>
+        </g>
+
+        <!-- 8. Reflet liquide spéculaire balayant l'ensemble -->
+        <g mask="url(#fw-sheen-mask)" pointer-events="none" opacity="0.62">
+          <circle cx="400" cy="192" r="166" fill="none" stroke="#ffffff" stroke-width="6.5" />
+          <text id="sheen-text" x="400" y="462" text-anchor="middle" font-size="86" letter-spacing="0.14em"
+            font-family="Cinzel, Trajan Pro, Didot, Palatino Linotype, Book Antiqua, Georgia, serif"
+            font-weight="600" fill="#ffffff">FAWABO</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="fawabo-hint" id="hint">Cliquez pour faire rayonner l'emblème</div>
+  </section>
+
+  <!-- Barre de test discrète (peut être retirée lors de l'intégration finale) -->
+  <div class="fawabo-controls" aria-label="Contrôles d'aperçu">
+    <button class="fawabo-btn" id="btn-replay" type="button">↻ Rejouer</button>
+    <button class="fw-swatch active" data-theme="violet" title="Violet &amp; Blanc"
+      style="background: radial-gradient(circle at 30% 30%, #a855f7, #2b0f47);"></button>
+    <button class="fw-swatch" data-theme="blue" title="Bleu &amp; Blanc"
+      style="background: radial-gradient(circle at 30% 30%, #3b82f6, #0d1d54);"></button>
+    <button class="fw-swatch" data-theme="gold" title="Or &amp; Bleu nuit"
+      style="background: radial-gradient(circle at 30% 30%, #f5d77f, #101a4e);"></button>
+  </div>
+
+  <script>
+    (function () {
+      const THEMES = {
+        violet: {
+          bgDeep: "#12061e", bgMid: "#2b0f47", bgCore: "#4c1d73",
+          aura1: [147, 51, 234], aura2: [192, 132, 252], aura3: [109, 40, 217],
+          fg0: "#ffffff", fg1: "#f3e8ff", fg2: "#ffffff",
+          spark: [242, 228, 255],
+        },
+        blue: {
+          bgDeep: "#060e28", bgMid: "#102460", bgCore: "#1c3e9a",
+          aura1: [59, 130, 246], aura2: [147, 197, 253], aura3: [37, 99, 235],
+          fg0: "#ffffff", fg1: "#e6f2ff", fg2: "#ffffff",
+          spark: [219, 238, 255],
+        },
+        gold: {
+          bgDeep: "#070c26", bgMid: "#111c52", bgCore: "#1c2d7c",
+          aura1: [212, 175, 86], aura2: [253, 224, 128], aura3: [120, 94, 42],
+          fg0: "#fae194", fg1: "#e6b84c", fg2: "#f5d77f",
+          spark: [255, 228, 148],
+        },
+      };
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let theme = THEMES.violet;
+      let t = prefersReduced ? 6.0 : 0;
+      let lastTs = null;
+      let width = 1, height = 1, dpr = 1;
+
+      // État interactif (souris / tactile)
+      const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false, lastX: 0, lastY: 0 };
+      const clickPulses = []; // { age, x, y }
+      const trailSparks = []; // { x, y, vx, vy, age, life, r }
+      const canopySparks = []; // pollen lumineux émanant de la couronne
+
+      const hero = document.getElementById("hero");
+      const stage = document.getElementById("stage");
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const sacredHalo = document.getElementById("sacred-halo");
+      const sacredPetals = document.getElementById("sacred-petals");
+      const sacredTicks = document.getElementById("sacred-ticks");
+      const pulseLayer = document.getElementById("pulse-layer");
+      const outerRing = document.getElementById("outer-ring");
+      const innerRing = document.getElementById("inner-ring");
+      const cometOuterTail = document.getElementById("comet-outer-tail");
+      const cometInnerTail = document.getElementById("comet-inner-tail");
+      const sparkOuter = document.getElementById("spark-outer");
+      const sparkInner = document.getElementById("spark-inner");
+      const dotsLayer = document.getElementById("dots-layer");
+      const treeSeed = document.getElementById("tree-seed");
+      const treeTrunk = document.getElementById("tree-trunk");
+      const treeLeavesLayer = document.getElementById("tree-leaves");
+      const fawaboGroup = document.getElementById("fawabo-group");
+      const fawaboText = document.getElementById("fawabo-text");
+      const titleBlur = document.getElementById("fw-title-blur");
+      const subGroup = document.getElementById("sub-group");
+      const subText = document.getElementById("sub-text");
+      const lineLeft = document.getElementById("line-left");
+      const lineRight = document.getElementById("line-right");
+      const diamondGroup = document.getElementById("diamond-group");
+      const diamondFlare = document.getElementById("diamond-flare");
+      const sheenRect = document.getElementById("fw-sheen-rect");
+      const sheenText = document.getElementById("sheen-text");
+      const hint = document.getElementById("hint");
+
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+        if (parent) parent.appendChild(n);
+        return n;
+      };
+
+      // Construction géométrie sacrée (fleur céleste à 12 pétales + graduations)
+      for (let i = 0; i < 12; i++) {
+        const deg = i * 30;
+        el("ellipse", {
+          cx: "0", cy: "-176", rx: "28", ry: "62",
+          fill: "none", stroke: "url(#fw-logo-grad)", "stroke-width": "0.65",
+          transform: `rotate(${deg})`,
+        }, sacredPetals);
+      }
+      for (let i = 0; i < 48; i++) {
+        const rad = (i * Math.PI * 2) / 48;
+        const r1 = i % 4 === 0 ? 182 : 187;
+        const r2 = i % 4 === 0 ? 199 : 194;
+        el("line", {
+          x1: (Math.cos(rad) * r1).toFixed(1),
+          y1: (Math.sin(rad) * r1).toFixed(1),
+          x2: (Math.cos(rad) * r2).toFixed(1),
+          y2: (Math.sin(rad) * r2).toFixed(1),
+          stroke: "url(#fw-logo-grad)",
+          "stroke-width": i % 4 === 0 ? "1.1" : "0.6",
+        }, sacredTicks);
+      }
+
+      // Anneaux d'onde de choc
+      const introWave1 = el("circle", { r: 10, fill: "none", stroke: "#ffffff", "stroke-width": 2.4, opacity: 0 }, pulseLayer);
+      const introWave2 = el("circle", { r: 10, fill: "none", stroke: "#e9d5ff", "stroke-width": 1.3, opacity: 0 }, pulseLayer);
+
+      // Longueurs des anneaux officiels
+      const OUTER_R = 166, INNER_R = 148, SEAL_CY = 192;
+      const OUTER_C = 2 * Math.PI * OUTER_R;
+      const INNER_C = 2 * Math.PI * INNER_R;
+      outerRing.setAttribute("stroke-dasharray", OUTER_C);
+      innerRing.setAttribute("stroke-dasharray", INNER_C);
+      const TAIL_O = 115, TAIL_I = 90;
+      cometOuterTail.setAttribute("stroke-dasharray", `${TAIL_O} ${OUTER_C}`);
+      cometInnerTail.setAttribute("stroke-dasharray", `${TAIL_I} ${INNER_C}`);
+
+      // Longueurs des racines et branches
+      const rootMeta = Array.from(document.querySelectorAll("#tree-roots path")).map((p) => {
+        const len = p.getTotalLength();
+        p.setAttribute("stroke-dasharray", len);
+        p.setAttribute("stroke-dashoffset", len);
+        return { el: p, len };
+      });
+      const branchMeta = Array.from(document.querySelectorAll("#tree-branches path")).map((p) => {
+        const len = p.getTotalLength();
+        p.setAttribute("stroke-dasharray", len);
+        p.setAttribute("stroke-dashoffset", len);
+        return { el: p, len };
+      });
+
+      // 72 perles lumineuses autour du sceau
+      const NUM_DOTS = 72;
+      const dots = [];
+      for (let i = 0; i < NUM_DOTS; i++) {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / NUM_DOTS;
+        const c = el("circle", {
+          cx: (400 + 157 * Math.cos(ang)).toFixed(2),
+          cy: (SEAL_CY + 157 * Math.sin(ang)).toFixed(2),
+          r: i % 6 === 0 ? "2.8" : "1.95",
+          fill: "url(#fw-logo-grad)",
+          opacity: "0",
+        }, dotsLayer);
+        dots.push({ el: c, angle: (i * 2 * Math.PI) / NUM_DOTS, baseR: i % 6 === 0 ? 2.8 : 1.95 });
+      }
+
+      // Feuillage symétrique fidèle à l'emblème
+      const leafSpecs = [
+        { x: -70, y: -45, rot: -92, s: 1.05 }, { x: 70, y: -45, rot: 92, s: 1.05 },
+        { x: -58, y: -66, rot: -45, s: 0.96 }, { x: -48, y: -79, rot: -26, s: 1.04 },
+        { x: -35, y: -72, rot: -55, s: 0.88 }, { x: 58, y: -66, rot: 45, s: 0.96 },
+        { x: 48, y: -79, rot: 26, s: 1.04 },   { x: 35, y: -72, rot: 55, s: 0.88 },
+        { x: -29, y: -85, rot: -22, s: 1.04 }, { x: -18, y: -89, rot: -6, s: 1.1 },
+        { x: -11, y: -76, rot: -38, s: 0.86 }, { x: 29, y: -85, rot: 22, s: 1.04 },
+        { x: 18, y: -89, rot: 6, s: 1.1 },     { x: 11, y: -76, rot: 38, s: 0.86 },
+        { x: 0, y: -88, rot: 0, s: 1.14 },     { x: -7, y: -82, rot: -18, s: 0.88 },
+        { x: 7, y: -82, rot: 18, s: 0.88 },
+      ];
+      const leaves = leafSpecs.map((spec, idx) => {
+        const g = el("g", {
+          opacity: "0",
+          transform: `translate(${spec.x} ${spec.y}) rotate(${spec.rot}) scale(0)`,
+        }, treeLeavesLayer);
+        el("path", { d: "M 0 0 C -5.4 -5, -5 -13.5, 0 -18.5 C 5 -13.5, 5.4 -5, 0 0 Z" }, g);
+        return { el: g, ...spec, delay: (Math.abs(spec.x) / 72) * 0.32 + (idx % 3) * 0.04 };
+      });
+
+      // Réseau de constellations (étoiles reliées par des fils de soie lumineux)
+      const stars = Array.from({ length: 54 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.014,
+        vy: -0.008 - Math.random() * 0.018,
+        r: 0.8 + Math.random() * 2.1,
+        depth: 0.35 + Math.random() * 0.85,
+        phase: Math.random() * Math.PI * 2,
+      }));
+
+      // Helpers d'animation fluides
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (time, a, b) => clamp01((time - a) / (b - a));
+      const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+      const easeOutQuint = (p) => 1 - Math.pow(1 - p, 5);
+      const easeInOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+      function applyTheme(name) {
+        theme = THEMES[name];
+        const root = document.documentElement.style;
+        root.setProperty("--fw-bg-deep", theme.bgDeep);
+        root.setProperty("--fw-bg-mid", theme.bgMid);
+        root.setProperty("--fw-bg-core", theme.bgCore);
+        document.getElementById("lg0").setAttribute("stop-color", theme.fg0);
+        document.getElementById("lg1").setAttribute("stop-color", theme.fg1);
+        document.getElementById("lg2").setAttribute("stop-color", theme.fg2);
+        document.getElementById("ll0").setAttribute("stop-color", theme.fg0);
+        document.getElementById("ll1").setAttribute("stop-color", theme.fg1);
+        document.getElementById("lr0").setAttribute("stop-color", theme.fg1);
+        document.getElementById("lr1").setAttribute("stop-color", theme.fg0);
+        introWave1.setAttribute("stroke", theme.fg0);
+        introWave2.setAttribute("stroke", theme.fg1);
+        document.querySelectorAll(".fw-swatch").forEach((s) =>
+          s.classList.toggle("active", s.dataset.theme === name)
+        );
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = hero.clientWidth || window.innerWidth;
+        height = hero.clientHeight || window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function spawnBurst(normX, normY, count) {
+        clickPulses.push({ x: normX, y: normY, age: 0, life: 1.55 });
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = 0.08 + Math.random() * 0.24;
+          trailSparks.push({
+            x: normX, y: normY,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.03,
+            age: 0, life: 0.9 + Math.random() * 0.8,
+            r: 1.2 + Math.random() * 2.6,
+          });
+        }
+      }
+
+      // Interactions souris & tactile
+      function handleMove(clientX, clientY) {
+        const rect = hero.getBoundingClientRect();
+        const nx = (clientX - rect.left) / rect.width;
+        const ny = (clientY - rect.top) / rect.height;
+        pointer.tx = clamp01(nx);
+        pointer.ty = clamp01(ny);
+        pointer.active = true;
+
+        const dist = Math.hypot(clientX - pointer.lastX, clientY - pointer.lastY);
+        if (dist > 14 && trailSparks.length < 140) {
+          pointer.lastX = clientX;
+          pointer.lastY = clientY;
+          trailSparks.push({
+            x: nx, y: ny,
+            vx: (Math.random() - 0.5) * 0.025,
+            vy: -0.02 - Math.random() * 0.035,
+            age: 0, life: 0.65 + Math.random() * 0.55,
+            r: 1.0 + Math.random() * 2.0,
+          });
+        }
+      }
+
+      hero.addEventListener("pointermove", (e) => handleMove(e.clientX, e.clientY));
+      hero.addEventListener("pointerleave", () => {
+        pointer.active = false;
+        pointer.tx = 0.5;
+        pointer.ty = 0.5;
+      });
+      hero.addEventListener("click", (e) => {
+        if (e.target.closest(".fawabo-controls")) return;
+        const rect = hero.getBoundingClientRect();
+        spawnBurst((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height, 26);
+        hint.style.opacity = "0";
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", (e) => {
+        e.stopPropagation();
+        t = 0;
+        canopySparks.length = 0;
+        hint.style.opacity = "1";
+      });
+
+      document.querySelectorAll(".fw-swatch").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          applyTheme(btn.dataset.theme);
+          spawnBurst(0.5, 0.36, 18);
+        });
+      });
+
+      function drawCanvas(time, dt) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Nébuleuse organique mouvante (3 nuages lumineux)
+        const breath = 0.5 + 0.5 * Math.sin(time * 1.15);
+        const clouds = [
+          { x: 0.5 + Math.sin(time * 0.22) * 0.08 + (pointer.x - 0.5) * 0.08, y: 0.38 + Math.cos(time * 0.19) * 0.05, r: 0.46, col: theme.aura1, a: 0.22 + breath * 0.08 },
+          { x: 0.36 + Math.cos(time * 0.18) * 0.12, y: 0.30 + Math.sin(time * 0.25) * 0.07, r: 0.36, col: theme.aura2, a: 0.11 },
+          { x: 0.64 + Math.sin(time * 0.17) * 0.11, y: 0.52 + Math.cos(time * 0.21) * 0.06, r: 0.40, col: theme.aura3, a: 0.18 },
+        ];
+        const env = easeOutCubic(prog(time, 0, 1.3));
+        for (const c of clouds) {
+          const cx = c.x * w, cy = c.y * h, rad = Math.max(w, h) * c.r;
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+          g.addColorStop(0, `rgba(${c.col[0]}, ${c.col[1]}, ${c.col[2]}, ${(c.a * env).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${c.col[0]}, ${c.col[1]}, ${c.col[2]}, 0)`);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Constellations + fils gossamer
+        const [sr, sg, sb] = theme.spark;
+        const maxLinkDist = Math.min(w, h) * 0.16;
+        const starPts = [];
+
+        for (const s of stars) {
+          if (!prefersReduced) {
+            s.x = (s.x + s.vx * dt + 1) % 1;
+            s.y = (s.y + s.vy * dt + 1) % 1;
+          }
+          const px = (s.x + (pointer.x - 0.5) * 0.04 * s.depth) * w;
+          const py = (s.y + (pointer.y - 0.5) * 0.04 * s.depth) * h;
+          const tw = 0.45 + 0.55 * Math.sin(time * 2.1 + s.phase);
+          starPts.push({ px, py, tw, s });
+        }
+
+        ctx.lineWidth = 0.85 * dpr;
+        for (let i = 0; i < starPts.length; i++) {
+          const a = starPts[i];
+          for (let j = i + 1; j < starPts.length; j++) {
+            const b = starPts[j];
+            const dist = Math.hypot(a.px - b.px, a.py - b.py);
+            if (dist < maxLinkDist) {
+              const op = (1 - dist / maxLinkDist) * 0.12 * env;
+              ctx.strokeStyle = `rgba(${sr}, ${sg}, ${sb}, ${op.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(b.px, b.py);
+              ctx.stroke();
+            }
+          }
+          // Lien magnétique vers le curseur
+          if (pointer.active) {
+            const mx = pointer.x * w, my = pointer.y * h;
+            const dMouse = Math.hypot(a.px - mx, a.py - my);
+            if (dMouse < maxLinkDist * 1.15) {
+              const op = (1 - dMouse / (maxLinkDist * 1.15)) * 0.28;
+              ctx.strokeStyle = `rgba(${sr}, ${sg}, ${sb}, ${op.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(mx, my);
+              ctx.stroke();
+            }
+          }
+          // Étoile
+          const rad = a.s.r * dpr;
+          const alpha = (0.28 + 0.52 * a.tw) * env;
+          const sgGrad = ctx.createRadialGradient(a.px, a.py, 0, a.px, a.py, rad * 3.2);
+          sgGrad.addColorStop(0, `rgba(${sr}, ${sg}, ${sb}, ${alpha.toFixed(3)})`);
+          sgGrad.addColorStop(1, `rgba(${sr}, ${sg}, ${sb}, 0)`);
+          ctx.fillStyle = sgGrad;
+          ctx.beginPath();
+          ctx.arc(a.px, a.py, rad * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Pollen lumineux montant doucement depuis la couronne de l'arbre
+        if (!prefersReduced && time > 2.9 && Math.random() < dt * 11 && canopySparks.length < 40) {
+          canopySparks.push({
+            x: 0.5 + (Math.random() - 0.5) * 0.14,
+            y: 0.31 + (Math.random() - 0.5) * 0.08,
+            vx: (Math.random() - 0.5) * 0.015,
+            vy: -0.025 - Math.random() * 0.035,
+            age: 0, life: 1.8 + Math.random() * 1.6,
+            r: 0.9 + Math.random() * 1.8,
+          });
+        }
+        for (let i = canopySparks.length - 1; i >= 0; i--) {
+          const p = canopySparks[i];
+          p.age += dt;
+          if (p.age >= p.life) { canopySparks.splice(i, 1); continue; }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          const k = Math.sin((p.age / p.life) * Math.PI);
+          const px = p.x * w, py = p.y * h, rad = p.r * dpr;
+          const g = ctx.createRadialGradient(px, py, 0, px, py, rad * 3);
+          g.addColorStop(0, `rgba(${sr}, ${sg}, ${sb}, ${(k * 0.72).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${sr}, ${sg}, ${sb}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, rad * 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Étincelles du curseur et des bursts au clic
+        for (let i = trailSparks.length - 1; i >= 0; i--) {
+          const p = trailSparks[i];
+          p.age += dt;
+          if (p.age >= p.life) { trailSparks.splice(i, 1); continue; }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          const k = 1 - p.age / p.life;
+          const px = p.x * w, py = p.y * h, rad = p.r * dpr;
+          const g = ctx.createRadialGradient(px, py, 0, px, py, rad * 3.4);
+          g.addColorStop(0, `rgba(255,255,255,${(k * 0.88).toFixed(3)})`);
+          g.addColorStop(0.4, `rgba(${theme.aura2[0]}, ${theme.aura2[1]}, ${theme.aura2[2]}, ${(k * 0.45).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${theme.aura2[0]}, ${theme.aura2[1]}, ${theme.aura2[2]}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, rad * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Ondes de choc lumineuses au clic
+        for (let i = clickPulses.length - 1; i >= 0; i--) {
+          const cp = clickPulses[i];
+          cp.age += dt;
+          if (cp.age >= cp.life) { clickPulses.splice(i, 1); continue; }
+          const p = easeOutCubic(cp.age / cp.life);
+          const rad = (24 + p * Math.min(w, h) * 0.42);
+          ctx.strokeStyle = `rgba(${sr}, ${sg}, ${sb}, ${((1 - p) * 0.55).toFixed(3)})`;
+          ctx.lineWidth = (2.6 * (1 - p) + 0.5) * dpr;
+          ctx.beginPath();
+          ctx.arc(cp.x * w, cp.y * h, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      function updateSVG(time) {
+        // Parallaxe 3D magnétique sur la scène
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
+        if (!prefersReduced) {
+          const rx = (0.5 - pointer.y) * 8;
+          const ry = (pointer.x - 0.5) * 10;
+          const tx = (pointer.x - 0.5) * 12;
+          const ty = (pointer.y - 0.5) * 8;
+          stage.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        }
+
+        // 1. Géométrie sacrée rotative
+        const haloIn = easeOutCubic(prog(time, 0.2, 2.2));
+        sacredHalo.setAttribute("opacity", (haloIn * 0.85).toFixed(3));
+        sacredHalo.setAttribute("transform", `translate(400, ${SEAL_CY}) rotate(${(time * 4.5).toFixed(2)}) scale(${(0.76 + 0.24 * haloIn).toFixed(3)})`);
+        sacredPetals.setAttribute("transform", `rotate(${(-time * 7.2).toFixed(2)})`);
+
+        // 2. Graine de lumière initiale + doubles ondes d'énergie
+        const pSeed = prog(time, 0.05, 0.9);
+        if (pSeed > 0 && pSeed < 1) {
+          const sScale = Math.sin(pSeed * Math.PI);
+          treeSeed.setAttribute("opacity", (sScale * 0.95).toFixed(3));
+          treeSeed.setAttribute("r", (4 + sScale * 14).toFixed(1));
+        } else {
+          treeSeed.setAttribute("opacity", "0");
+        }
+
+        const pW1 = prog(time, 0.25, 2.1);
+        introWave1.setAttribute("r", (12 + easeOutCubic(pW1) * 195).toFixed(1));
+        introWave1.setAttribute("opacity", (pW1 > 0 && pW1 < 1 ? (1 - pW1) * 0.45 : 0).toFixed(3));
+
+        const pW2 = prog(time, 1.55, 3.6);
+        introWave2.setAttribute("r", (16 + easeOutCubic(pW2) * 230).toFixed(1));
+        introWave2.setAttribute("opacity", (pW2 > 0 && pW2 < 1 ? (1 - pW2) * 0.36 : 0).toFixed(3));
+
+        // 3. Double anneau + comètes à traînée lumineuse
+        const pO = easeInOutCubic(prog(time, 0.3, 1.95));
+        outerRing.setAttribute("stroke-dashoffset", (OUTER_C * (1 - pO)).toFixed(2));
+        if (pO > 0.02 && pO < 0.985) {
+          const ang = -Math.PI / 2 + pO * Math.PI * 2;
+          sparkOuter.setAttribute("cx", (400 + OUTER_R * Math.cos(ang)).toFixed(2));
+          sparkOuter.setAttribute("cy", (SEAL_CY + OUTER_R * Math.sin(ang)).toFixed(2));
+          const fade = 1 - Math.max(0, (pO - 0.86) / 0.14);
+          sparkOuter.setAttribute("opacity", fade.toFixed(3));
+          cometOuterTail.setAttribute("stroke-dashoffset", (-(pO * OUTER_C - TAIL_O)).toFixed(2));
+          cometOuterTail.setAttribute("opacity", (fade * 0.65).toFixed(3));
+        } else {
+          sparkOuter.setAttribute("opacity", "0");
+          cometOuterTail.setAttribute("opacity", "0");
+        }
+
+        const pI = easeInOutCubic(prog(time, 0.5, 2.05));
+        innerRing.setAttribute("stroke-dashoffset", (-INNER_C * (1 - pI)).toFixed(2));
+        if (pI > 0.02 && pI < 0.985) {
+          const ang = -Math.PI / 2 - pI * Math.PI * 2;
+          sparkInner.setAttribute("cx", (400 + INNER_R * Math.cos(ang)).toFixed(2));
+          sparkInner.setAttribute("cy", (SEAL_CY + INNER_R * Math.sin(ang)).toFixed(2));
+          const fade = 1 - Math.max(0, (pI - 0.86) / 0.14);
+          sparkInner.setAttribute("opacity", (fade * 0.88).toFixed(3));
+          cometInnerTail.setAttribute("stroke-dashoffset", (pI * INNER_C).toFixed(2));
+          cometInnerTail.setAttribute("opacity", (fade * 0.52).toFixed(3));
+        } else {
+          sparkInner.setAttribute("opacity", "0");
+          cometInnerTail.setAttribute("opacity", "0");
+        }
+
+        // 4. Allumage en vague des 72 perles + halo orbital continu
+        const dotWave = prog(time, 1.0, 2.6) * (Math.PI * 2 + 0.5);
+        const orbit = ((time - 2.6) * 1.25) % (Math.PI * 2);
+        for (const d of dots) {
+          if (time < 2.6) {
+            const op = clamp01((dotWave - d.angle) / 0.25);
+            d.el.setAttribute("opacity", op.toFixed(3));
+            const pop = op > 0.1 && op < 0.95 ? 1.45 : 1;
+            d.el.setAttribute("r", (d.baseR * pop).toFixed(2));
+          } else {
+            let diff = Math.abs(d.angle - orbit);
+            if (diff > Math.PI) diff = Math.PI * 2 - diff;
+            const pulse = Math.exp(-(diff * diff) / 0.28);
+            d.el.setAttribute("opacity", (0.68 + 0.32 * pulse).toFixed(3));
+            d.el.setAttribute("r", (d.baseR * (1 + 0.42 * pulse)).toFixed(2));
+          }
+        }
+
+        // 5. Pousse organique de l'arbre sacré
+        const pTrunk = easeOutCubic(prog(time, 1.25, 2.15));
+        treeTrunk.setAttribute("opacity", pTrunk.toFixed(3));
+        treeTrunk.setAttribute("transform", `translate(0 ${(1 - pTrunk) * 20}) scale(1 ${(0.3 + 0.7 * pTrunk).toFixed(3)})`);
+
+        const pRoots = easeOutCubic(prog(time, 1.45, 2.45));
+        rootMeta.forEach((rm) => rm.el.setAttribute("stroke-dashoffset", (rm.len * (1 - pRoots)).toFixed(2)));
+
+        const pBranches = easeOutCubic(prog(time, 1.75, 2.95));
+        branchMeta.forEach((bm) => bm.el.setAttribute("stroke-dashoffset", (bm.len * (1 - pBranches)).toFixed(2)));
+
+        for (const lf of leaves) {
+          const pl = easeOutCubic(prog(time, 2.25 + lf.delay, 3.25 + lf.delay));
+          const breatheLeaf = time > 3.4 ? 1 + 0.045 * Math.sin(time * 2.2 + lf.x * 0.08) : 1;
+          lf.el.setAttribute("opacity", pl.toFixed(3));
+          lf.el.setAttribute("transform", `translate(${lf.x} ${lf.y}) rotate(${lf.rot}) scale(${(pl * lf.s * breatheLeaf).toFixed(3)})`);
+        }
+
+        // 6. Révélation cinématique de FAWABO (blur -> net + tracking)
+        const pF = easeOutQuint(prog(time, 2.6, 4.0));
+        fawaboGroup.setAttribute("opacity", pF.toFixed(3));
+        fawaboGroup.setAttribute("transform", `translate(0 ${((1 - pF) * 20).toFixed(2)})`);
+        const tracking = 0.28 - 0.14 * pF;
+        fawaboText.setAttribute("letter-spacing", `${tracking.toFixed(3)}em`);
+        sheenText.setAttribute("letter-spacing", `${tracking.toFixed(3)}em`);
+        titleBlur.setAttribute("stdDeviation", ((1 - pF) * 7.5).toFixed(2));
+
+        // 7. Losange anamorphique + déploiement des lignes
+        const pD = easeOutCubic(prog(time, 3.4, 4.1));
+        diamondGroup.setAttribute("opacity", pD.toFixed(3));
+        diamondGroup.setAttribute("transform", `translate(400, 496) scale(${pD.toFixed(3)})`);
+
+        const pFlare = prog(time, 3.4, 4.45);
+        const flare = pFlare > 0 && pFlare < 1 ? Math.sin(pFlare * Math.PI) : 0;
+        diamondFlare.setAttribute("opacity", (flare * 0.92).toFixed(3));
+        diamondFlare.setAttribute("transform", `translate(400, 496) scale(${(0.35 + flare * 0.95).toFixed(3)}, ${(0.6 + flare * 0.45).toFixed(3)})`);
+
+        const pL = easeOutCubic(prog(time, 3.55, 4.65));
+        lineLeft.setAttribute("x2", (380 - pL * 215).toFixed(1));
+        lineRight.setAttribute("x2", (420 + pL * 215).toFixed(1));
+
+        // 8. Sous-titre SPIRITUALISTE
+        const pS = easeOutCubic(prog(time, 3.95, 5.05));
+        subGroup.setAttribute("opacity", pS.toFixed(3));
+        subGroup.setAttribute("transform", `translate(0 ${((1 - pS) * 12).toFixed(2)})`);
+        subText.setAttribute("letter-spacing", `${(0.46 - 0.12 * pS).toFixed(3)}em`);
+
+        // 9. Reflet spéculaire périodique infini (toutes les 5.5s après l'intro)
+        const sheenCycle = time < 3.6 ? -1 : ((time - 3.6) % 5.5) / 1.45;
+        if (sheenCycle >= 0 && sheenCycle <= 1) {
+          sheenRect.setAttribute("x", (-360 + sheenCycle * 1420).toFixed(1));
+        } else {
+          sheenRect.setAttribute("x", "-420");
+        }
+      }
+
+      function loop(ts) {
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (!prefersReduced) t += dt;
+        drawCanvas(t, dt);
+        updateSVG(t);
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

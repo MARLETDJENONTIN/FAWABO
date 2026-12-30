@@ -10,8 +10,6 @@ import {
 import {
   IMG_BOUTIQUE_COFFRET,
   IMG_BOUTIQUE_ELIXIR,
-  IMG_HERO,
-  IMG_LOGO,
   IMG_PARFUMS,
   IMG_SAVONS,
   REMEDIES_CATALOG,
@@ -19,6 +17,7 @@ import {
 import type { ConsultationType, PageId, RemedyItem } from '../types';
 import { AnimatedAccordion } from './AnimatedAccordion';
 import { CopyButton } from './CopyButton';
+import { FawaboAnimatedHero } from './FawaboAnimatedHero';
 import { ResilientImage } from './ResilientImage';
 import {
   WHATSAPP_NUMBER_DISPLAY,
@@ -219,120 +218,105 @@ export function HomePage({
 
   return (
     <div className="bg-[var(--bg)] text-[var(--text)]">
-      {/* 1. Hero Plein Écran Obsidian #1B0F3A + Accent Crimson #6D28D9 (style autokompetenz.com) */}
-      <section className="relative bg-ak-obsidian text-white overflow-hidden">
-        <ResilientImage
-          src={IMG_HERO}
-          alt="Sanctuaire Spirituel FAWABO"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1B0F3A] via-[#261452]/88 to-[#1B0F3A]/50"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1B0F3A] via-transparent to-[#1B0F3A]/40"
-        />
+      {/* 1. Hero Animé Interactif Violet & Blanc (Nébuleuse + Constellations + Emblème sacré SVG) */}
+      <FawaboAnimatedHero>
+        {(emblem, replayButton) => (
+          <>
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 lg:pt-16 lg:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-6 flex flex-col items-start">
+                <div className="inline-flex items-center gap-2.5 bg-white/10 border border-white/25 rounded px-4 py-1.5 mb-6">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#C4B5FD] shrink-0"
+                  />
+                  <span className="text-[11px] font-bold tracking-[0.28em] uppercase text-white/95">
+                    Sanctuaire Spirituel · Maître FAWABO
+                  </span>
+                </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-12 lg:pt-20 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <div className="inline-flex items-center gap-2.5 bg-white/10 border border-white/25 rounded px-4 py-1.5 mb-7">
-              <span
-                aria-hidden="true"
-                className="w-1.5 h-1.5 rounded-full bg-[#C4B5FD] shrink-0"
-              />
-              <span className="text-[11px] font-bold tracking-[0.28em] uppercase text-white/95">
-                Sanctuaire Spirituel · Maître FAWABO
-              </span>
+                <h1 className="font-display font-black text-[clamp(42px,6vw,78px)] leading-[0.98] tracking-[-0.03em] mb-5">
+                  <span className="block text-white">Sanctuaire</span>
+                  <span className="block text-[#C4B5FD]">FAWABO</span>
+                  <span className="block text-white">Fa &amp; BO</span>
+                </h1>
+
+                <p className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed mb-8">
+                  Consultation des 16 signes majeurs et 256 signes associés,
+                  phytothérapie traditionnelle et rituels sur mesure — tarifs
+                  discutés en privé, 7j/7.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('catalogue')}
+                    className="btn-primary"
+                  >
+                    <span>Découvrir nos préparations</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('services')}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border-[1.5px] border-white/35 bg-white/5 text-white hover:bg-white hover:text-[#1B0F3A] text-[13px] font-semibold tracking-[0.06em] uppercase transition-all cursor-pointer"
+                  >
+                    <span>Nos services</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Emblème Officiel Animé FAWABO SPIRITUALISTE */}
+              <div className="lg:col-span-6 flex flex-col items-center justify-center gap-3">
+                {emblem}
+                <div className="flex items-center gap-3 text-[11px] tracking-[0.16em] uppercase text-white/55">
+                  <span className="hidden sm:inline">
+                    Cliquez pour faire rayonner l’emblème
+                  </span>
+                  {replayButton}
+                </div>
+              </div>
             </div>
 
-            <h1 className="font-display font-black text-[clamp(44px,6.5vw,84px)] leading-[0.98] tracking-[-0.03em] mb-6">
-              <span className="block text-white">Sanctuaire</span>
-              <span className="block text-[#C4B5FD]">FAWABO</span>
-              <span className="block text-white">Fa &amp; BO</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed mb-9">
-              Consultation des 16 signes majeurs et 256 signes associés,
-              phytothérapie traditionnelle et rituels sur mesure — tarifs
-              discutés en privé, 7j/7.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => scrollToSection('catalogue')}
-                className="btn-primary"
-              >
-                <span>Découvrir nos préparations</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('services')}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border-[1.5px] border-white/35 bg-white/5 text-white hover:bg-white hover:text-[#1B0F3A] text-[13px] font-semibold tracking-[0.06em] uppercase transition-all cursor-pointer"
-              >
-                <span>Nos services</span>
-              </button>
+            {/* Barre de statistiques translucide en bas du Hero */}
+            <div className="relative z-10 border-t border-white/15 bg-[#12061e]/72 backdrop-blur-md">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+                <div className="py-5 px-4 text-center md:text-left">
+                  <span className="block font-display font-black text-2xl sm:text-3xl text-white tabular-nums">
+                    16 &amp; 256
+                  </span>
+                  <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
+                    Signes sacrés du Fa
+                  </span>
+                </div>
+                <div className="py-5 px-4 text-center md:text-left">
+                  <span className="block font-display font-black text-2xl sm:text-3xl text-[#C4B5FD] tabular-nums">
+                    4.9★
+                  </span>
+                  <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
+                    Satisfaction vérifiée
+                  </span>
+                </div>
+                <div className="py-5 px-4 text-center md:text-left border-t md:border-t-0 border-white/10">
+                  <span className="block font-display font-black text-2xl sm:text-3xl text-white tabular-nums">
+                    100%
+                  </span>
+                  <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
+                    Discrétion garantie
+                  </span>
+                </div>
+                <div className="py-5 px-4 text-center md:text-left border-t md:border-t-0 border-white/10">
+                  <span className="block font-display font-black text-2xl sm:text-3xl text-white tabular-nums">
+                    7j/7
+                  </span>
+                  <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
+                    07h00 — 19h00
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Emblème Officiel FAWABO mis en valeur */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="p-3 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm shadow-2xl max-w-sm w-full relative">
-              <div
-                aria-hidden="true"
-                className="absolute -top-px left-8 right-8 h-[2px] bg-[#C4B5FD]"
-              />
-              <img
-                src={IMG_LOGO}
-                alt="Emblème officiel FAWABO Spiritualiste"
-                referrerPolicy="no-referrer"
-                className="w-full rounded-xl object-cover"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Barre de statistiques translucide en bas du Hero */}
-        <div className="relative z-10 border-t border-white/15 bg-[#160B33]/80 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
-            <div className="py-5 px-4 text-center md:text-left">
-              <span className="block font-display font-black text-2xl sm:text-3xl text-white tabular-nums">
-                16 &amp; 256
-              </span>
-              <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
-                Signes sacrés du Fa
-              </span>
-            </div>
-            <div className="py-5 px-4 text-center md:text-left">
-              <span className="block font-display font-black text-2xl sm:text-3xl text-[#C4B5FD] tabular-nums">
-                4.9★
-              </span>
-              <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
-                Satisfaction vérifiée
-              </span>
-            </div>
-            <div className="py-5 px-4 text-center md:text-left border-t md:border-t-0 border-white/10">
-              <span className="block font-display font-black text-2xl sm:text-3xl text-white tabular-nums">
-                100%
-              </span>
-              <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
-                Discrétion garantie
-              </span>
-            </div>
-            <div className="py-5 px-4 text-center md:text-left border-t md:border-t-0 border-white/10">
-              <span className="block font-display font-black text-2xl sm:text-3xl text-white tabular-nums">
-                7j/7
-              </span>
-              <span className="block text-[11px] uppercase tracking-[0.14em] text-white/65 mt-0.5 font-semibold">
-                07h00 — 19h00
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+          </>
+        )}
+      </FawaboAnimatedHero>
 
       {/* 2. Comment ça marche (5 étapes sur fond clair #F8F6FD / dark #1B0F3A) */}
       <section id="etapes" className="py-20 sm:py-24 bg-[var(--bg)] border-b border-[var(--border)]">
