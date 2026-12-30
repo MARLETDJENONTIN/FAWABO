@@ -204,6 +204,7 @@ export default function App() {
               <HomePage
                 onNavigatePage={handleNavigatePage}
                 onStartConsultation={handleBookConsultation}
+                onAddToCart={handleAddToCart}
               />
             )}
 
@@ -293,7 +294,7 @@ export default function App() {
             onNavigatePage={handleNavigatePage}
           />
 
-          <WhatsAppButton />
+          <WhatsAppButton onNavigatePage={handleNavigatePage} />
 
           <Toaster
             position="bottom-left"
@@ -303,11 +304,11 @@ export default function App() {
             toastOptions={{
               classNames: {
                 toast:
-                  'bg-white text-[#2F1C6A] border border-[#673DE6]/30 shadow-xl shadow-[#673DE6]/15 rounded-2xl font-sans',
-                title: 'text-sm font-bold text-[#2F1C6A]',
-                description: 'text-xs text-[#673DE6]',
-                success: 'border-[#673DE6]',
-                error: 'border-[#2F1C6A]',
+                  'bg-ak-obsidian text-white border border-ak-red/50 shadow-2xl rounded-xl font-sans',
+                title: 'text-sm font-bold text-white',
+                description: 'text-xs text-white/75',
+                success: 'border-[#16A34A]',
+                error: 'border-ak-red',
               },
             }}
           />

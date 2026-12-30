@@ -138,7 +138,7 @@ export function LoveSanctuarySection({
               <button
                 type="button"
                 onClick={onSelectLoveConsultation}
-                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#673DE6] text-white text-xs sm:text-sm font-medium hover:bg-[#2F1C6A] transition-colors text-center cursor-pointer min-h-[44px]"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#6D28D9] text-white text-xs sm:text-sm font-medium hover:bg-[#5B21B6] transition-colors text-center cursor-pointer min-h-[44px]"
               >
                 Demander une étude amoureuse
               </button>
@@ -168,7 +168,7 @@ export function LoveSanctuarySection({
               return (
                 <article
                   key={item.id}
-                  className="bg-[#673DE6]/[0.02] rounded-xl border border-[#673DE6]/15 hover:border-[#673DE6] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
+                  className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] hover:border-[#6D28D9] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs">
@@ -237,8 +237,8 @@ export function LoveSanctuarySection({
                       onClick={() => onAddToCart(item)}
                       className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${
                         inCart
-                          ? 'bg-[#673DE6]/10 text-[#673DE6] border border-[#673DE6]'
-                          : 'bg-[#673DE6] text-white hover:bg-[#2F1C6A]'
+                          ? 'bg-[var(--red-bg)] text-[#6D28D9] border border-[#6D28D9]'
+                          : 'bg-[#6D28D9] text-white hover:bg-[#5B21B6]'
                       }`}
                     >
                       {inCart ? (
@@ -285,7 +285,7 @@ export function LoveSanctuarySection({
                 <button
                   type="button"
                   onClick={() => onAddToCart(marriagePerfume)}
-                  className="px-5 py-2.5 rounded-lg bg-white text-[#673DE6] border border-[#673DE6]/25 text-xs font-medium hover:bg-[#673DE6] hover:text-white transition-colors cursor-pointer min-h-[42px]"
+                  className="px-5 py-2.5 rounded-lg bg-[var(--bg-card)] text-[#6D28D9] border border-[var(--border)] text-xs font-medium hover:bg-[#6D28D9] hover:text-white transition-colors cursor-pointer min-h-[42px]"
                 >
                   {cartIds.has(marriagePerfume.id)
                     ? 'Ajouté ✓'
@@ -297,7 +297,7 @@ export function LoveSanctuarySection({
         </div>
       </section>
 
-      {/* Déroulement en 4 étapes (cartes violettes à reflet blanc) + FAQ */}
+      {/* Déroulement en 4 étapes (cartes bleu nuit à reflet or) + FAQ */}
       <section className="py-14 lg:py-16 bg-[var(--surface-1)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="space-y-6">
@@ -314,7 +314,7 @@ export function LoveSanctuarySection({
               {LOVE_STEPS.map((st) => (
                 <SpotlightCard
                   key={st.step}
-                  className="bg-[#673DE6] text-white border border-[#673DE6] rounded-xl p-5 flex flex-col justify-between gap-3"
+                  className="bg-[#6D28D9] text-white border border-[#6D28D9] rounded-xl p-5 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-2">
                     <p className="font-mono text-[10px] uppercase tracking-wider text-white/75">

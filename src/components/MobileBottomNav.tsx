@@ -25,7 +25,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Navigation rapide mobile"
-      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#673DE6]/18"
+      className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--bg-nav)] backdrop-blur-md border-t border-[var(--border)]"
     >
       <div className="grid grid-cols-5 h-14 max-w-md mx-auto">
         {MOBILE_TABS.map(({ pageId, label, Icon }) => {
@@ -36,14 +36,16 @@ export function MobileBottomNav({
               type="button"
               onClick={() => onNavigatePage(pageId)}
               aria-current={isCurrent ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                isCurrent ? 'text-[#673DE6]' : 'text-[#2F1C6A]/55'
+              className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                isCurrent
+                  ? 'text-ak-red'
+                  : 'text-[var(--text-3)] hover:text-[var(--text)]'
               }`}
             >
               {isCurrent && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-3 h-[2px] bg-[#673DE6]"
+                  className="absolute top-0 inset-x-3 h-[2px] bg-ak-red rounded-b-full"
                 />
               )}
               <Icon className="w-4 h-4" />

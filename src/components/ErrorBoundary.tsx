@@ -26,11 +26,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[var(--surface-2)] text-[var(--light)] flex items-center justify-center px-6 py-16">
-          <div className="max-w-lg w-full bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-lg shadow-[#673DE6]/10 p-8 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-soft)]">
+          <div className="max-w-lg w-full bg-[var(--surface-1)] rounded-2xl border border-[var(--hairline)] shadow-[var(--shadow-md)] p-8 space-y-5">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ak-red">
               Sanctuaire FAWABO · Interruption
             </p>
-            <h1 className="text-2xl font-bold text-[var(--light)]">
+            <h1 className="text-2xl font-display font-bold text-[var(--light)]">
               Une erreur technique s’est produite
             </h1>
             <p className="text-sm text-[var(--muted)] leading-relaxed">
@@ -42,7 +42,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-3 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+              className="btn-primary"
             >
               Recharger le site
             </button>

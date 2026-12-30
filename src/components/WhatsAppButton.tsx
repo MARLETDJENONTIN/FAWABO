@@ -1,3 +1,8 @@
+import { MessageCircle, X } from 'lucide-react';
+import { useState } from 'react';
+import { IMG_LOGO } from '../data/catalog';
+import type { PageId } from '../types';
+
 export const WHATSAPP_NUMBER_RAW = '22968139747';
 export const WHATSAPP_NUMBER_DISPLAY = '+229 68 13 97 47';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER_RAW}?text=${encodeURIComponent(
@@ -17,20 +22,112 @@ export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) 
   );
 }
 
-export function WhatsAppButton() {
+interface WhatsAppButtonProps {
+  onNavigatePage?: (page: PageId) => void;
+}
+
+export function WhatsAppButton({ onNavigatePage }: WhatsAppButtonProps) {
+  const [open, setOpen] = useState(false);
+
+  const handleQuickNav = (page: PageId) => {
+    setOpen(false);
+    if (onNavigatePage) {
+      onNavigatePage(page);
+    }
+  };
+
   return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Contacter Maître FAWABO sur WhatsApp (${WHATSAPP_NUMBER_DISPLAY})`}
-      title={`WhatsApp : ${WHATSAPP_NUMBER_DISPLAY}`}
-      className="fixed bottom-[72px] md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2.5 h-12 sm:h-14 px-3.5 sm:px-5 rounded-full bg-[#673DE6] hover:bg-[#5025D1] text-white border-2 border-white shadow-xl shadow-[#2F1C6A]/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F1C6A]"
-    >
-      <WhatsAppIcon className="w-6 h-6 shrink-0" />
-      <span className="hidden sm:inline text-xs font-bold tracking-wide whitespace-nowrap">
-        {WHATSAPP_NUMBER_DISPLAY}
-      </span>
-    </a>
+    <div className="fixed bottom-[74px] md:bottom-7 right-4 sm:right-7 z-40 flex flex-col items-end gap-3">
+      {open && (
+        <div
+          role="dialog"
+          aria-label="Assistant rapide Sanctuaire FAWABO"
+          className="w-[300px] sm:w-[340px] rounded-2xl bg-[var(--bg-card)] border border-[var(--border-2)] shadow-[var(--shadow-xl)] overflow-hidden"
+        >
+          <div className="p-4 bg-ak-obsidian text-white flex items-center justify-between border-b border-white/10">
+            <div className="flex items-center gap-3">
+              <img
+                src={IMG_LOGO}
+                alt="Icône FAWABO"
+                referrerPolicy="no-referrer"
+                className="w-9 h-9 rounded-lg object-cover border border-ak-red/50"
+              />
+              <div>
+                <span className="block font-display font-bold text-sm leading-tight">
+                  Sanctuaire FAWABO
+                </span>
+                <span className="block text-[11px] text-[#22C55E] font-mono tabular-nums mt-0.5">
+                  ● 7j/7 · 07h00 — 19h00
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Fermer l’assistant"
+              className="text-white/70 hover:text-white p-1 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="p-4 flex flex-col gap-3">
+            <p className="text-xs text-[var(--text-2)] leading-relaxed">
+              Comment Maître FAWABO peut-il vous accompagner aujourd’hui ?
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => handleQuickNav('consultation')}
+                className="px-3 py-1.5 rounded-lg bg-[var(--bg-card2)] border border-[var(--border)] text-[var(--text)] text-[11px] font-bold hover:border-ak-red hover:text-ak-red transition-colors cursor-pointer"
+              >
+                Horaires
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickNav('consultation')}
+                className="px-3 py-1.5 rounded-lg bg-[var(--bg-card2)] border border-[var(--border)] text-[var(--text)] text-[11px] font-bold hover:border-ak-red hover:text-ak-red transition-colors cursor-pointer"
+              >
+                Rendez-vous
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickNav('boutique')}
+                className="px-3 py-1.5 rounded-lg bg-[var(--bg-card2)] border border-[var(--border)] text-[var(--text)] text-[11px] font-bold hover:border-ak-red hover:text-ak-red transition-colors cursor-pointer"
+              >
+                Catalogue
+              </button>
+            </div>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 px-4 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4 shrink-0" />
+              <span className="font-mono tabular-nums">{WHATSAPP_NUMBER_DISPLAY}</span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-label={`Contacter Maître FAWABO sur WhatsApp (${WHATSAPP_NUMBER_DISPLAY})`}
+        className="chat-btn"
+      >
+        {open ? (
+          <X className="w-6 h-6" />
+        ) : (
+          <MessageCircle className="w-6 h-6" />
+        )}
+        {!open && (
+          <span aria-hidden="true" className="chat-notif">
+            1
+          </span>
+        )}
+      </button>
+    </div>
   );
 }

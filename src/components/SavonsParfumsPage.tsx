@@ -166,7 +166,7 @@ export function SavonsParfumsPage({
             <div
               role="tablist"
               aria-label="Filtrer savons et parfums"
-              className="flex md:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-[#673DE6]/[0.04] rounded-lg border border-[#673DE6]/15 w-full md:w-auto"
+              className="flex md:inline-flex overflow-x-auto no-scrollbar items-center gap-1 p-1 bg-[var(--bg)] rounded-lg border border-[var(--border)] w-full md:w-auto"
             >
               {[
                 { id: 'all' as FilterTab, label: 'Tout afficher (11)' },
@@ -183,8 +183,8 @@ export function SavonsParfumsPage({
                     onClick={() => setFilter(tab.id)}
                     className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#673DE6] text-white'
-                        : 'text-[#5025D1] hover:text-[#2F1C6A]'
+                        ? 'bg-[#6D28D9] text-white'
+                        : 'text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     {tab.label}
@@ -200,7 +200,7 @@ export function SavonsParfumsPage({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Rechercher un savon, parfum, plante..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-[#673DE6]/20 text-base sm:text-sm text-[#2F1C6A] placeholder:text-[#5025D1]/50 focus:border-[#673DE6] focus:outline-none"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-base sm:text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[#6D28D9] focus:outline-none"
               />
             </div>
           </div>
@@ -304,7 +304,7 @@ export function SavonsParfumsPage({
                   setSearch('');
                   setFilter('all');
                 }}
-                className="px-6 py-2.5 rounded-lg bg-[#673DE6] text-white text-xs font-medium hover:bg-[#2F1C6A] cursor-pointer"
+                className="px-6 py-2.5 rounded-lg bg-[#6D28D9] text-white text-xs font-medium hover:bg-[#5B21B6] cursor-pointer"
               >
                 Tout réafficher
               </button>
@@ -377,7 +377,7 @@ export function SavonsParfumsPage({
                       <button
                         type="button"
                         onClick={() => handleAddSynergy(soap.id, perfume.id)}
-                        className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-white text-[#673DE6] border border-[#673DE6]/25 text-xs font-medium hover:bg-[#673DE6] hover:text-white transition-colors cursor-pointer text-center min-h-[42px]"
+                        className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[var(--bg-card)] text-[#6D28D9] border border-[var(--border)] text-xs font-medium hover:bg-[#6D28D9] hover:text-white transition-colors cursor-pointer text-center min-h-[42px]"
                       >
                         Sélectionner le duo
                       </button>
@@ -404,7 +404,7 @@ export function SavonsParfumsPage({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDetailItem(null)}
-            className="fixed inset-0 z-50 bg-[#2F1C6A]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-50 bg-[#1A1033]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="sp-modal-title"
@@ -496,7 +496,7 @@ export function SavonsParfumsPage({
                     onAddToCart(detailItem);
                     setDetailItem(null);
                   }}
-                  className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#673DE6] text-white text-xs font-medium hover:bg-[#2F1C6A] text-center cursor-pointer min-h-[44px]"
+                  className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#6D28D9] text-white text-xs font-medium hover:bg-[#5B21B6] text-center cursor-pointer min-h-[44px]"
                 >
                   Ajouter à ma sélection
                 </button>
@@ -521,7 +521,7 @@ function DetailedRemedyCard({
   onOpenDetail: () => void;
 }) {
   return (
-    <article className="h-full bg-[#673DE6]/[0.02] rounded-xl border border-[#673DE6]/15 hover:border-[#673DE6] p-5 sm:p-7 flex flex-col justify-between gap-5 transition-colors duration-200">
+    <article className="h-full bg-[var(--bg-card)] rounded-xl border border-[var(--border)] hover:border-[#6D28D9] p-5 sm:p-7 flex flex-col justify-between gap-5 transition-colors duration-200">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
           <span className="font-semibold text-[var(--gold-soft)]">
@@ -589,7 +589,7 @@ function DetailedRemedyCard({
           <button
             type="button"
             onClick={onOpenDetail}
-            className="px-4 py-2 rounded-lg text-xs font-semibold text-[#673DE6] border border-[#673DE6]/25 bg-white hover:bg-[#673DE6]/[0.06] transition-colors text-center cursor-pointer min-h-[40px]"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-[#6D28D9] border border-[var(--border)] bg-[var(--bg-card)] hover:bg-[var(--red-bg)] transition-colors text-center cursor-pointer min-h-[40px]"
           >
             Fiche complète
           </button>
@@ -599,8 +599,8 @@ function DetailedRemedyCard({
             onClick={onAdd}
             className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer min-h-[40px] ${
               inCart
-                ? 'bg-[#673DE6]/10 text-[#673DE6] border border-[#673DE6]'
-                : 'bg-[#673DE6] text-white hover:bg-[#2F1C6A]'
+                ? 'bg-[var(--red-bg)] text-[#6D28D9] border border-[#6D28D9]'
+                : 'bg-[#6D28D9] text-white hover:bg-[#5B21B6]'
             }`}
           >
             {inCart ? (

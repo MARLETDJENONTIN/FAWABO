@@ -125,16 +125,16 @@ export function HomeSectionsDirectory({
   onNavigatePage,
 }: HomeSectionsDirectoryProps) {
   return (
-    <section id="sections" className="py-16 sm:py-24 bg-white text-[#2F1C6A]">
+    <section id="sections" className="py-16 sm:py-24 bg-[var(--bg-card)] text-[var(--text)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#673DE6]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6D28D9]">
             Toutes nos spécialités
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2F1C6A] tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
             Explorez chaque espace du Sanctuaire FAWABO
           </h2>
-          <p className="text-sm sm:text-base text-[#2F1C6A]/75 leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--text)]/75 leading-relaxed">
             Chaque domaine dispose d’une page détaillée avec compositions,
             protocoles précis et prise de rendez-vous directe.
           </p>
@@ -152,14 +152,14 @@ export function HomeSectionsDirectory({
                 delay: Math.min(index, 8) * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group bg-white rounded-2xl border border-[#673DE6]/18 hover:border-[#673DE6] hover:shadow-xl hover:shadow-[#2F1C6A]/10 overflow-hidden flex flex-col justify-between transition-all duration-200"
+              className="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] hover:border-[#6D28D9] hover:shadow-xl hover:shadow-[#1A1033]/10 overflow-hidden flex flex-col justify-between transition-all duration-200"
             >
               <div>
                 {card.image && (
                   <button
                     type="button"
                     onClick={() => onNavigatePage(card.pageId)}
-                    className="block w-full aspect-[16/9] overflow-hidden bg-[#673DE6]/[0.06] border-b border-[#673DE6]/12 cursor-pointer"
+                    className="block w-full aspect-[16/9] overflow-hidden bg-[var(--red-bg)] border-b border-[var(--border)] cursor-pointer"
                     aria-label={`Voir la section ${card.title}`}
                   >
                     <div
@@ -180,23 +180,23 @@ export function HomeSectionsDirectory({
 
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#673DE6]">
+                    <span className="font-bold text-[#6D28D9]">
                       {card.kicker}
                     </span>
-                    <span className="font-mono text-[#2F1C6A]/45 tabular-nums">
+                    <span className="font-mono text-[var(--text)]/45 tabular-nums">
                       {card.num}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#2F1C6A] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[var(--text)] leading-snug">
                     {card.title}
                   </h3>
 
-                  <p className="text-sm text-[#2F1C6A]/75 leading-relaxed">
+                  <p className="text-sm text-[var(--text)]/75 leading-relaxed">
                     {card.description}
                   </p>
 
-                  <ul className="space-y-1.5 pt-3 border-t border-[#673DE6]/12 text-xs text-[#2F1C6A]/75">
+                  <ul className="space-y-1.5 pt-3 border-t border-[var(--border)] text-xs text-[var(--text)]/75">
                     {card.highlights.map((h) => (
                       <li key={h} className="leading-relaxed">
                         · {h}
@@ -210,7 +210,7 @@ export function HomeSectionsDirectory({
                 <button
                   type="button"
                   onClick={() => onNavigatePage(card.pageId)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#673DE6]/[0.07] text-[#673DE6] text-xs font-bold hover:bg-[#673DE6] hover:text-white transition-colors cursor-pointer min-h-[42px]"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[var(--red-bg)] text-[#6D28D9] text-xs font-bold hover:bg-[#6D28D9] hover:text-white transition-colors cursor-pointer min-h-[42px]"
                 >
                   <span>Voir plus</span>
                   <ArrowRight className="w-3.5 h-3.5" />

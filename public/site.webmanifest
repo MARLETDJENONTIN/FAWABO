@@ -4,8 +4,8 @@
   "description": "Consultations spirituelles privées avec Maître FAWABO : Fa (16 signes majeurs / 256 signes associés), BO, savons sacrés, parfums rituels, phytothérapie et plan sentimental.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#673DE6",
+  "background_color": "#1A0E38",
+  "theme_color": "#6D28D9",
   "lang": "fr",
   "icons": [
     {

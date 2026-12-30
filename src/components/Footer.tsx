@@ -39,9 +39,9 @@ export function Footer({
   };
 
   return (
-    <footer className="bg-[#2F1C6A] text-white pt-16 pb-24 md:pt-16 md:pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+    <footer className="bg-ak-obsidian text-white/75 pt-16 pb-24 md:pb-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           {/* Colonne marque */}
           <div className="lg:col-span-4 space-y-4">
             <a
@@ -51,28 +51,34 @@ export function Footer({
             >
               <img
                 src={IMG_LOGO}
-                alt="Emblème FAWABO Spiritualiste"
-                className="w-10 h-10 rounded-lg bg-white p-0.5 object-contain"
+                alt="Logo FAWABO"
+                referrerPolicy="no-referrer"
+                className="w-10 h-10 rounded-lg object-cover border border-ak-red/40"
               />
-              <span className="font-display font-extrabold text-2xl tracking-tight text-white">
-                FAWABO
-              </span>
+              <div className="flex flex-col">
+                <span className="font-display font-black text-xl tracking-tight text-white leading-none uppercase">
+                  FA<span className="text-[#C4B5FD]">WABO</span>
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-white/65 uppercase mt-1">
+                  Spiritualiste · Fa &amp; BO
+                </span>
+              </div>
             </a>
-            <p className="text-sm text-white/75 leading-relaxed">
+            <p className="text-sm text-white/70 leading-relaxed">
               FAWABO unit le <strong className="text-white">Fa</strong> (16
               signes majeurs, 256 signes associés) et le{' '}
               <strong className="text-white">BO</strong> (piment de Guinée,
               plantes et signes de Fa) pour renforcer les médicaments
               traditionnels.
             </p>
-            <p className="text-xs font-mono text-white/80 tabular-nums">
+            <p className="text-xs font-mono text-[#C4B5FD] tabular-nums font-bold">
               Consultations 7j/7 · 07h00 — 19h00
             </p>
           </div>
 
           {/* Colonne Services */}
           <div className="lg:col-span-3 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
               Spécialités
             </p>
             <ul className="space-y-2.5 text-sm text-white/75">
@@ -92,7 +98,7 @@ export function Footer({
 
           {/* Colonne Sanctuaire */}
           <div className="lg:col-span-2 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
               Sanctuaire
             </p>
             <ul className="space-y-2.5 text-sm text-white/75">
@@ -112,7 +118,7 @@ export function Footer({
 
           {/* Colonne Contact */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD]">
               Contact &amp; Rendez-vous
             </p>
             <div className="space-y-2.5">
@@ -120,12 +126,12 @@ export function Footer({
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs text-white hover:underline underline-offset-4"
+                className="inline-flex items-center gap-2 font-mono text-xs text-white hover:text-[#22C55E] transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 text-[#22C55E] shrink-0" />
                 <span>{WHATSAPP_NUMBER_DISPLAY}</span>
               </a>
-              <p className="font-mono text-xs text-white/90">
+              <p className="font-mono text-xs text-white/80">
                 contact@fawabo.com
               </p>
               <div className="flex flex-wrap gap-2">
@@ -134,40 +140,54 @@ export function Footer({
                   label="Copier le n°"
                   copiedLabel="Copié"
                   showText
-                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:border-[#C4B5FD] hover:text-[#C4B5FD]"
                 />
                 <CopyButton
                   text="contact@fawabo.com"
                   label="Copier l’e-mail"
                   copiedLabel="Copié"
                   showText
-                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:bg-white/10 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-white/25 text-xs font-semibold text-white hover:border-[#C4B5FD] hover:text-[#C4B5FD]"
                 />
               </div>
             </div>
             <button
               type="button"
               onClick={() => onNavigatePage('consultation')}
-              className="w-full py-3 px-4 rounded-lg bg-[#673DE6] hover:bg-[#5025D1] text-white text-xs font-bold transition-colors cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-lg bg-white text-[#1B0F3A] hover:bg-[#EDE9FE] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               Prendre rendez-vous
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
-          <p>© {new Date().getFullYear()} Sanctuaire FAWABO. Tous droits réservés.</p>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-3">
+            <img
+              src={IMG_LOGO}
+              alt="Logo FAWABO"
+              referrerPolicy="no-referrer"
+              className="w-8 h-8 rounded-lg object-cover border border-white/25"
+            />
+            <span className="font-bold text-white">
+              © 2027 FAWABO — www.fawabo.com
+            </span>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <span>Tarif discuté en privé · Confidentialité absolue</span>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+            <span className="font-mono text-white/70 tabular-nums">
+              {WHATSAPP_NUMBER_DISPLAY} · contact@fawabo.com
+            </span>
             {adminNotice && (
-              <span className="text-white font-semibold">{adminNotice}</span>
+              <span className="text-[#C4B5FD] font-semibold">
+                {adminNotice}
+              </span>
             )}
             {isAdmin ? (
               <button
                 type="button"
                 onClick={onAdminLogout}
-                className="text-white hover:underline underline-offset-4 cursor-pointer"
+                className="text-white hover:text-[#C4B5FD] hover:underline underline-offset-4 cursor-pointer"
               >
                 Déconnexion admin
               </button>
@@ -176,7 +196,7 @@ export function Footer({
                 <button
                   type="button"
                   onClick={onAdminLogin}
-                  className="text-white/80 hover:text-white hover:underline underline-offset-4 cursor-pointer"
+                  className="text-white/70 hover:text-[#C4B5FD] hover:underline underline-offset-4 cursor-pointer"
                 >
                   Accès Maître
                 </button>

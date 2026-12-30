@@ -167,7 +167,7 @@ export function BoutiquePage({
   };
 
   return (
-    <div className="bg-white text-[#2F1C6A]">
+    <div className="bg-[var(--bg-card)] text-[var(--text)]">
       <PageIntro
         pageId="boutique"
         onNavigatePage={onNavigatePage}
@@ -180,9 +180,9 @@ export function BoutiquePage({
       />
 
       {/* Bannière vitrine Boutique */}
-      <section className="py-10 sm:py-14 border-b border-[#673DE6]/12 bg-white">
+      <section className="py-10 sm:py-14 border-b border-[var(--border)] bg-[var(--bg-card)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#673DE6]/20 shadow-xl shadow-[#2F1C6A]/10 aspect-[16/9] bg-[#673DE6]/[0.05]">
+          <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[var(--border)] shadow-xl shadow-[#1A1033]/10 aspect-[16/9] bg-[var(--bg)]">
             <ResilientImage
               src={IMG_BOUTIQUE_BANNER}
               alt="Vitrine de la boutique officielle FAWABO — savons sacrés, parfums rituels et phytothérapie BO"
@@ -191,25 +191,25 @@ export function BoutiquePage({
           </div>
 
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#673DE6]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#6D28D9]">
               Préparations consacrées · Sans paiement en ligne
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2F1C6A] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
               Commandez vos préparations traditionnelles en toute discrétion
             </h2>
-            <p className="text-sm text-[#2F1C6A]/75 leading-relaxed">
+            <p className="text-sm text-[var(--text)]/75 leading-relaxed">
               Ajoutez vos savons, parfums, coffrets ou remèdes à votre
               sélection, puis validez directement sur WhatsApp ou via une
               demande de rendez-vous. Chaque tarif est communiqué en privé.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 text-xs text-[#2F1C6A]">
+            <div className="grid grid-cols-2 gap-3 text-xs text-[var(--text)]">
               <div className="flex items-start gap-2">
-                <Truck className="w-4 h-4 text-[#673DE6] shrink-0 mt-0.5" />
+                <Truck className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
                 <span>Emballage neutre &amp; notice écrite incluse</span>
               </div>
               <div className="flex items-start gap-2">
-                <Lock className="w-4 h-4 text-[#673DE6] shrink-0 mt-0.5" />
+                <Lock className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
                 <span>Échange direct avec Maître FAWABO</span>
               </div>
             </div>
@@ -218,7 +218,7 @@ export function BoutiquePage({
               <button
                 type="button"
                 onClick={onOpenCart}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#673DE6] hover:bg-[#5025D1] text-white text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-bold transition-colors cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>
@@ -230,7 +230,7 @@ export function BoutiquePage({
                 href={buildProductWhatsAppUrl('demande de renseignement boutique')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border-2 border-[#673DE6] text-[#673DE6] text-sm font-bold hover:bg-[#673DE6]/6 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border-2 border-[#6D28D9] text-[#6D28D9] text-sm font-bold hover:bg-[var(--red-bg)] transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>Commander sur WhatsApp</span>
@@ -242,22 +242,22 @@ export function BoutiquePage({
 
       {/* Coffrets mis en avant (3 colonnes homogènes) */}
       {filter === 'all' && !searchQuery.trim() && (
-        <section className="py-12 sm:py-16 bg-[#673DE6]/[0.04] border-b border-[#673DE6]/12">
+        <section className="py-12 sm:py-16 bg-[var(--bg)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#673DE6] inline-flex items-center gap-1.5">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] inline-flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Sélection du sanctuaire</span>
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2F1C6A] tracking-tight mt-1">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight mt-1">
                   Coffrets rituels prêts à l’emploi
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => handleFilterChange('coffrets')}
-                className="text-xs font-bold text-[#673DE6] hover:underline underline-offset-4 cursor-pointer w-fit"
+                className="text-xs font-bold text-[#6D28D9] hover:underline underline-offset-4 cursor-pointer w-fit"
               >
                 Voir uniquement les coffrets
               </button>
@@ -269,10 +269,10 @@ export function BoutiquePage({
                 return (
                   <article
                     key={pack.id}
-                    className="bg-white rounded-2xl border border-[#673DE6]/20 hover:border-[#673DE6] shadow-sm hover:shadow-xl hover:shadow-[#2F1C6A]/10 overflow-hidden flex flex-col justify-between transition-all duration-200"
+                    className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] hover:border-[#6D28D9] shadow-sm hover:shadow-xl hover:shadow-[#1A1033]/10 overflow-hidden flex flex-col justify-between transition-all duration-200"
                   >
                     <div>
-                      <div className="aspect-[4/3] overflow-hidden bg-[#673DE6]/[0.05] border-b border-[#673DE6]/12">
+                      <div className="aspect-[4/3] overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
                         <ResilientImage
                           src={pack.imageUrl}
                           alt={pack.name}
@@ -281,24 +281,24 @@ export function BoutiquePage({
                         />
                       </div>
                       <div className="p-6 space-y-2.5">
-                        <p className="text-xs font-semibold text-[#673DE6]">
+                        <p className="text-xs font-semibold text-[#6D28D9]">
                           Coffret rituel · {pack.durationCure}
                         </p>
-                        <h3 className="text-lg font-extrabold text-[#2F1C6A] leading-snug">
+                        <h3 className="text-lg font-extrabold text-[var(--text)] leading-snug">
                           {pack.name}
                         </h3>
-                        <p className="text-sm text-[#2F1C6A]/75 leading-relaxed">
+                        <p className="text-sm text-[var(--text)]/75 leading-relaxed">
                           {pack.subtitle}
                         </p>
                       </div>
                     </div>
 
                     <div className="px-6 pb-6 space-y-3">
-                      <div className="pt-3 border-t border-[#673DE6]/12 flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#2F1C6A]/65">
+                      <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
+                        <span className="font-semibold text-[var(--text)]/65">
                           Tarif en privé
                         </span>
-                        <span className="font-mono text-[#673DE6] font-semibold">
+                        <span className="font-mono text-[#6D28D9] font-semibold">
                           Sur demande
                         </span>
                       </div>
@@ -306,7 +306,7 @@ export function BoutiquePage({
                         <button
                           type="button"
                           onClick={() => setSelectedProduct(pack)}
-                          className="px-3.5 py-2.5 rounded-lg border border-[#673DE6]/25 text-[#673DE6] text-xs font-bold hover:bg-[#673DE6]/[0.06] transition-colors cursor-pointer min-h-[42px]"
+                          className="px-3.5 py-2.5 rounded-lg border border-[var(--border)] text-[#6D28D9] text-xs font-bold hover:bg-[var(--red-bg)] transition-colors cursor-pointer min-h-[42px]"
                         >
                           Détails
                         </button>
@@ -315,8 +315,8 @@ export function BoutiquePage({
                           onClick={() => onAddToCart(pack)}
                           className={`px-3.5 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer min-h-[42px] inline-flex items-center justify-center gap-1.5 ${
                             inCart
-                              ? 'bg-[#673DE6]/12 text-[#673DE6] border border-[#673DE6]'
-                              : 'bg-[#673DE6] hover:bg-[#5025D1] text-white'
+                              ? 'bg-[var(--red-bg)] text-[#6D28D9] border border-[#6D28D9]'
+                              : 'bg-[#6D28D9] hover:bg-[#5B21B6] text-white'
                           }`}
                         >
                           {inCart && <Check className="w-3.5 h-3.5" />}
@@ -333,10 +333,10 @@ export function BoutiquePage({
       )}
 
       {/* Catalogue complet filtrable */}
-      <section className="py-12 sm:py-16 bg-white">
+      <section className="py-12 sm:py-16 bg-[var(--bg-card)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5 p-1 bg-[#673DE6]/[0.05] rounded-xl border border-[#673DE6]/15">
+            <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5 p-1 bg-[var(--bg)] rounded-xl border border-[var(--border)]">
               {FILTER_TABS.map((tab) => {
                 const isActive = filter === tab.id;
                 return (
@@ -346,8 +346,8 @@ export function BoutiquePage({
                     onClick={() => handleFilterChange(tab.id)}
                     className={`px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#673DE6] text-white shadow-sm'
-                        : 'text-[#5025D1] hover:text-[#2F1C6A]'
+                        ? 'bg-[#6D28D9] text-white shadow-sm'
+                        : 'text-[var(--text-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     {tab.label}
@@ -357,14 +357,14 @@ export function BoutiquePage({
             </div>
 
             <div className="relative w-full lg:w-80 shrink-0">
-              <Search className="w-4 h-4 text-[#673DE6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#6D28D9] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher un produit, plante..."
                 aria-label="Rechercher un produit dans la boutique"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#673DE6]/25 text-sm text-[#2F1C6A] placeholder:text-[#5025D1]/50 focus:border-[#673DE6] focus:outline-none"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border)] text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[#6D28D9] focus:outline-none"
               />
             </div>
           </div>
@@ -376,8 +376,8 @@ export function BoutiquePage({
                 onClick={() => setSubGroup('all')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   subGroup === 'all'
-                    ? 'bg-[#2F1C6A] text-white border-[#2F1C6A]'
-                    : 'bg-white text-[#2F1C6A] border-[#673DE6]/20 hover:border-[#673DE6]'
+                    ? 'bg-[#1A1033] text-white border-[#1A1033]'
+                    : 'bg-[var(--bg-card)] text-[var(--text)] border-[var(--border)] hover:border-[#6D28D9]'
                 }`}
               >
                 Tous les groupes
@@ -390,8 +390,8 @@ export function BoutiquePage({
                     onClick={() => setSubGroup(groupKey)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                       subGroup === groupKey
-                        ? 'bg-[#2F1C6A] text-white border-[#2F1C6A]'
-                        : 'bg-white text-[#2F1C6A] border-[#673DE6]/20 hover:border-[#673DE6]'
+                        ? 'bg-[#1A1033] text-white border-[#1A1033]'
+                        : 'bg-[var(--bg-card)] text-[var(--text)] border-[var(--border)] hover:border-[#6D28D9]'
                     }`}
                   >
                     {PHARMACOPEE_GROUP_LABELS[groupKey]}
@@ -401,7 +401,7 @@ export function BoutiquePage({
             </div>
           )}
 
-          <div className="flex items-center justify-between text-xs text-[#2F1C6A]/70 pb-3 border-b border-[#673DE6]/12">
+          <div className="flex items-center justify-between text-xs text-[var(--text)]/70 pb-3 border-b border-[var(--border)]">
             <span className="tabular-nums">
               {filteredItems.length} préparation
               {filteredItems.length > 1 ? 's' : ''} affichée
@@ -410,15 +410,15 @@ export function BoutiquePage({
             <button
               type="button"
               onClick={onOpenCart}
-              className="font-bold text-[#673DE6] hover:underline underline-offset-4 cursor-pointer"
+              className="font-bold text-[#6D28D9] hover:underline underline-offset-4 cursor-pointer"
             >
               Ouvrir ma sélection ({cartCount})
             </button>
           </div>
 
           {filteredItems.length === 0 ? (
-            <div className="py-16 text-center space-y-4 rounded-2xl border border-[#673DE6]/15 bg-[#673DE6]/[0.03]">
-              <p className="text-lg font-bold text-[#2F1C6A]">
+            <div className="py-16 text-center space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--bg)]">
+              <p className="text-lg font-bold text-[var(--text)]">
                 Aucun produit ne correspond à votre recherche
               </p>
               <button
@@ -428,7 +428,7 @@ export function BoutiquePage({
                   setSubGroup('all');
                   setSearchQuery('');
                 }}
-                className="px-6 py-2.5 rounded-lg bg-[#673DE6] text-white text-xs font-bold hover:bg-[#5025D1] transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-lg bg-[#6D28D9] text-white text-xs font-bold hover:bg-[#5B21B6] transition-colors cursor-pointer"
               >
                 Réinitialiser les filtres
               </button>
@@ -447,13 +447,13 @@ export function BoutiquePage({
                       delay: Math.min(idx, 9) * 0.03,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="group bg-white rounded-2xl border border-[#673DE6]/18 hover:border-[#673DE6] hover:shadow-lg hover:shadow-[#2F1C6A]/10 overflow-hidden flex flex-col justify-between transition-all duration-200"
+                    className="group bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] hover:border-[#6D28D9] hover:shadow-lg hover:shadow-[#1A1033]/10 overflow-hidden flex flex-col justify-between transition-all duration-200"
                   >
                     <div>
                       <button
                         type="button"
                         onClick={() => setSelectedProduct(item)}
-                        className="block w-full aspect-[4/3] overflow-hidden bg-[#673DE6]/[0.04] border-b border-[#673DE6]/12 cursor-pointer"
+                        className="block w-full aspect-[4/3] overflow-hidden bg-[var(--bg)] border-b border-[var(--border)] cursor-pointer"
                         aria-label={`Voir les détails de ${item.name}`}
                       >
                         <ResilientImage
@@ -465,24 +465,24 @@ export function BoutiquePage({
                       </button>
 
                       <div className="p-5 sm:p-6 space-y-2">
-                        <p className="text-xs font-semibold text-[#673DE6]">
+                        <p className="text-xs font-semibold text-[#6D28D9]">
                           {item.categoryLabel} · {CATEGORY_LABELS[item.category]}
                         </p>
-                        <h3 className="text-base sm:text-lg font-extrabold text-[#2F1C6A] leading-snug">
+                        <h3 className="text-base sm:text-lg font-extrabold text-[var(--text)] leading-snug">
                           {item.name}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#2F1C6A]/75 leading-relaxed line-clamp-2">
+                        <p className="text-xs sm:text-sm text-[var(--text)]/75 leading-relaxed line-clamp-2">
                           {item.subtitle}
                         </p>
                       </div>
                     </div>
 
                     <div className="px-5 sm:px-6 pb-5 sm:pb-6 space-y-3">
-                      <div className="pt-3 border-t border-[#673DE6]/12 flex items-center justify-between text-xs gap-2">
-                        <span className="text-[#2F1C6A]/65 truncate">
+                      <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs gap-2">
+                        <span className="text-[var(--text)]/65 truncate">
                           {item.format}
                         </span>
-                        <span className="font-semibold text-[#673DE6] whitespace-nowrap shrink-0">
+                        <span className="font-semibold text-[#6D28D9] whitespace-nowrap shrink-0">
                           Tarif en privé
                         </span>
                       </div>
@@ -490,7 +490,7 @@ export function BoutiquePage({
                         <button
                           type="button"
                           onClick={() => setSelectedProduct(item)}
-                          className="px-3.5 py-2.5 rounded-lg border border-[#673DE6]/25 bg-white text-[#673DE6] text-xs font-bold hover:bg-[#673DE6]/[0.06] transition-colors cursor-pointer min-h-[42px]"
+                          className="px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[#6D28D9] text-xs font-bold hover:bg-[var(--red-bg)] transition-colors cursor-pointer min-h-[42px]"
                         >
                           Fiche produit
                         </button>
@@ -499,8 +499,8 @@ export function BoutiquePage({
                           onClick={() => onAddToCart(item)}
                           className={`px-3.5 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer min-h-[42px] inline-flex items-center justify-center gap-1.5 ${
                             inCart
-                              ? 'bg-[#673DE6]/12 text-[#673DE6] border border-[#673DE6]'
-                              : 'bg-[#673DE6] hover:bg-[#5025D1] text-white'
+                              ? 'bg-[var(--red-bg)] text-[#6D28D9] border border-[#6D28D9]'
+                              : 'bg-[#6D28D9] hover:bg-[#5B21B6] text-white'
                           }`}
                         >
                           {inCart && <Check className="w-3.5 h-3.5" />}
@@ -519,7 +519,7 @@ export function BoutiquePage({
       {/* Modale Fiche Produit complète */}
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-50 bg-[#2F1C6A]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#1A1033]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="boutique-modal-title"
@@ -527,9 +527,9 @@ export function BoutiquePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white text-[#2F1C6A] rounded-t-2xl sm:rounded-2xl border border-[#673DE6]/25 shadow-2xl"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[var(--bg-card)] text-[var(--text)] rounded-t-2xl sm:rounded-2xl border border-[var(--border)] shadow-2xl"
           >
-            <div className="relative aspect-[16/9] bg-[#673DE6]/[0.06] border-b border-[#673DE6]/15 overflow-hidden">
+            <div className="relative aspect-[16/9] bg-[var(--red-bg)] border-b border-[var(--border)] overflow-hidden">
               <ResilientImage
                 src={selectedProduct.imageUrl}
                 alt={selectedProduct.name}
@@ -540,7 +540,7 @@ export function BoutiquePage({
                 type="button"
                 onClick={() => setSelectedProduct(null)}
                 aria-label="Fermer la fiche produit"
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white text-[#2F1C6A] border border-[#673DE6]/20 shadow-md flex items-center justify-center hover:bg-[#673DE6] hover:text-white transition-colors cursor-pointer"
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-[var(--bg-card)] text-[var(--text)] border border-[var(--border)] shadow-md flex items-center justify-center hover:bg-[#6D28D9] hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -548,63 +548,63 @@ export function BoutiquePage({
 
             <div className="p-6 sm:p-8 space-y-5">
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-[#673DE6]">
+                <p className="text-xs font-bold text-[#6D28D9]">
                   {selectedProduct.categoryLabel} · {selectedProduct.format}
                 </p>
                 <h2
                   id="boutique-modal-title"
-                  className="text-2xl sm:text-3xl font-extrabold text-[#2F1C6A]"
+                  className="text-2xl sm:text-3xl font-extrabold text-[var(--text)]"
                 >
                   {selectedProduct.name}
                 </h2>
-                <p className="text-sm text-[#2F1C6A]/75 leading-relaxed">
+                <p className="text-sm text-[var(--text)]/75 leading-relaxed">
                   {selectedProduct.description}
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-[#673DE6]/15 text-sm">
+              <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--border)] text-sm">
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-[#673DE6]">
+                  <p className="text-xs font-bold text-[#6D28D9]">
                     Composition &amp; ingrédients
                   </p>
-                  <p className="text-xs sm:text-sm text-[#2F1C6A]/85 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text)]/85 leading-relaxed">
                     {selectedProduct.ingredients}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-[#673DE6]">
+                  <p className="text-xs font-bold text-[#6D28D9]">
                     Mode d’usage &amp; rituel
                   </p>
-                  <p className="text-xs sm:text-sm text-[#2F1C6A]/85 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text)]/85 leading-relaxed">
                     {selectedProduct.usageRitual}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-[#673DE6]">
+                  <p className="text-xs font-bold text-[#6D28D9]">
                     Durée conseillée
                   </p>
-                  <p className="text-xs sm:text-sm text-[#2F1C6A]/85">
+                  <p className="text-xs sm:text-sm text-[var(--text)]/85">
                     {selectedProduct.durationCure}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-[#673DE6]">
+                  <p className="text-xs font-bold text-[#6D28D9]">
                     Précautions
                   </p>
-                  <p className="text-xs sm:text-sm text-[#2F1C6A]/85 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text)]/85 leading-relaxed">
                     {selectedProduct.precautions}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-[#673DE6]/15 flex flex-col sm:flex-row gap-3">
+              <div className="pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     onAddToCart(selectedProduct);
                     setSelectedProduct(null);
                   }}
-                  className="flex-1 py-3.5 px-5 rounded-lg bg-[#673DE6] hover:bg-[#5025D1] text-white text-sm font-bold transition-colors cursor-pointer min-h-[46px]"
+                  className="flex-1 py-3.5 px-5 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-bold transition-colors cursor-pointer min-h-[46px]"
                 >
                   Ajouter à ma sélection
                 </button>
@@ -612,7 +612,7 @@ export function BoutiquePage({
                   href={buildProductWhatsAppUrl(selectedProduct.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3.5 px-5 rounded-lg border-2 border-[#673DE6] text-[#673DE6] text-sm font-bold hover:bg-[#673DE6]/6 transition-colors inline-flex items-center justify-center gap-2 min-h-[46px]"
+                  className="flex-1 py-3.5 px-5 rounded-lg border-2 border-[#6D28D9] text-[#6D28D9] text-sm font-bold hover:bg-[var(--red-bg)] transition-colors inline-flex items-center justify-center gap-2 min-h-[46px]"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Commander sur WhatsApp</span>

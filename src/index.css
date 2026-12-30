@@ -1,38 +1,127 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  /* Palette Violette & Blanche conservant la structure de autokompetenz.com */
+  --color-ak-red: #6D28D9;
+  --color-ak-red-dark: #5B21B6;
+  --color-ak-red-light: #A78BFA;
+  --color-ak-obsidian: #1B0F3A;
+  --color-ak-surface: #23144A;
+  --color-ak-card-dark: #281754;
+  --color-ak-gold: #C4B5FD;
+  --color-ak-green: #16A34A;
+
+  /* Alias sémantiques rétro-compatibles Light/Dark */
+  --color-navy-deep: var(--hero-bg);
+  --color-navy: var(--accent);
+  --color-navy-card: var(--accent-hover);
+  --color-snow: var(--bg);
+  --color-gold: var(--accent);
+  --color-gold-bright: var(--red-light);
+  --color-gold-soft: var(--red-bg);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-2);
+  --color-line-light: var(--border);
+  --color-line-dark: rgba(255, 255, 255, 0.14);
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Système strictement bicolore style Hostinger : Blanc (#FFFFFF) & Violet (#673DE6 / #5025D1 / #2F1C6A) */
+/* Système de design Violet & Blanc — Light Mode (Défaut) */
 :root {
-  --white: #ffffff;
-  --violet: #673de6;
-  --violet-deep: #5025d1;
-  --violet-ink: #2f1c6a;
-  --violet-midnight: #1f1346;
+  --bg: #f8f6fd;
+  --bg-card: #ffffff;
+  --bg-card2: #f1ecfb;
+  --bg-input: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.96);
+  --bg-dropdown: #ffffff;
 
-  /* Mapping sémantique unifié sur l'ensemble des composants */
-  --black: #ffffff;
-  --hero-bg: #ffffff;
-  --surface-1: #ffffff;
-  --surface-2: rgba(103, 61, 230, 0.04);
-  --surface-3: rgba(103, 61, 230, 0.1);
-  --light: #2f1c6a;
-  --grey-stmt: rgba(47, 28, 106, 0.5);
-  --muted: rgba(47, 28, 106, 0.76);
-  --accent: #673de6;
-  --accent-hover: #5025d1;
-  --gold: #673de6;
-  --gold-soft: #673de6;
-  --hairline: rgba(103, 61, 230, 0.15);
-  --hairline-strong: rgba(103, 61, 230, 0.36);
-  --nav-bg: rgba(255, 255, 255, 0.96);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --text: #1a1033;
+  --text-2: #4f4270;
+  --text-3: #7c6fa0;
+  --text-inv: #ffffff;
+
+  --border: rgba(109, 40, 217, 0.12);
+  --border-2: rgba(109, 40, 217, 0.22);
+
+  --red: #6d28d9;
+  --red-dark: #5b21b6;
+  --red-light: #a78bfa;
+  --red-bg: rgba(109, 40, 217, 0.08);
+  --red-border: rgba(109, 40, 217, 0.28);
+
+  --gold-raw: #c4b5fd;
+  --green: #16a34a;
+
+  --radius: 8px;
+  --shadow-sm: 0 2px 10px rgba(46, 16, 101, 0.06);
+  --shadow-md: 0 10px 28px rgba(46, 16, 101, 0.12);
+  --shadow-xl: 0 24px 64px rgba(27, 15, 58, 0.18);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Mapping sémantique interne unifié */
+  --black: var(--bg);
+  --hero-bg: #1b0f3a;
+  --surface-1: var(--bg-card);
+  --surface-2: var(--bg);
+  --surface-3: var(--bg-card2);
+  --light: var(--text);
+  --grey-stmt: var(--text-3);
+  --muted: var(--text-2);
+  --accent: var(--red);
+  --accent-hover: var(--red-dark);
+  --gold: var(--red);
+  --gold-soft: var(--red);
+  --hairline: var(--border);
+  --hairline-strong: var(--red-border);
+  --nav-bg: var(--bg-nav);
+  --ease-out-expo: var(--ease);
   color-scheme: light;
+}
+
+/* Dark Mode Violet Profond & Blanc */
+:root[data-theme="dark"] {
+  --bg: #120929;
+  --bg-card: #1d103d;
+  --bg-card2: #25154d;
+  --bg-input: rgba(255, 255, 255, 0.06);
+  --bg-nav: rgba(18, 9, 41, 0.96);
+  --bg-dropdown: #1d103d;
+
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.76);
+  --text-3: rgba(196, 181, 253, 0.68);
+  --text-inv: #120929;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --border-2: rgba(196, 181, 253, 0.25);
+
+  --red: #7c3aed;
+  --red-dark: #6d28d9;
+  --red-light: #c4b5fd;
+  --red-bg: rgba(139, 92, 246, 0.18);
+  --red-border: rgba(196, 181, 253, 0.35);
+
+  --green: #22c55e;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.68);
+
+  --black: var(--bg);
+  --hero-bg: #1b0f3a;
+  --surface-1: var(--bg-card);
+  --surface-2: var(--bg-card2);
+  --surface-3: #2d1b5c;
+  --light: var(--text);
+  --grey-stmt: var(--text-3);
+  --muted: var(--text-2);
+  --hairline: var(--border);
+  --nav-bg: var(--bg-nav);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -44,58 +133,278 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: var(--violet-ink);
-    background-color: var(--white);
+    color: var(--text);
+    background-color: var(--bg);
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    color: var(--violet-ink);
-    background-color: var(--white);
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
 
   body ::selection {
-    background-color: var(--violet);
-    color: var(--white);
+    background-color: rgba(109, 40, 217, 0.2);
+    color: #4c1d95;
   }
 
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--violet);
+    outline: 2px solid var(--red);
     outline-offset: 2px;
   }
 }
 
+/* Composants signatures (structure autokompetenz.com en Violet & Blanc) */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--red);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  transition: all 0.28s var(--ease);
+  box-shadow: 0 4px 16px rgba(109, 40, 217, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(109, 40, 217, 0.42);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border-2);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  transition: all 0.28s var(--ease);
+}
+
+.btn-ghost:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-2);
+  border: 1.5px solid var(--border-2);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  transition: all 0.25s var(--ease);
+}
+
+.btn-outline:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.ak-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.32s var(--ease);
+  box-shadow: var(--shadow-sm);
+}
+
+.ak-card:hover {
+  border-color: var(--red-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.ak-img-zoom {
+  transition: transform 0.7s var(--ease);
+}
+
+.ak-card:hover .ak-img-zoom {
+  transform: scale(1.06);
+}
+
+.input-luxury {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-2);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  transition: all 0.25s var(--ease);
+  outline: none;
+}
+
+.input-luxury:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.12);
+  background: var(--bg-card);
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-card2);
+  border: 1.5px solid var(--border-2);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s var(--ease);
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: rotate(15deg);
+}
+
+.ak-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red-border), transparent);
+}
+
 .orv-hero-ambient {
-  background-color: var(--white);
-  color: var(--violet-ink);
+  background-color: #1b0f3a;
+  color: #ffffff;
 }
 
 .orv-pillar-surface {
-  background-color: var(--violet-ink);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: #1b0f3a;
+  color: #ffffff;
+  border: 1px solid rgba(196, 181, 253, 0.35);
 }
 
 .orv-pillar-surface-warm {
-  background-color: var(--white);
-  color: var(--violet-ink);
-  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
 .orv-nav-shell {
-  background: var(--nav-bg);
-  border: 1px solid var(--hairline);
+  background: var(--bg-nav);
+  border: 1px solid var(--border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+@keyframes float-ak {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.chat-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(109, 40, 217, 0.48);
+  transition: all 0.3s var(--ease);
+  animation: float-ak 3.2s ease-in-out infinite;
+  position: relative;
+}
+
+.chat-btn:hover {
+  background: var(--red-dark);
+  transform: scale(1.08);
+  animation: none;
+}
+
+.chat-notif {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @keyframes blink {
@@ -121,25 +430,25 @@
   scrollbar-width: none;
 }
 
-/* Barre de défilement blanc & violet Hostinger */
+/* Barre de défilement violette */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: var(--bg-card2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(103, 61, 230, 0.35);
+  background: var(--red);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(103, 61, 230, 0.65);
+  background: var(--red-dark);
 }
 
-/* 1. Shared element transition (View Transitions API, ~0.45s) */
+/* View Transitions API */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.35s;
@@ -151,7 +460,7 @@
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* 2. Shake on error */
+/* Shake on error */
 @keyframes shake-error {
   0%,
   100% {
@@ -187,7 +496,7 @@
   animation: shake-error 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-/* 3. Icon morph checkmark draw */
+/* Icon morph checkmark draw */
 @keyframes draw-check {
   from {
     stroke-dashoffset: 24;
@@ -203,7 +512,7 @@
   animation: draw-check 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* 6. Animated accordion */
+/* Animated accordion */
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -219,7 +528,7 @@
   min-height: 0;
 }
 
-/* 9. Spotlight hover (desktop souris uniquement, strictement blanc & violet) */
+/* Spotlight hover (desktop souris uniquement, Violet) */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -243,7 +552,7 @@
     z-index: 0;
     background: radial-gradient(
       340px circle at var(--x) var(--y),
-      rgba(255, 255, 255, 0.16),
+      rgba(109, 40, 217, 0.1),
       transparent 65%
     );
   }
@@ -253,8 +562,8 @@
     padding: 1.5px;
     background: radial-gradient(
       260px circle at var(--x) var(--y),
-      rgba(255, 255, 255, 0.9),
-      rgba(255, 255, 255, 0.25) 45%,
+      rgba(139, 92, 246, 0.72),
+      rgba(109, 40, 217, 0.2) 45%,
       transparent 72%
     );
     -webkit-mask:
@@ -281,7 +590,8 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-shake-error,
   .copy-check-path,
-  .animate-blink {
+  .animate-blink,
+  .chat-btn {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }
