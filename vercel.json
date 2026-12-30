@@ -1,0 +1,57 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "fawabo.com" }],
+      "destination": "https://www.fawabo.com/:path",
+      "permanent": true
+    },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/accueil", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/shop", "destination": "/boutique", "permanent": true },
+    { "source": "/produits", "destination": "/boutique", "permanent": true },
+    { "source": "/catalogue", "destination": "/boutique", "permanent": true },
+    { "source": "/pharmacopee", "destination": "/phytotherapie", "permanent": true },
+    { "source": "/remedes", "destination": "/phytotherapie", "permanent": true },
+    { "source": "/amour", "destination": "/plan-sentimental", "permanent": true },
+    { "source": "/cote-amour", "destination": "/plan-sentimental", "permanent": true },
+    { "source": "/rendez-vous", "destination": "/consultation", "permanent": true },
+    { "source": "/rdv", "destination": "/consultation", "permanent": true },
+    { "source": "/savons", "destination": "/savons-parfums", "permanent": true },
+    { "source": "/parfums", "destination": "/savons-parfums", "permanent": true },
+    { "source": "/favicon.ico", "destination": "/favicon.svg", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|src/assets/|robots\\.txt|sitemap\\.xml|favicon\\.svg|site\\.webmanifest|api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/((?!api/).*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}
